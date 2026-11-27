@@ -365,6 +365,8 @@ const DEFAULT = () => ({
   players:[], items:[], lot:0, cur:null, log:[]
 });
 let S = load() || DEFAULT();
+// Her açılışta ana menüden başla: yarıda kalan oyun silinir, isimler ve ayarlar kalır
+if(S.phase !== "setup"){ S.phase = "setup"; S.cur = null; }
 if(S.names && S.names[0] === "Oyuncu 1" && S.names[1] === "Oyuncu 2") S.names = ["",""]; // eski varsayılan adlar
 let tick = null, setupError = "", sheet = null, copyState = "";
 
