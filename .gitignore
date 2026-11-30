@@ -1,0 +1,7 @@
+.DS_Store
+# Gizli ve bilgisayara özel dosyalar asla yüklenmez
+*.jks
+*.keystore
+*.p12
+keystore.properties
+local.properties

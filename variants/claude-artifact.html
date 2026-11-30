@@ -1,0 +1,949 @@
+<meta charset="utf-8">
+<title>Açık Arttırma</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Düzen: iki oyuncu karşı karşıya, ortada kürsü (lot, fiyat, süre). Telefonda kürsü üstte, oyuncular altta yan yana. */
+/* Gün batımı neon teması: tek bir koyu görünüm (gece moru, neon pembe, turkuaz, turuncu-sarı güneş) */
+:root{
+  --bg:#130A22; --surface:#1E1034; --surface-2:#2A1746; --line:#47285F;
+  --fg:#FFF3EA; --muted:#B9A3CC; --brass:#FF4F93; --brass-soft:#3E1A42; --brass-ink:#1B0920;
+  --stamp:#FF4F6D; --ok:#2EE6C8; --warn:#FFB347; --teal:#2EE6C8;
+  --sun:linear-gradient(135deg,#FF3D8B 0%,#FF7A45 55%,#FFC24B 100%);
+  --f-display:"Barlow Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-0.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+.error{color:var(--stamp);font-weight:600;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:26px;font-weight:800}
+.brand svg{flex:none}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;transition:transform .08s, background .15s}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--brass);border-color:var(--brass);color:var(--brass-ink)}
+.btn.primary:hover{filter:brightness(1.07);background:var(--brass)}
+.btn.danger{color:var(--stamp)}
+.btn.big{padding:14px 22px;font-size:16px;border-radius:12px}
+.btn.ghost{background:transparent}
+.kbd{font-family:var(--f-mono);font-size:10px;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.7;margin-left:4px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.paddle-mini{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brass-soft);color:var(--brass);display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:13px}
+
+/* KURULUM */
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.setup{grid-template-columns:1fr}}
+.setup .panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+.setup h2{font-size:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.input{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.input::placeholder{color:var(--muted);opacity:.7}
+textarea.input{min-height:220px;resize:vertical;line-height:1.6}
+.row > .field{flex:1 1 140px}
+.vs-edit{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.vs-edit .vs{font-family:var(--f-display);font-weight:800;color:var(--brass)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.chip:hover{border-color:var(--brass);color:var(--brass)}
+.question{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.3;color:var(--brass);text-wrap:balance}
+.field-label{font-size:13px;font-weight:600}
+.input.fixed{color:var(--muted);cursor:not-allowed}
+.cat-groups{display:flex;flex-direction:column;gap:14px;max-height:460px;overflow:auto;padding-right:4px}
+.cat-group{display:flex;flex-direction:column;gap:8px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cat{text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cat b{font-size:14px;overflow-wrap:anywhere}
+.cat span{font-size:12px;color:var(--muted)}
+.cat .played{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.cat:hover{border-color:var(--brass)}
+.cat.on{border-color:var(--brass);background:var(--brass-soft);box-shadow:0 0 0 2px var(--brass-soft)}
+.cat.on b{color:var(--brass)}
+.cat.surprise{border-style:dashed;padding:14px}
+.cat.surprise b{font-family:var(--f-display);font-size:18px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.setup-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* DÜELLO */
+.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.duel .podium{grid-column:2;grid-row:1}
+.duel .side-a{grid-column:1;grid-row:1}
+.duel .side-b{grid-column:3;grid-row:1}
+@media (max-width:900px){
+  .duel{grid-template-columns:1fr 1fr}
+  .duel .podium{grid-column:1/-1;grid-row:1}
+  .duel .side-a{grid-column:1;grid-row:2}
+  .duel .side-b{grid-column:2;grid-row:2}
+}
+@media (max-width:520px){.duel{gap:10px}.player{padding:14px}}
+
+.podium{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:24px}
+.lot-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lot-no{font-family:var(--f-mono);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--brass)}
+.item-name{font-size:clamp(28px,4.4vw,48px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.price{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,9vw,96px);line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.price small{font-size:.38em;font-weight:700;color:var(--muted);margin-left:6px;letter-spacing:0}
+.price.bump{animation:bump .35s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.06);color:var(--brass)}100%{transform:scale(1)}}
+.status{font-size:15px;min-height:1.4em}
+.status b{color:var(--brass)}
+.timer{display:flex;flex-direction:column;gap:8px}
+.timer-top{display:flex;justify-content:space-between;align-items:baseline}
+.call{font-family:var(--f-display);font-weight:800;font-size:20px;color:var(--warn);min-height:1.2em}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar > i{display:block;height:100%;width:100%;background:var(--brass);transform-origin:left;transition:background .2s}
+.bar.low > i{background:var(--warn)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 13px;font-weight:700;font-family:var(--f-mono);font-size:13px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--brass);color:var(--brass-ink)}
+.custom-step{width:92px;padding:8px 10px}
+.podium-actions{display:flex;gap:10px;flex-wrap:wrap}
+.bids{display:flex;flex-direction:column;gap:4px;font-size:13px;max-height:110px;overflow:auto}
+.bids div{display:flex;justify-content:space-between;color:var(--muted)}
+.bids div:first-child{color:var(--fg);font-weight:600}
+
+.player{display:flex;flex-direction:column;gap:14px;min-width:0;transition:border-color .2s, box-shadow .2s, opacity .2s}
+.player.active{border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
+.player.waiting{opacity:.72}
+.player-top{display:flex;align-items:center;gap:10px;min-width:0}
+.player-top .paddle-mini{width:44px;height:44px;font-size:16px}
+.player.active .paddle-mini{background:var(--brass);color:var(--brass-ink)}
+.player-name{font-family:var(--f-display);font-weight:800;font-size:22px;line-height:1.1;overflow-wrap:anywhere;min-width:0}
+.balance{font-family:var(--f-mono);font-size:22px;font-weight:700}
+.player-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.holder-tag{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--brass)}
+.turn-tag{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 8px;border-radius:99px;background:var(--brass);color:var(--brass-ink);align-self:flex-start}
+.wait-tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);align-self:flex-start;padding:3px 0}
+.player-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.player-actions .btn{width:100%}
+.won{list-style:none;margin:0;padding:0;font-size:13px;display:flex;flex-direction:column;max-height:150px;overflow:auto}
+.won li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.won li span:first-child{overflow-wrap:anywhere;min-width:0}
+
+.money{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.money .max{font-size:15px;font-weight:700;color:var(--muted)}
+.slots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.slot{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;border:1px dashed var(--line);font-size:13px;min-height:34px;align-items:center}
+.slot.full{border-style:solid;border-color:var(--brass);background:var(--brass-soft);font-weight:600}
+.slot span:first-child{overflow-wrap:anywhere;min-width:0}
+.done-tag{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ok);text-align:center;padding:10px;border:1px solid var(--ok);border-radius:10px}
+.ledger-panel .side-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.ledger-panel h2{font-size:18px}
+.ledger{display:flex;flex-direction:column;max-height:260px;overflow:auto}
+.ledger-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.ledger-row:first-child{border-top:0}
+.ledger-row .item{overflow-wrap:anywhere}
+.ledger-row .who{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+
+.sold-layer{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb, var(--surface) 84%, transparent);backdrop-filter:blur(2px);padding:20px;text-align:center}
+.stamp{border:5px solid var(--stamp);color:var(--stamp);border-radius:14px;padding:14px 26px;transform:rotate(-7deg);animation:stamp .38s cubic-bezier(.2,1.6,.4,1) both;display:flex;flex-direction:column;gap:4px;max-width:100%}
+.stamp b{font-family:var(--f-display);font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:.04em;line-height:1}
+.stamp span{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.stamp.unsold{border-color:var(--muted);color:var(--muted)}
+.sold-sub{margin-top:14px;font-size:14px;color:var(--muted)}
+.sold-actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@keyframes stamp{from{transform:rotate(-7deg) scale(2.2);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;max-width:calc(100% - 32px);z-index:20}
+
+/* SONUÇ */
+.results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.results-head h2{font-size:32px;font-weight:800}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:620px){.results{grid-template-columns:1fr}}
+.res{display:flex;flex-direction:column;gap:10px}
+.res-top{display:flex;align-items:center;gap:10px}
+.res-top h3{font-size:20px;overflow-wrap:anywhere;min-width:0}
+.res-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res-nums div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.res-nums b{display:block;font-family:var(--f-mono);font-size:17px}
+.res ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.res li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.res li span:first-child{overflow-wrap:anywhere;min-width:0}
+.highlights{display:flex;gap:10px;flex-wrap:wrap}
+.hl{background:var(--brass-soft);border-radius:10px;padding:10px 14px;font-size:14px}
+.hl b{color:var(--brass)}
+
+.judge{display:flex;flex-direction:column;gap:14px;border-color:var(--brass)}
+.judge-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.judge-head h2{font-size:20px}
+.verdict{display:flex;flex-direction:column;gap:14px}
+.verdict-win{display:flex;align-items:center;gap:12px}
+.verdict-win .paddle-mini{width:52px;height:52px;font-size:18px;background:var(--brass);color:var(--brass-ink)}
+.verdict-name{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1;overflow-wrap:anywhere}
+.verdict-title{font-size:20px;color:var(--brass)}
+.verdict-text{margin:0;max-width:65ch}
+.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:620px){.scores{grid-template-columns:1fr}}
+.score-row{display:flex;flex-direction:column;gap:6px;min-width:0}
+.score-top{display:flex;justify-content:space-between;gap:8px}
+.thinking{font-weight:600;color:var(--brass);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+
+/* Üst başlık kutuları: basılan kutunun kategorileri hemen altındaki satırda açılır, diğer kutular görünür kalır */
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:row dense}
+@media (min-width:620px){.groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gtile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:104px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);min-width:0}
+.gtile .gicon{font-size:30px;line-height:1}
+.gtile b{font-size:18px;font-weight:800;margin-top:auto}
+.gtile .gcount{font-size:12px;color:var(--muted)}
+.gtile.has{border-color:var(--teal)}
+.gtile.has .gcount{color:var(--teal)}
+.gtile.open{border-color:var(--brass);background:linear-gradient(135deg, rgba(255,61,139,.24), rgba(255,122,69,.14));box-shadow:0 0 0 1px var(--brass), 0 0 18px rgba(255,61,139,.25)}
+.gpanel{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--brass);background:rgba(19,10,34,.55);animation:gopen .2s ease}
+@keyframes gopen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- Tema katmanı ---------- */
+html{background:var(--bg)}
+body{background:
+  radial-gradient(120% 55% at 50% 112%, rgba(255,61,139,.28), transparent 62%),
+  radial-gradient(80% 45% at 105% -8%, rgba(46,230,200,.14), transparent 60%),
+  radial-gradient(70% 40% at -10% 30%, rgba(255,122,69,.10), transparent 60%), var(--bg);background-attachment:fixed}
+h1,h2,h3,.item-name,.price,.player-name,.verdict-name,.stamp b,.results-head h2,.res-top h3,.cat b,.btn{font-family:var(--f-display)}
+h1,h2,.item-name,.price,.player-name,.verdict-name,.stamp b,.results-head h2,.res-top h3{font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+.brand h1{font-size:34px;font-weight:900;line-height:.95;background:var(--sun);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand .tagline{font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.04em;margin-top:3px}
+.panel{background:linear-gradient(180deg, rgba(42,23,70,.92), rgba(30,16,52,.92));box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.btn{letter-spacing:.03em;font-size:15px}
+.btn.primary{background:var(--sun);border:0;color:var(--brass-ink);font-weight:800;box-shadow:0 8px 24px rgba(255,61,139,.32)}
+.btn.primary:hover{background:var(--sun);filter:brightness(1.08)}
+.btn.primary:disabled{box-shadow:none;filter:saturate(.4)}
+.btn:hover{background:var(--surface-2)}
+.input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,200,.18)}
+.vs-edit .vs{font-family:var(--f-display);font-style:italic;font-size:26px;background:var(--sun);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.label{color:#C9A6E0}
+.lot-no{color:var(--teal)}
+.question{color:var(--teal);font-family:var(--f-body);font-weight:700}
+.cat b{font-size:16px;font-weight:800;letter-spacing:.01em}
+.cat.on{background:linear-gradient(135deg, rgba(255,61,139,.24), rgba(255,122,69,.16));border-color:var(--brass);box-shadow:0 0 0 1px var(--brass), 0 0 18px rgba(255,61,139,.25)}
+.cat.on b{color:#FFC9DE}
+.cat.surprise{border-color:var(--teal)}
+.cat.surprise b{color:var(--teal);font-style:italic;text-transform:uppercase;font-size:20px}
+.cat.surprise.on{background:linear-gradient(135deg, rgba(46,230,200,.20), rgba(255,61,139,.14));border-color:var(--teal);box-shadow:0 0 0 1px var(--teal), 0 0 18px rgba(46,230,200,.25)}
+.item-name{font-weight:900}
+.price{background:var(--sun);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:4px}
+.price small{-webkit-text-fill-color:var(--muted)}
+.status b{color:#FFC9DE}
+.seg button[aria-pressed="true"]{background:var(--sun);color:var(--brass-ink)}
+.bar > i{background:var(--sun)}
+.bar.low > i{background:var(--stamp)}
+.player.active{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass), 0 0 26px rgba(255,61,139,.32);background:linear-gradient(180deg, rgba(255,61,139,.22), rgba(30,16,52,.92) 55%)}
+.player.active .paddle-mini{background:var(--sun);color:var(--brass-ink)}
+.turn-tag{background:var(--sun);color:var(--brass-ink);box-shadow:0 0 14px rgba(255,61,139,.5)}
+.holder-tag{color:var(--warn)}
+.slot.full{background:rgba(255,61,139,.16);border-color:var(--brass)}
+.done-tag{color:var(--teal);border-color:var(--teal)}
+.sold-layer{background:rgba(19,10,34,.86)}
+.stamp{border-color:var(--brass);color:var(--brass);box-shadow:0 0 24px rgba(255,61,139,.35), inset 0 0 14px rgba(255,61,139,.2)}
+.stamp.unsold{box-shadow:none}
+.results-head h2{font-size:38px;background:var(--sun);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hl{background:rgba(255,61,139,.14)}
+.hl b{color:var(--warn)}
+.judge{border-color:var(--teal);box-shadow:0 0 0 1px rgba(46,230,200,.25), 0 10px 30px rgba(0,0,0,.25)}
+.verdict-win .paddle-mini{background:var(--sun);color:var(--brass-ink)}
+.verdict-name{background:var(--sun);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.verdict-title{color:var(--teal)}
+.thinking{color:var(--teal)}
+.toast{background:var(--brass);color:var(--brass-ink)}
+
+@media (max-width:560px){.vs-edit{grid-template-columns:1fr;justify-items:stretch}.vs-edit .vs{justify-self:center;line-height:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24B"/><stop offset=".55" stop-color="#FF7A45"/><stop offset="1" stop-color="#FF3D8B"/></linearGradient>
+        <clipPath id="sunC"><circle cx="20" cy="20" r="18"/></clipPath></defs>
+        <g clip-path="url(#sunC)"><rect width="40" height="40" fill="url(#sunG)"/>
+        <rect y="23" width="40" height="1.6" fill="#130A22"/><rect y="27.5" width="40" height="2.2" fill="#130A22"/><rect y="32.5" width="40" height="3" fill="#130A22"/></g>
+      </svg>
+      <div><h1>Açık Arttırma</h1><div class="tagline">1 TL'den başla, kadronu kur</div></div>
+    </div>
+    <div class="top-actions" id="topActions"></div>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+/* Her kategoride 30 ürünlük havuz var, GÜÇLÜDEN ZAYIFA sıralı; ardışık her iki ürün denk bir ikili (pickBalanced'a bakın).
+   Her oyunda dengeli 10 tanesi gelir (2 oyuncu x 5 slot). Ürünler oyun başlayana kadar gösterilmez. */
+const GROUPS = {
+  "Spor": {
+    "Milli futbolcular": ["Arda Güler","Kenan Yıldız","Hakan Çalhanoğlu","Ferdi Kadıoğlu","Kerem Aktürkoğlu","Barış Alper Yılmaz","Orkun Kökçü","İrfan Can Kahveci","Merih Demiral","Abdülkerim Bardakcı","Uğurcan Çakır","Mert Günok","Çağlar Söyüncü","Kaan Ayhan","Zeki Çelik","Mert Müldür","İsmail Yüksek","Salih Özcan","Burak Yılmaz","Cenk Tosun","Yunus Akgün","Oğuz Aydın","Semih Kılıçsoy","Can Uzun","Altay Bayındır","Samet Akaydin","Kerem Demirbay","Okay Yokuşlu","Cengiz Ünder","Enes Ünal"],
+    "Dünya yıldızları": ["Lionel Messi","Cristiano Ronaldo","Kylian Mbappé","Erling Haaland","Lamine Yamal","Vinícius Júnior","Jude Bellingham","Mohamed Salah","Harry Kane","Robert Lewandowski","Rodri","Kevin De Bruyne","Pedri","Florian Wirtz","Jamal Musiala","Bukayo Saka","Virgil van Dijk","Achraf Hakimi","Thibaut Courtois","Alisson Becker","Neymar","Antoine Griezmann","Lautaro Martínez","Victor Osimhen","Phil Foden","Martin Ødegaard","Declan Rice","Federico Valverde","Son Heung-min","Rafael Leão"],
+    "Efsane futbolcular": ["Pelé","Diego Maradona","Johan Cruyff","Zinedine Zidane","Ronaldo Nazário","Ronaldinho","Franz Beckenbauer","Paolo Maldini","Lev Yaşin","Gianluigi Buffon","Michel Platini","Marco van Basten","Xavi","Andrés Iniesta","Thierry Henry","Kaká","Eusébio","Gerd Müller","Andrea Pirlo","Lothar Matthäus","Roberto Carlos","George Best","Didier Drogba","Gheorghe Hagi","Hakan Şükür","Metin Oktay","Rüştü Reçber","Alex de Souza","Lefter Küçükandonyadis","Tugay Kerimoğlu"],
+    "Brezilyalı futbolcular": ["Pelé","Ronaldo Nazário","Ronaldinho","Garrincha","Romário","Zico","Kaká","Rivaldo","Cafu","Roberto Carlos","Neymar","Vinícius Júnior","Sócrates","Bebeto","Thiago Silva","Marcelo","Dani Alves","Casemiro","Alisson Becker","Taffarel","Adriano","Raphinha","Marquinhos","Ederson","Rodrygo","Fernandinho","Robinho","Hulk","Alex de Souza","Endrick"],
+    "Süper Lig efsaneleri": ["Gheorghe Hagi","Alex de Souza","Metin Oktay","Lefter Küçükandonyadis","Tanju Çolak","Hakan Şükür","Didier Drogba","Wesley Sneijder","Rüştü Reçber","Taffarel","Mauro Icardi","Robin van Persie","Mário Jardel","Edin Džeko","Sergen Yalçın","Arda Turan","Emre Belözoğlu","Tugay Kerimoğlu","Rıdvan Dilmen","Feyyaz Uçar","Ricardo Quaresma","Pascal Nouma","Volkan Demirel","Şenol Güneş","Fatih Tekke","Ümit Karan","Gökdeniz Karadeniz","Oktay Derelioğlu","Sabri Sarıoğlu","Hami Mandıralı"],
+    "Türk kulüpleri": ["Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor","Bursaspor","Göztepe","Eskişehirspor","Samsunspor","Kocaelispor","Ankaragücü","Sakaryaspor","Karşıyaka","Konyaspor","Sivasspor","Antalyaspor","Adana Demirspor","Altay","Kayserispor","Rizespor","Erzurumspor","Gaziantep FK","Hatayspor","Gençlerbirliği","Boluspor","Manisa FK","Alanyaspor","Kasımpaşa","Başakşehir","Eyüpspor","Bodrumspor"],
+    "Teknik direktörler": ["Sir Alex Ferguson","Pep Guardiola","Carlo Ancelotti","José Mourinho","Johan Cruyff","Rinus Michels","Jürgen Klopp","Arrigo Sacchi","Jupp Heynckes","Vicente del Bosque","Arsène Wenger","Zinedine Zidane","Luis Enrique","Hansi Flick","Diego Simeone","Antonio Conte","Thomas Tuchel","Louis van Gaal","Xabi Alonso","Mikel Arteta","Fatih Terim","Mircea Lucescu","Marcelo Bielsa","Unai Emery","Okan Buruk","Şenol Güneş","Mustafa Denizli","Aykut Kocaman","Ersun Yanal","Vincenzo Montella"],
+    "Basketbolcular": ["Michael Jordan","LeBron James","Kareem Abdul-Jabbar","Magic Johnson","Kobe Bryant","Larry Bird","Tim Duncan","Shaquille O'Neal","Stephen Curry","Hakeem Olajuwon","Nikola Jokić","Kevin Durant","Giannis Antetokounmpo","Dirk Nowitzki","Kevin Garnett","Dwyane Wade","Luka Dončić","Shai Gilgeous-Alexander","Kawhi Leonard","Joel Embiid","Allen Iverson","Chris Paul","Victor Wembanyama","Jayson Tatum","Alperen Şengün","Hedo Türkoğlu","Mehmet Okur","Ömer Aşık","Cedi Osman","Furkan Korkmaz"],
+    "Olimpiyat sporcularımız": ["Naim Süleymanoğlu","Hamza Yerlikaya","Halil Mutlu","Taha Akgül","Rıza Kayaalp","Busenaz Sürmeneli","Mete Gazoz","Yusuf Dikeç","Nurcan Taylan","Servet Tazegül","Eda Erdem","Melissa Vargas","Ebrar Karakurt","Zehra Güneş","Süreyya Ayhan","Elvan Abeylegesse","Nur Tatar","Buse Naz Çakıroğlu","Yasemin Adar","Hatice Akbaş","Neslihan Darnel","Gizem Örge","Ramil Guliyev","Yasmani Copello","Sümeyye Boyacı","Merve Tuncel","Emre Sakçı","İlkin Aydın","Cansu Özbay","Hande Baladın"],
+    "Spor dalları": ["Futbol","Basketbol","Formula 1","Boks","Voleybol","Tenis","Amerikan futbolu","Buz hokeyi","E-spor","Motokros","Hentbol","Güreş","Atletizm","Jimnastik","Sörf","Kayak","Masa tenisi","Badminton","Judo","Eskrim","Beyzbol","Bisiklet","Satranç","Dart","Yüzme","Halter","Bilardo","Golf","Okçuluk","Kürek"],
+  },
+  "Yemek": {
+    "Sokak lezzetleri": ["Islak hamburger","Kokoreç","Döner dürüm","Lahmacun","Tantuni","Midye dolma","Balık ekmek","Kumru","Çiğ köfte dürüm","Köfte ekmek","Ciğer şiş","Sucuk ekmek","Pide","Kumpir","Ayvalık tostu","Bomba","Midye tava","Hamsi tava","Boyoz","Patso","Tavuk pilav","Gözleme","Kol böreği","Çiğ börek","Waffle","Maraş dondurması","Simit","Közlenmiş mısır","Kestane kebap","Pamuk şeker"],
+    "Tatlılar": ["Baklava","Künefe","Kadayıf","Şekerpare","Profiterol","Trileçe","Sütlaç","Kazandibi","Tulumba","Revani","Magnolia","Tiramisu","Cheesecake","San Sebastian","Katmer","Dondurma","Brownie","Lokma","Güllaç","Tavuk göğsü","Muhallebi","Keşkül","Supangle","Kemalpaşa","Halka tatlısı","Lokum","Kabak tatlısı","Ayva tatlısı","Helva","Aşure"],
+    "Kahvaltılıklar": ["Menemen","Sucuklu yumurta","Bal kaymak","Simit","Su böreği","Sigara böreği","Beyaz peynir","Kaşar peyniri","Pişi","Gözleme","Siyah zeytin","Yeşil zeytin","Patates kızartması","Kavurma","Pastırmalı yumurta","Çılbır","Domates salatalık","Tereyağı","Poğaça","Açma","Tost","Omlet","Kuymak","Ezine peyniri","Reçel","Nutella","Tahin pekmez","Acuka","Pankek","Haşlanmış yumurta"],
+    "Ana yemekler": ["İskender","Adana kebap","Mantı","Karnıyarık","Kuru fasulye pilav","Etli yaprak sarma","Hünkâr beğendi","Beyti","Urfa kebap","Tavuk şiş","İçli köfte","Ali Nazik","İzmir köfte","Kuzu tandır","Testi kebabı","Tas kebabı","İmam bayıldı","Musakka","Cağ kebabı","Etli ekmek","Dolma biber","Türlü","Tavuk sote","Orman kebabı","Kağıt kebabı","Çökertme kebabı","Hamsili pilav","Mercimek köftesi","Hingel","Keşkek"],
+    "İçecekler": ["Çay","Türk kahvesi","Ayran","Maden suyu","Portakal suyu","Limonata","Filtre kahve","Buzlu latte","Kola","Gazoz","Cappuccino","Espresso","Sıcak çikolata","Kakaolu süt","Ice tea","Smoothie","Kefir","Nar suyu","Vişne suyu","Ihlamur","Adaçayı","Salep","Milkshake","Matcha latte","Şalgam","Boza","Bubble tea","Hindistan cevizi suyu","Şerbet","Enerji içeceği"],
+    "Meyveler": ["Çilek","Kiraz","Karpuz","Kavun","Mango","Ananas","Üzüm","Şeftali","Muz","Elma","Mandalina","Portakal","Kayısı","Erik","İncir","Dut","Kivi","Armut","Ahududu","Böğürtlen","Yaban mersini","Nar","Vişne","Ejder meyvesi","Hurma","Hindistan cevizi","Greyfurt","Ayva","Avokado","Limon"],
+    "Pizza malzemeleri": ["Mozzarella","Pepperoni","Sucuk","Mantar","Domates","Zeytin","Közlenmiş biber","Mısır","Salam","Jambon","Tavuk","Kavurma","Parmesan","Cheddar","Fesleğen","Roka","Kırmızı soğan","Jalapeño","Sosis","Pastırma","Ispanak","Patlıcan","Barbekü sos","Keçi peyniri","Ton balığı","Karides","Gorgonzola","Brokoli","Ananas","Hamsi"],
+  },
+  "Dizi ve film": {
+    "Türk dizileri": ["Kurtlar Vadisi","Muhteşem Yüzyıl","Aşk-ı Memnu","Ezel","Avrupa Yakası","Leyla ile Mecnun","Çukur","Diriliş Ertuğrul","Behzat Ç.","Yaprak Dökümü","Bir Zamanlar Çukurova","Kara Sevda","Sihirli Annem","Çocuklar Duymasın","Arka Sokaklar","Kuzey Güney","Kavak Yelleri","Öyle Bir Geçer Zaman ki","Medcezir","Bizimkiler","Gibi","Şahsiyet","Yalan Dünya","Kardeş Payı","Hayat Bilgisi","Dudaktan Kalbe","Poyraz Karayel","Bir İstanbul Masalı","Masum","Prens"],
+    "Yabancı diziler": ["Breaking Bad","Game of Thrones","Friends","The Office","Stranger Things","Prison Break","La Casa de Papel","Peaky Blinders","Dark","Sherlock","The Sopranos","The Wire","Better Call Saul","Chernobyl","How I Met Your Mother","The Big Bang Theory","Squid Game","Black Mirror","The Last of Us","House of the Dragon","Narcos","Lost","The Walking Dead","Vikings","True Detective","Succession","Mr. Robot","Dexter","Wednesday","The Crown"],
+    "Dizi oyuncuları": ["Kıvanç Tatlıtuğ","Haluk Bilginer","Kenan İmirzalıoğlu","Halit Ergenç","Beren Saat","Tuba Büyüküstün","Çağatay Ulusoy","Burak Özçivit","Hande Erçel","Serenay Sarıkaya","Engin Akyürek","Aras Bulut İynemli","Kerem Bürsin","Can Yaman","Afra Saraçoğlu","Demet Özdemir","Barış Arduç","Burak Deniz","Nejat İşler","Uğur Yücel","Bergüzar Korel","Fahriye Evcen","Mert Ramazan Demir","Özge Yağız","Birce Akalay","Elçin Sangu","Okan Yalabık","Ahmet Mümtaz Taylan","Hazal Kaya","Pınar Deniz"],
+    "Filmler": ["Esaretin Bedeli","Baba","Kara Şövalye","Yüzüklerin Efendisi","Yıldızlararası","Başlangıç","Matrix","Gladyatör","Forrest Gump","Titanik","Ucuz Roman","Dövüş Kulübü","Yeşil Yol","Er Ryan'ı Kurtarmak","Schindler'in Listesi","Kuzuların Sessizliği","Geleceğe Dönüş","Jurassic Park","Yenilmezler: Oyunun Sonu","Avatar","Joker","Prestij","Parazit","Whiplash","Harry Potter ve Felsefe Taşı","Karayip Korsanları","Oppenheimer","Mad Max: Fury Road","La La Land","Truman Show"],
+    "Türk filmleri": ["Hababam Sınıfı","Tosun Paşa","Neşeli Günler","Süt Kardeşler","G.O.R.A.","Vizontele","Babam ve Oğlum","Eşkıya","Kibar Feyzo","Şabaniye","Selvi Boylum Al Yazmalım","Züğürt Ağa","Organize İşler","Recep İvedik","Yahşi Batı","Arog","Düğün Dernek","Bizim Aile","Kurtlar Vadisi Irak","Ayla","Müslüm","Hokkabaz","Gelin","Muhsin Bey","Kelebeğin Rüyası","Çakallarla Dans","Issız Adam","Bir Zamanlar Anadolu'da","Kış Uykusu","Ahlat Ağacı"],
+    "Çizgi film karakterleri": ["Sünger Bob","Homer Simpson","Tom","Jerry","Shrek","Mickey Mouse","Bugs Bunny","Scooby-Doo","Pikachu","Goku","Simba","Elsa","Naruto","Ben 10","Buzz Lightyear","Woody","Temel Reis","Pembe Panter","Kral Şakir","Keloğlan","Rick Sanchez","Peter Griffin","Garfield","Tweety","Po","Doraemon","Şimşek McQueen","Aang","Pepee","Niloya"],
+    "Süper kahramanlar": ["Süpermen","Thor","Hulk","Kaptan Marvel","Doktor Strange","Flash","Wonder Woman","Shazam","Demir Adam","Vision","Yeşil Fener","Storm","Profesör X","Aquaman","Örümcek Adam","Wolverine","Kaptan Amerika","Kara Panter","Batman","Moon Knight","Deadpool","Cyborg","Gambit","Blade","Daredevil","Kara Dul","Ant-Man","Star-Lord","Groot","Şahin Göz"],
+  },
+  "Ünlüler": {
+    "Türk şarkıcılar": ["Tarkan","Sezen Aksu","İbrahim Tatlıses","Müslüm Gürses","Ajda Pekkan","Barış Manço","Duman","Mabel Matiz","Ferdi Tayfur","Orhan Gencebay","Sertab Erener","Hadise","Zeki Müren","Bülent Ersoy","Kenan Doğulu","Sıla","Cem Karaca","Neşet Ertaş","Semicenk","Edis","Teoman","Şebnem Ferah","maNga","Mor ve Ötesi","Ceza","Athena","Zeynep Bastık","Gökhan Türkmen","Kıraç","Yıldız Tilbe"],
+    "Türk rapçiler": ["Ezhel","Ceza","Sagopa Kajmer","Uzi","Lvbel C5","Motive","Ben Fero","Murda","Reckol","Gazapizm","Şanışer","Norm Ender","Patron","Cakal","Heijan","Blok3","Organize","Allame","Contra","Joker","Server Uraz","Ati242","Mavi","Bege","Sefo","Batuflex","Khontkar","Tepki","Anıl Piyancı","Hidra"],
+    "Yabancı müzisyenler": ["Michael Jackson","Queen","The Beatles","Taylor Swift","Coldplay","Beyoncé","Eminem","Metallica","Elvis Presley","Madonna","Ed Sheeran","Rihanna","The Weeknd","Bruno Mars","Pink Floyd","AC/DC","Drake","Kanye West","Adele","Lady Gaga","Nirvana","Linkin Park","Billie Eilish","Dua Lipa","Shakira","Bob Marley","Imagine Dragons","Arctic Monkeys","Daft Punk","Frank Sinatra"],
+    "Komedyenler": ["Cem Yılmaz","Kemal Sunal","Şener Şen","Ata Demirer","Şahan Gökbakar","Yılmaz Erdoğan","Hasan Can Kaya","Tolga Çevik","Münir Özkul","Adile Naşit","Zeki Alasya","Metin Akpınar","Gülse Birsel","Demet Akbağ","Ahmet Kural","Murat Cemcir","Cengiz Bozkurt","Feyyaz Yiğit","Levent Kırca","Şafak Sezer","Gupse Özay","Ezgi Mola","Rasim Öztekin","Ufuk Özkan","Ali Atay","Serkan Keskin","Bülent Polat","İbrahim Selim","Doğu Demirkol","Ersin Korkut"],
+  },
+  "Oyun": {
+    "Video oyunları": ["Minecraft","GTA V","Red Dead Redemption 2","The Witcher 3","Elden Ring","Skyrim","League of Legends","Counter-Strike","Zelda: Breath of the Wild","God of War","Valorant","Fortnite","FIFA","Rocket League","The Sims","Call of Duty","Mount & Blade","Age of Empires II","PUBG","Clash of Clans","The Last of Us","Dark Souls","Hollow Knight","Half-Life 2","Pokémon Kırmızı","Super Mario Bros.","Among Us","Tetris","Candy Crush","Pac-Man"],
+    "Mobil oyunlar": ["Clash Royale","Brawl Stars","PUBG Mobile","Minecraft","Roblox","Among Us","Clash of Clans","Call of Duty Mobile","Genshin Impact","Free Fire","Pokémon GO","Subway Surfers","Stumble Guys","8 Ball Pool","Hay Day","Candy Crush","Fruit Ninja","Angry Birds","Temple Run","Geometry Dash","Hill Climb Racing","Plants vs. Zombies","Asphalt 9","Monopoly Go","Wordle","2048","Flappy Bird","Doodle Jump","Cut the Rope","Piano Tiles"],
+    "Masa oyunları": ["Okey","Tabu","Uno","Vampir Köylü","Monopoly","Batak","Tavla","Codenames","Activity","Sessiz sinema","İsim Şehir Hayvan","Pişti","Catan","Dixit","Jenga","Twister","Risk","Cluedo","Bil bakalım ben kimim","Kızma Birader","Scrabble","Satranç","Amiral Battı","Domino","Dama","Mangala","Adam asmaca","Taş kağıt makas","Yapboz","Sudoku"],
+  },
+  "Gezi": {
+    "Tatil yerleri": ["Kaş","Bodrum","Kapadokya","Fethiye","Çeşme","Alaçatı","Datça","Bozcaada","Kalkan","Kabak Koyu","Ayvalık","Assos","Marmaris","Olimpos","Kekova","Akyaka","Gökçeada","Şirince","Mardin","Safranbolu","Uzungöl","Ayder Yaylası","Side","Alanya","Kuşadası","Didim","Amasra","Abant","Sapanca","Uludağ"],
+    "Türkiye illeri": ["İzmir","Antalya","İstanbul","Muğla","Eskişehir","Çanakkale","Ankara","Bursa","Trabzon","Rize","Mersin","Aydın","Gaziantep","Hatay","Bolu","Sakarya","Edirne","Balıkesir","Mardin","Nevşehir","Denizli","Adana","Konya","Kayseri","Samsun","Kocaeli","Erzurum","Van","Diyarbakır","Şanlıurfa"],
+    "İstanbul semtleri": ["Moda","Bebek","Kadıköy","Beşiktaş","Cihangir","Kuzguncuk","Nişantaşı","Etiler","Caddebostan","Suadiye","Arnavutköy","Çengelköy","Ortaköy","Galata","Üsküdar","Sarıyer","Karaköy","Balat","Yeşilköy","Florya","Adalar","Beykoz","Levent","Ataşehir","Bakırköy","Fatih","Eyüp","Şile","Beylikdüzü","Büyükçekmece"],
+    "Dünya şehirleri": ["Paris","Tokyo","New York","Roma","Barselona","Londra","Rio de Janeiro","Dubai","Venedik","Floransa","Kyoto","Seul","Amsterdam","Prag","Lizbon","Viyana","Sidney","Singapur","Bangkok","Hong Kong","Los Angeles","Las Vegas","Kahire","Marakeş","Buenos Aires","Cape Town","Budapeşte","Kopenhag","Berlin","Bakü"],
+    "Ülkeler": ["İsviçre","Norveç","Japonya","Kanada","İtalya","İspanya","Hollanda","Almanya","Yeni Zelanda","Avustralya","Finlandiya","İsveç","Portekiz","Fransa","Güney Kore","Singapur","İzlanda","ABD","Yunanistan","Hırvatistan","Azerbaycan","Gürcistan","Arjantin","Brezilya","Tayland","Meksika","Fas","Endonezya","Mısır","Hindistan"],
+    "Doğa harikaları": ["Kuzey Işıkları","Büyük Kanyon","Everest","Niagara Şelalesi","Maldivler","Bora Bora","Peri bacaları","Pamukkale","Iguazu Şelaleleri","Victoria Şelalesi","Büyük Set Resifi","Amazon Ormanı","Ha Long Körfezi","Salar de Uyuni","Santorini","Norveç fiyortları","Galapagos Adaları","Yellowstone","Kilimanjaro","Matterhorn","Antelope Kanyonu","Plitvice Gölleri","Ölüdeniz","Saklıkent Kanyonu","Sahra Çölü","Uluru","Nemrut Dağı","Ağrı Dağı","Van Gölü","Dev Sekoya Ormanı"],
+  },
+  "Karışık": {
+    "Hayvanlar": ["Fil","Gergedan","Su aygırı","Kutup ayısı","Kaplan","Aslan","Ayı","Goril","Timsah","Bizon","Jaguar","Çita","Anakonda","Komodo ejderi","Kral kobra","Bal porsuğu","Kurt","Zürafa","Zebra","Kanguru","Kartal","Akrep","Köpek","Tilki","Panda","Baykuş","Kedi","Kirpi","Penguen","Tavşan"],
+    "Süper güçler": ["Telekinezi","Süper güç","Kuvvet alanı","Kurşun geçirmez deri","Süper hız","Işınlanma","Geleceği görmek","Akıl okumak","Kendini iyileştirme","Klonlanma","Ateş kontrolü","Elektrik kontrolü","Buz kontrolü","Yer çekimini kontrol etmek","Şekil değiştirme","Görünmezlik","Hava durumunu kontrol etmek","Uçmak","Duvarlardan geçmek","Ses dalgası","Dev olmak","Zehirli dokunuş","Bitki kontrolü","Röntgen görüşü","Süper zıplama","Gece görüşü","Küçülmek","Hayvanlarla konuşmak","Su altında nefes almak","Her dili konuşmak"],
+    "Meslekler": ["Asker","Dağ rehberi","Doktor","Hemşire","Balıkçı","Çiftçi","Marangoz","Mühendis","Elektrikçi","İtfaiyeci","Botanikçi","Aşçı","Pilot","Dalgıç","Kasap","Veteriner","Polis","Astronot","Psikolog","Mimar","Futbolcu","Yazılımcı","Öğretmen","Berber","Gazeteci","Müzisyen","Oyuncu","Avukat","Muhasebeci","YouTuber"],
+    "Arabalar": ["Koenigsegg","Bugatti","McLaren","Ferrari","Lamborghini","Porsche","Aston Martin","Nissan GT-R","Tesla","Mercedes","BMW","Audi","Ford Mustang","Chevrolet Camaro","Dodge Challenger","Bentley","Rolls-Royce","Honda Civic","Volkswagen","Toyota","Volvo","Mini Cooper","Togg","Renault Clio","Land Rover Defender","Jeep Wrangler","Fiat Doblo","Tofaş Şahin","Lada Niva","Anadol"],
+    "Bilim insanları": ["Albert Einstein","Isaac Newton","Nikola Tesla","Marie Curie","Leonardo da Vinci","Galileo Galilei","Richard Feynman","Niels Bohr","Alan Turing","Stephen Hawking","Charles Darwin","Louis Pasteur","Thomas Edison","Dmitri Mendeleyev","Johannes Kepler","Nikolaus Kopernik","Arşimet","El-Harezmi","İbn-i Sina","Aziz Sancar","Rosalind Franklin","Gregor Mendel","Ada Lovelace","Cahit Arf","Carl Sagan","Pisagor","Uluğ Bey","Ali Kuşçu","El-Cezeri","Gazi Yaşargil"],
+    "Teknolojik eşyalar": ["Akıllı telefon","Laptop","Buzdolabı","Çamaşır makinesi","Klima","Masaüstü bilgisayar","Robot süpürge","Mikrodalga fırın","Akıllı televizyon","Tablet","Air fryer","Kahve makinesi","Kablosuz kulaklık","Powerbank","Akıllı saat","Elektrikli bisiklet","Saç kurutma makinesi","Oyun konsolu","Elektrikli scooter","Akıllı ev asistanı","Bluetooth hoparlör","Güneş paneli","GPS cihazı","Projeksiyon cihazı","Fotoğraf makinesi","E-kitap okuyucu","Uydu telefonu","VR gözlüğü","Drone","3D yazıcı"],
+    "Telefon uygulamaları": ["WhatsApp","Google Haritalar","YouTube","Instagram","Kamera","Gmail","Spotify","Netflix","Trendyol","Yemeksepeti","Google Çeviri","Takvim","TikTok","X","Telegram","Getir","BiTaksi","Hesap makinesi","Duolingo","Hava durumu","Discord","Reddit","LinkedIn","Twitch","El feneri","Shazam","Pinterest","Threads","Snapchat","Facebook"],
+    "Hafta sonu planları": ["Konser","Kamp","Maç izlemek","Serpme kahvaltı","Sinema","Boğaz turu","Mangal","Piknik","Su parkı","Lunapark","Kaçış oyunu","Go-kart","Paintball","Bowling","Karaoke","Stand-up gösterisi","Plaj","Doğa yürüyüşü","Tiyatro","Kutu oyunu gecesi","Bisiklet turu","Yüzme havuzu","Evde dizi maratonu","Kafe gezisi","Spa","Müze gezisi","Balık tutmak","Yemek kursu","Alışveriş merkezi","Bütün gün uyumak"],
+    "Okul dersleri": ["Beden eğitimi","Müzik","Resim","Tiyatro","Kodlama","Robotik","Astronomi","Psikoloji","İngilizce","Bilişim","Tarih","Coğrafya","Satranç","Biyoloji","Felsefe","Edebiyat","Girişimcilik","Ekonomi","İlk yardım","Sosyoloji","Türkçe","Teknoloji tasarım","Almanca","Mantık","Rehberlik","Trafik ve güvenlik","Fizik","Kimya","Matematik","Geometri"],
+  },
+};
+const GROUP_ICONS = {"Spor": "⚽", "Yemek": "🍔", "Dizi ve film": "🎬", "Ünlüler": "🎤", "Oyun": "🎮", "Gezi": "✈️", "Karışık": "🧩"};
+const PRESETS = Object.assign({}, ...Object.values(GROUPS));
+/* Dengeli seçim: havuz güçlüden zayıfa sıralı ve ardışık her iki ürün denk bir ikili.
+   15 ikili 5 güç kademesine bölünür, her kademeden rastgele bir ikili seçilir:
+   10 üründe hep 2 çok güçlü, 2 güçlü, 2 orta, 2 zayıf, 2 çok zayıf ürün olur ve her ürünün bir dengi gelir. */
+function pickBalanced(pool, n){
+  const pairs = [];
+  for(let i=0; i+1<pool.length; i+=2) pairs.push([pool[i], pool[i+1]]);
+  const tiers = Math.max(1, Math.floor(n/2)), size = Math.floor(pairs.length / tiers);
+  let items = [];
+  for(let t=0; t<tiers; t++){
+    const from = t*size, to = (t === tiers-1) ? pairs.length : from + size;
+    items.push(...pairs[from + Math.floor(Math.random()*(to-from))]);
+  }
+  for(let i=items.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [items[i],items[j]] = [items[j],items[i]]; }
+  return items;
+}
+/* Her kategorinin sorusu: hakem kazananı yalnızca buna göre seçer, fiyatlar önemsizdir. */
+const QUESTIONS = {
+  "Milli futbolcular": "Bu 5 oyuncuyla halı sahada maç yapsalar hangi takım kazanır?",
+  "Dünya yıldızları": "Bu 5 yıldızla 5'e 5 maç yapsalar hangi takım kazanır?",
+  "Efsane futbolcular": "Efsaneler en iyi dönemlerinde 5'e 5 karşılaşsa hangi takım kazanır?",
+  "Basketbolcular": "Bu 5 oyuncu ilk beş olarak sahaya çıksa hangi takım kazanır?",
+  "Spor dalları": "Bir hafta boyunca sadece bu 5 sporu izleyebilsen hangi takımın haftası daha heyecanlı geçer?",
+  "Sokak lezzetleri": "Gece yarısı sokak lezzetleri turuna çıksalar hangi takımın durakları daha lezzetli olur?",
+  "Tatlılar": "Bayram sofrasına konsalar hangi takımın tatlıları daha önce biter?",
+  "Kahvaltılıklar": "Hangi takım daha güzel bir pazar kahvaltısı sofrası kurar?",
+  "Ana yemekler": "Bu 5 yemekle lokanta açsalar hangi takımın lokantası daha çok müşteri çeker?",
+  "İçecekler": "Bir yıl boyunca sadece bu 5 içeceği içebilsen hangi takım daha mutlu olur?",
+  "Meyveler": "Bu 5 meyveyle meyve tabağı yapılsa hangi takımın tabağı daha önce biter?",
+  "Pizza malzemeleri": "5 malzemenin hepsi tek bir pizzaya konsa hangi takımın pizzası daha lezzetli olur?",
+  "Türk dizileri": "Bu 5 diziyle bir televizyon kanalı kurulsa hangi kanal reytinglerde kazanır?",
+  "Yabancı diziler": "Bir hafta sonu dizi maratonu için hangi takımın 5 dizisi daha iyi?",
+  "Filmler": "Bu 5 filmle bir film gecesi yapılsa hangi takımın gecesi daha unutulmaz olur?",
+  "Türk filmleri": "Bayram tatilinde televizyonda yayınlansalar hangi takımın filmleri daha çok izlenir?",
+  "Çizgi film karakterleri": "Bu 5 karakter aynı çizgi filmde olsa hangi takımın filmi daha çok izlenir?",
+  "Süper kahramanlar": "Savaşsalar hangi takım kazanır?",
+  "Türk şarkıcılar": "Aynı gece iki ayrı konser verilse hangi takımın konserine daha çok kişi gelir?",
+  "Yabancı müzisyenler": "Aynı festivalde iki sahne kurulsa hangi takımın sahnesi daha büyük kalabalık toplar?",
+  "Video oyunları": "Bir yıl boyunca sadece bu 5 oyunu oynayabilsen hangi takım daha çok eğlenir?",
+  "Tatil yerleri": "Bir yaz boyunca bu 5 yeri gezsen hangi takımın tatili daha güzel geçer?",
+  "Dünya şehirleri": "Bu 5 şehirle dünya turu yapılsa hangi takımın turu daha unutulmaz olur?",
+  "Ülkeler": "5 ülke birleşip tek bir ülke olsa hangi takımın ülkesinde yaşamak daha güzel olur?",
+  "İstanbul semtleri": "Bu 5 semtte sırayla birer yıl yaşasan hangi takımın 5 yılı daha keyifli geçer?",
+  "Doğa harikaları": "Bu 5 yere doğa gezisi yapılsa hangi takımın gezisi daha etkileyici olur?",
+  "Hayvanlar": "Hayvanlar karada bir arenada takım halinde savaşsa hangi takım kazanır?",
+  "Arabalar": "Takımlar bu 5 arabayla bayrak yarışı yapsa hangi takım kazanır?",
+  "Süper güçler": "Bu 5 güce sahip iki kişi düello etse hangisi kazanır?",
+  "Meslekler": "Bu 5 kişi ıssız bir adaya düşse hangi takım hayatta kalıp kurtulur?",
+  "Bilim insanları": "Dünyayı kurtaracak bir problem verilse hangi takım daha önce çözer?",
+  "Teknolojik eşyalar": "Bir yıl boyunca sadece bu 5 eşyayı kullanabilsen hangi takımın hayatı daha kolay olur?",
+  "Hafta sonu planları": "Bu 5 planla geçen hafta sonları hangi takım için daha eğlenceli olur?",
+  "Brezilyalı futbolcular": "Bu 5 Brezilyalı en iyi dönemlerinde 5'e 5 karşılaşsa hangi takım kazanır?",
+  "Süper Lig efsaneleri": "Bu 5 Süper Lig efsanesi en iyi dönemlerinde halı sahada karşılaşsa hangi takım kazanır?",
+  "Teknik direktörler": "Bu 5 hoca aynı takımı sırayla birer sezon çalıştırsa hangi takımın 5 sezonu daha başarılı geçer?",
+  "Komedyenler": "Aynı akşam iki ayrı komedi gösterisi olsa hangi takımın salonu daha çok güler?",
+  "Masa oyunları": "Arkadaşlarla bir oyun gecesi yapılsa hangi takımın 5 oyunuyla gece daha eğlenceli geçer?",
+  "Türkiye illeri": "Bu 5 ilde sırayla birer yıl yaşasan hangi takımın 5 yılı daha güzel geçer?",
+  "Telefon uygulamaları": "Bir yıl boyunca telefonunda sadece bu 5 uygulama olsa hangi takımın yılı daha rahat geçer?",
+  "Okul dersleri": "Bir dönem boyunca sadece bu 5 dersi alsan hangi takımın dönemi daha keyifli geçer?",
+  "Türk rapçiler": "Aynı gece iki ayrı rap konseri olsa hangi takımın konserine daha çok kişi gelir?",
+  "Dizi oyuncuları": "Bu 5 oyuncuyla bir dizi çekilse hangi takımın dizisi reytinglerde kazanır?",
+  "Türk kulüpleri": "Bu 5 kulübün taraftarları aynı statta tezahürat yarışı yapsa hangi takım kazanır?",
+  "Olimpiyat sporcularımız": "Bu 5 sporcuyla bir olimpiyat takımı kurulsa hangi takım daha çok madalya kazanır?",
+  "Mobil oyunlar": "Bir ay boyunca telefonda sadece bu 5 oyunu oynayabilsen hangi takım daha çok eğlenir?",
+};
+const questionOf = cat => QUESTIONS[cat] || "Hangi takımın kadrosu daha iyi?";
+const SURPRISE = "__surpriz__";
+const SLOTS = 5;
+const STEPS = [1,2,3,5];
+const KEY = "acik-arttirma-v1";
+const DEFAULT = () => ({
+  phase:"setup",
+  settings:{budget:20,start:1,slots:SLOTS,timer:0},
+  names:["",""],
+  choice:SURPRISE, category:"", played:[],
+  players:[], items:[], lot:0, step:1,
+  cur:null, log:[], verdict:null
+});
+
+let S = load() || DEFAULT();
+// Her açılışta ana menüden başla: yarıda kalan oyun silinir, isimler ve ayarlar kalır
+if(S.phase !== "setup"){ S.phase = "setup"; S.cur = null; }
+if(S.names && S.names[0] === "Ayşe" && S.names[1] === "Mert") S.names = ["",""]; // eski varsayılan adlar
+let tick = null, confirmReset = false, setupError = "";
+
+function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tl = n => n.toLocaleString("tr-TR") + " TL";
+const pad2 = n => String(n).padStart(2,"0");
+const player = id => S.players.find(p => p.id === id);
+const other = id => id === 1 ? 2 : 1;
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2200);
+}
+
+/* ---------- Ses ---------- */
+let actx = null;
+function ac(){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ actx = null; } return actx; }
+function knock(times=1){
+  const a = ac(); if(!a) return;
+  try{ for(let i=0;i<times;i++){
+    const t0 = a.currentTime + i*0.16, o = a.createOscillator(), g = a.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(180, t0); o.frequency.exponentialRampToValueAtTime(60, t0+0.12);
+    g.gain.setValueAtTime(0.5, t0); g.gain.exponentialRampToValueAtTime(0.001, t0+0.15);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0+0.16);
+  } }catch(e){}
+}
+function blip(){
+  const a = ac(); if(!a) return;
+  try{ const t0 = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = 880; g.gain.setValueAtTime(0.12, t0); g.gain.exponentialRampToValueAtTime(0.001, t0+0.08);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0+0.09); }catch(e){}
+}
+
+/* ---------- Oyun kuralları ----------
+   Her ürün 1 TL'den açılır, ilk söz hakkı ürün ürün değişir.
+   Sırası gelen ya teklif verir (ilk teklif 1 TL, sonrakiler + artış) ya da bırakır.
+   Bırakırsa ürün rakibine o anki fiyattan gider.
+   Herkesin S.settings.slots kadar slotu var. Her boş slot için 1 TL kenarda kalmak zorunda.
+   Biri slotlarını doldurunca diğeri kalan ürünlerden 1 TL'ye seçer; ürün yetmeyecekse geçemez. */
+const empty = p => S.settings.slots - p.won.length;
+const maxBid = p => p.balance - (empty(p) - 1) * S.settings.start;
+const remainingItems = () => S.items.length - S.lot;
+function startGame(){
+  const names = S.names.map((n,i) => n.trim() || `Oyuncu ${i+1}`);
+  const st = S.settings;
+  st.start = 1; st.slots = SLOTS;
+  if(!(st.budget >= st.slots)){ setupError = `Bütçe en az ${st.slots} TL olmalı (her slot için 1 TL).`; return render(); }
+  let cat = S.choice;
+  if(cat === SURPRISE || !PRESETS[cat]){
+    const all = Object.keys(PRESETS), fresh = all.filter(k => !S.played.includes(k));
+    const pool = fresh.length ? fresh : all;
+    cat = pool[Math.floor(Math.random()*pool.length)];
+  }
+  S.category = cat;
+  if(!S.played.includes(cat)) S.played.push(cat);
+  const items = pickBalanced(PRESETS[cat], st.slots*2);
+  setupError = "";
+  S.players = names.map((name,i) => ({id:i+1, name, balance:st.budget, won:[]}));
+  S.items = items; S.lot = 0; S.log = []; S.verdict = null; S.step = 1; S.phase = "duel";
+  newLot(); save(); render();
+}
+function newLot(){
+  const a = empty(S.players[0]) > 0, b = empty(S.players[1]) > 0;
+  const solo = a && b ? null : (a ? 1 : 2);
+  S.cur = {price:S.settings.start, holder:null, turn: solo || (S.lot % 2) + 1, solo, bids:[], deadline:null, paused:false, left:null, result:null};
+  armTimer();
+}
+function gameOver(){ return S.lot + 1 >= S.items.length || S.players.every(p => empty(p) <= 0); }
+function canSkip(pid){ return remainingItems() > empty(player(pid)); }
+function armTimer(){
+  if(S.settings.timer > 0){ S.cur.deadline = Date.now() + S.settings.timer*1000; S.cur.paused = false; S.cur.left = null; }
+}
+function nextAmount(){ return S.cur.holder == null ? S.step : S.cur.price + S.step; } // açılışta seçilen artış kadar
+function canRaise(pid){ return nextAmount() <= maxBid(player(pid)); }
+
+function soloPick(pid, take){
+  const c = S.cur, p = player(pid), item = S.items[S.lot];
+  if(take){
+    p.balance -= S.settings.start; p.won.push({item, price:S.settings.start});
+    c.result = {sold:true, pid, price:S.settings.start, solo:true};
+    S.log.unshift({lot:S.lot+1, item, pid, price:S.settings.start});
+    knock(2);
+  }else{
+    if(!canSkip(pid)){ toast("Kalan ürünler boş slotlarına ancak yetiyor, geçemezsin."); return; }
+    c.result = {sold:false, solo:true, reason:`${p.name} bu ürünü geçti`};
+    S.log.unshift({lot:S.lot+1, item, pid:null, price:0});
+  }
+  c.deadline = null; save(); render();
+}
+
+function raise(pid){
+  const c = S.cur;
+  if(S.phase !== "duel" || c.result || c.turn !== pid) return;
+  if(c.solo) return soloPick(pid, true);
+  const p = player(pid), amount = nextAmount();
+  if(amount > maxBid(p)){ toast(`${p.name} en fazla ${tl(Math.max(0,maxBid(p)))} verebilir (boş slotlar için para ayırmalı). Sadece bırakabilir.`); return; }
+  c.price = amount; c.holder = pid; c.turn = other(pid);
+  c.bids.unshift({pid, price:amount});
+  armTimer(); blip(); save(); render(); bumpPrice();
+}
+function fold(pid, byTimeout){
+  const c = S.cur;
+  if(S.phase !== "duel" || c.result || c.turn !== pid) return;
+  if(c.solo){ if(byTimeout && !canSkip(pid)) return soloPick(pid, true); return soloPick(pid, false); }
+  // Açılışta bırakılamaz; süre dolduysa en düşük tutarla açılmış sayılır
+  if(c.holder == null){ if(byTimeout){ const keep = S.step; S.step = S.settings.start; raise(pid); S.step = keep; save(); } return; }
+  const buyerId = other(pid), buyer = player(buyerId), price = c.holder == null ? S.settings.start : c.price;
+  const item = S.items[S.lot];
+  if(buyer.balance < price){
+    c.result = {sold:false, folder:pid, reason:`${buyer.name} için bakiye yetmedi`};
+    S.log.unshift({lot:S.lot+1, item, pid:null, price:0});
+  }else{
+    buyer.balance -= price; buyer.won.push({item, price});
+    c.price = price;
+    c.result = {sold:true, pid:buyerId, price, folder:pid, timeout:!!byTimeout};
+    S.log.unshift({lot:S.lot+1, item, pid:buyerId, price});
+    knock(3);
+  }
+  c.deadline = null; save(); render();
+}
+function undo(){
+  const c = S.cur;
+  if(!c || c.result || !c.bids.length) return;
+  const last = c.bids.shift(), prev = c.bids[0];
+  c.price = prev ? prev.price : S.settings.start;
+  c.holder = prev ? prev.pid : null;
+  c.turn = last.pid;
+  armTimer(); save(); render();
+}
+function nextLot(){
+  if(!S.cur || !S.cur.result) return;
+  if(gameOver()){ S.phase = "end"; S.cur = null; }
+  else { S.lot++; newLot(); }
+  save(); render();
+}
+function togglePause(){
+  const c = S.cur; if(!c || c.result || !S.settings.timer) return;
+  if(c.paused){ c.deadline = Date.now() + c.left; c.paused = false; c.left = null; }
+  else { c.left = Math.max(0, c.deadline - Date.now()); c.paused = true; }
+  save(); render();
+}
+function backToSetup(){
+  stopTick();
+  S.phase = "setup"; S.cur = null; confirmReset = false; save(); render();
+}
+function hardReset(){ stopTick(); S = DEFAULT(); confirmReset = false; save(); render(); }
+
+/* ---------- Süre ---------- */
+function stopTick(){ if(tick){ clearInterval(tick); tick = null; } }
+function ensureTick(){ stopTick(); if(S.phase === "duel" && S.settings.timer > 0){ tick = setInterval(updateTimer, 100); updateTimer(); } }
+let lastCall = "";
+function updateTimer(){
+  const c = S.cur, bar = $("#bar"), call = $("#call"), secs = $("#secs");
+  if(!c || !bar) return;
+  const total = S.settings.timer*1000;
+  if(c.result){ bar.firstElementChild.style.transform = "scaleX(0)"; call.textContent = ""; secs.textContent = ""; return; }
+  const left = c.paused ? c.left : Math.max(0, c.deadline - Date.now());
+  bar.firstElementChild.style.transform = `scaleX(${left/total})`;
+  bar.classList.toggle("low", left <= 3000);
+  secs.textContent = c.paused ? "duraklatıldı" : (left/1000).toFixed(1) + " sn";
+  const ceil = Math.ceil(left/1000);
+  const txt = c.paused ? "" : ceil === 3 ? "Bir…" : ceil === 2 ? "İki…" : ceil === 1 ? "Üç…" : "";
+  if(txt !== lastCall){ call.textContent = txt; if(txt) knock(1); lastCall = txt; }
+  if(!c.paused && left <= 0){ lastCall = ""; fold(c.turn, true); }
+}
+function bumpPrice(){ const el = $("#price"); if(!el) return; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+
+/* ---------- Görünümler ---------- */
+function render(){
+  renderTop();
+  const app = $("#app");
+  if(S.phase === "setup"){ stopTick(); app.innerHTML = viewSetup(); bindSetup(); }
+  else if(S.phase === "duel"){ app.innerHTML = viewDuel(); bindDuel(); ensureTick(); }
+  else { stopTick(); app.innerHTML = viewEnd(); bindEnd(); }
+}
+function renderTop(){
+  const el = $("#topActions");
+  if(S.phase === "setup"){ el.innerHTML = ""; return; }
+  el.innerHTML = confirmReset
+    ? `<div class="confirm"><span>Oyun silinsin mi?</span><button class="btn danger" data-act="reset-yes">Evet, sil</button><button class="btn" data-act="reset-no">Vazgeç</button></div>`
+    : `${S.phase==="duel" ? `<button class="btn ghost" data-act="finish">Oyunu bitir</button>` : ""}<button class="btn ghost danger" data-act="reset">Yeni oyun</button>`;
+  el.onclick = e => {
+    const a = e.target.closest("[data-act]")?.dataset.act;
+    if(a === "reset"){ confirmReset = true; renderTop(); }
+    else if(a === "reset-no"){ confirmReset = false; renderTop(); }
+    else if(a === "reset-yes"){ hardReset(); }
+    else if(a === "finish"){ S.phase = "end"; S.cur = null; save(); render(); }
+  };
+}
+
+function viewSetup(){
+  const st = S.settings;
+  return `<section class="setup">
+    <div class="panel">
+      <div><div class="label">Adım 1</div><h2>Rakipler ve kurallar</h2></div>
+      <div class="vs-edit">
+        <input class="input" id="name1" value="${esc(S.names[0])}" placeholder="Oyuncu 1" maxlength="20" aria-label="1. oyuncunun adı">
+        <span class="vs">VS</span>
+        <input class="input" id="name2" value="${esc(S.names[1])}" placeholder="Oyuncu 2" maxlength="20" aria-label="2. oyuncunun adı">
+      </div>
+      <div class="row">
+        <div class="field"><label for="budget">Bütçe (kişi başı, TL)</label><input class="input mono" id="budget" type="number" min="1" value="${st.budget}"></div>
+        <div class="field"><span class="field-label">Slot (kişi başı)</span><div class="input mono fixed">${SLOTS}</div></div>
+      </div>
+      <div class="field"><label for="timer">Düşünme süresi</label>
+        <select class="input" id="timer">
+          ${[[0,"Süre yok"],[5,"5 saniye"],[8,"8 saniye"],[10,"10 saniye"],[15,"15 saniye"]].map(([v,t]) => `<option value="${v}" ${st.timer==v?"selected":""}>${t}</option>`).join("")}
+        </select>
+        <span class="hint">Süre biterse sırası gelen oyuncu bırakmış sayılır.</span>
+      </div>
+      <ul class="rules">
+        <li>Her üründe ilk söz hakkı olan ürünü açmak zorunda, bırakamaz: en az 1 TL, istersen daha fazlasıyla açarsın. İlk söz her üründe değişir.</li>
+        <li>Sıran gelince ya fiyatı artırırsın ya da bırakırsın. Bırakırsan ürün o anki fiyattan rakibine gider.</li>
+        <li>Amaç slotlarını doldurmak. Her boş slot için 1 TL kenarda kalmak zorunda.</li>
+        <li>Biri slotlarını doldurunca diğeri kalan ürünlerden 1 TL'ye seçer.</li>
+        <li>Her kategorinin bir sorusu var. Sonunda hakem, fiyatlara bakmadan, soruya göre hangi takımın kazandığını söyler.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div><div class="label">Adım 2</div><h2>Kategori seç</h2></div>
+      <span class="hint">Her kategoride 30 ürünlük havuz var. Her oyunda dengeli 10 tanesi gelir (her güçlü ürünün denk bir rakibi de vardır) ve oyun başlayınca birer birer ortaya çıkar.</span>
+      <button class="cat surprise ${S.choice===SURPRISE?"on":""}" data-cat="${SURPRISE}" aria-pressed="${S.choice===SURPRISE}">
+        <b>Sürpriz kategori</b><span>Kategori de oyun başlayınca açıklanır</span>
+      </button>
+      <div class="groups">
+        ${Object.entries(GROUPS).map(([g, cats]) => {
+          const keys = Object.keys(cats), open = S.openGroup === g, has = keys.includes(S.choice);
+          const tile = `<button class="gtile ${open?"open":""} ${has?"has":""}" data-group="${esc(g)}" aria-expanded="${open}">
+            <span class="gicon" aria-hidden="true">${GROUP_ICONS[g] || ""}</span><b>${esc(g)}</b>
+            <span class="gcount">${keys.length} kategori${has ? " · seçili" : ""}</span></button>`;
+          const panel = open ? `<div class="gpanel">${keys.map(k => `<button class="cat ${S.choice===k?"on":""}" data-cat="${esc(k)}" aria-pressed="${S.choice===k}"><b>${esc(k)}</b><span>${esc(questionOf(k))}</span>${S.played.includes(k) ? `<span class="played">oynandı</span>` : ""}</button>`).join("")}</div>` : "";
+          return tile + panel;
+        }).join("")}
+      </div>
+    </div>
+    <div class="setup-foot">
+      <span class="error" role="alert">${esc(setupError)}</span>
+      <button class="btn primary big" id="startBtn">Düelloyu başlat</button>
+    </div>
+  </section>`;
+}
+function bindSetup(){
+  $("#name1").oninput = e => { S.names[0] = e.target.value; save(); };
+  $("#name2").oninput = e => { S.names[1] = e.target.value; save(); };
+  $("#budget").oninput = e => { S.settings.budget = Math.floor(+e.target.value); save(); };
+  $("#timer").onchange = e => { S.settings.timer = +e.target.value; save(); };
+  document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { S.choice = b.dataset.cat; save(); render(); });
+  document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => { S.openGroup = S.openGroup === b.dataset.group ? null : b.dataset.group; save(); render(); });
+  $("#startBtn").onclick = startGame;
+}
+
+function slotsHTML(p){
+  const cells = [];
+  for(let i=0;i<S.settings.slots;i++){
+    const w = p.won[i];
+    cells.push(w ? `<li class="slot full"><span>${esc(w.item)}</span><span class="mono">${tl(w.price)}</span></li>`
+                 : `<li class="slot"><span class="muted">Boş slot</span></li>`);
+  }
+  return `<ul class="slots">${cells.join("")}</ul>`;
+}
+function viewPlayer(p, side){
+  const c = S.cur, active = !c.result && c.turn === p.id, holding = c.holder === p.id;
+  const full = empty(p) <= 0;
+  const keys = p.id === 1 ? ["A","S"] : ["K","L"];
+  let actions;
+  if(full){
+    actions = `<span class="done-tag">SLOTLAR DOLDU</span>`;
+  }else if(c.solo){
+    const skip = canSkip(p.id);
+    actions = `<button class="btn primary big" data-raise="${p.id}" ${active ? "" : "disabled"}>Al · ${tl(S.settings.start)}<span class="kbd">${keys[0]}</span></button>
+      <button class="btn big" data-fold="${p.id}" ${active && skip ? "" : "disabled"}>Geç<span class="kbd">${keys[1]}</span></button>
+      ${active ? `<span class="hint">${skip ? `Rakip doldu. Kalan ürünlerden ${empty(p)} tane seçeceksin.` : "Kalan ürünler boş slotlarına ancak yetiyor, bunu almak zorundasın."}</span>` : ""}`;
+  }else{
+    const amt = nextAmount(), ok = canRaise(p.id), foldPrice = c.holder == null ? S.settings.start : c.price;
+    actions = `<button class="btn primary big" data-raise="${p.id}" ${active && ok ? "" : "disabled"}>${!active || ok ? `${c.holder == null ? "Aç" : "Artır"} · ${tl(amt)}` : `Sınır ${tl(Math.max(0,maxBid(p)))}`}<span class="kbd">${keys[0]}</span></button>
+      <button class="btn big" data-fold="${p.id}" ${active && c.holder != null ? "" : "disabled"}>Bırak<span class="kbd">${keys[1]}</span></button>
+      ${active && c.holder == null ? `<span class="hint">İlk söz sende: bırakamazsın. Açılış tutarını artış seçicisinden belirle.</span>` : active ? `<span class="hint">Bırakırsan ürün ${tl(foldPrice)} fiyatla ${esc(player(other(p.id)).name)} oyuncusuna gider.</span>` : ""}`;
+  }
+  return `<div class="panel player ${side} ${active?"active":"waiting"}">
+    ${active ? `<span class="turn-tag">SIRA SENDE</span>` : `<span class="wait-tag">${c.result || full ? "" : "rakibi bekliyor"}</span>`}
+    <div class="player-top"><span class="paddle-mini">${pad2(p.id)}</span><span class="player-name">${esc(p.name)}</span></div>
+    <div class="money">
+      <div><div class="label">Bakiye</div><div class="balance">${tl(p.balance)}</div></div>
+      ${full ? "" : `<div><div class="label">En fazla</div><div class="mono max">${tl(Math.max(0,maxBid(p)))}</div></div>`}
+    </div>
+    <div class="player-meta"><span>${p.won.length}/${S.settings.slots} slot</span>${holding ? `<span class="holder-tag">SON TEKLİF ONUN</span>` : ""}</div>
+    ${slotsHTML(p)}
+    <div class="player-actions">${actions}</div>
+  </div>`;
+}
+
+function viewDuel(){
+  const c = S.cur, item = S.items[S.lot], res = c.result;
+  const turnP = player(c.turn), holder = c.holder != null ? player(c.holder) : null;
+  const timerOn = S.settings.timer > 0;
+  let resHTML = "";
+  if(res){
+    const folder = res.folder ? player(res.folder) : null;
+    const sub = res.solo ? (res.sold ? "Slota eklendi." : esc(res.reason || ""))
+      : res.sold ? `${esc(folder.name)} ${res.timeout ? "süreyi doldurdu" : "bıraktı"}.` : esc(res.reason || "");
+    resHTML = `<div class="sold-layer"><div>
+      <div class="stamp ${res.sold?"":"unsold"}"><b>${res.sold ? (res.solo ? "ALINDI" : "SATILDI") : (res.solo ? "GEÇİLDİ" : "SATILMADI")}</b>
+        <span>${res.sold ? `${esc(player(res.pid).name)} · ${tl(res.price)}` : esc(item)}</span></div>
+      <div class="sold-sub">${sub}</div>
+      <div class="sold-actions"><button class="btn primary big" id="nextBtn">${gameOver() ? "Sonuçları gör" : "Sonraki ürün"}<span class="kbd">Enter</span></button></div>
+    </div></div>`;
+  }
+  return `<section class="wrap">
+    <div class="duel">
+      ${viewPlayer(S.players[0], "side-a")}
+      <div class="panel podium">
+        <div class="lot-head">
+          <span class="lot-no">ÜRÜN ${pad2(S.lot+1)} / ${pad2(S.items.length)}</span>
+          <span class="label">${esc(S.category || "Açık Arttırma")}</span>
+        </div>
+        <div class="question">${esc(questionOf(S.category))}</div>
+        <h2 class="item-name">${esc(item)}</h2>
+        <div class="price" id="price">${c.price.toLocaleString("tr-TR")}<small>TL</small></div>
+        <div class="status">${c.solo
+          ? `<b>${esc(player(other(c.solo)).name)}</b> slotlarını doldurdu. <b>${esc(turnP.name)}</b> kalan ${remainingItems()} üründen seçiyor.`
+          : holder
+          ? `Son teklif: <b>${esc(holder.name)}</b> · Sıra: <b>${esc(turnP.name)}</b>`
+          : `İlk söz: <b>${esc(turnP.name)}</b> · ürünü açmak zorunda, bırakamaz`}</div>
+        ${timerOn ? `<div class="timer">
+          <div class="timer-top"><span class="call" id="call" aria-live="polite"></span><span class="label" id="secs"></span></div>
+          <div class="bar" id="bar"><i></i></div></div>` : ""}
+        <div class="steps" ${c.solo ? "hidden" : ""}>
+          <span class="label">Artış</span>
+          <div class="seg" role="group" aria-label="Artış miktarı">
+            ${STEPS.map(v => `<button data-step="${v}" aria-pressed="${S.step===v}">+${v}</button>`).join("")}
+          </div>
+          <input class="input mono custom-step" id="customStep" type="number" min="1" placeholder="özel" value="${STEPS.includes(S.step)?"":S.step}" aria-label="Özel artış miktarı">
+        </div>
+        <div class="podium-actions">
+          <button class="btn" id="undoBtn" ${c.bids.length && !res ? "" : "disabled"}>Geri al<span class="kbd">Z</span></button>
+          ${timerOn ? `<button class="btn" id="pauseBtn" ${res?"disabled":""}>${c.paused?"Devam et":"Duraklat"}<span class="kbd">P</span></button>` : ""}
+        </div>
+        ${c.bids.length ? `<div><div class="label" style="margin-bottom:6px">Teklifler</div><div class="bids">${c.bids.map(b => `<div><span>${esc(player(b.pid).name)}</span><span class="mono">${tl(b.price)}</span></div>`).join("")}</div></div>` : ""}
+        ${resHTML}
+      </div>
+      ${viewPlayer(S.players[1], "side-b")}
+    </div>
+    <div class="panel ledger-panel">
+      <div class="side-head"><h2>Satış defteri</h2><span class="hint mono">${S.log.filter(l=>l.pid).length} satış</span></div>
+      <div class="ledger">${S.log.length ? S.log.map(l => `<div class="ledger-row">
+        <span class="label">${pad2(l.lot)}</span>
+        <div><div class="item">${esc(l.item)}</div><div class="who">${l.pid ? esc(player(l.pid).name) : "satılmadı"}</div></div>
+        <span class="mono">${l.pid ? tl(l.price) : "–"}</span></div>`).join("") : `<div class="empty">Satılan ürünler burada listelenecek.</div>`}</div>
+    </div>
+  </section>`;
+}
+function bindDuel(){
+  document.querySelectorAll("[data-raise]").forEach(b => b.onclick = () => raise(+b.dataset.raise));
+  document.querySelectorAll("[data-fold]").forEach(b => b.onclick = () => fold(+b.dataset.fold));
+  document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { S.step = +b.dataset.step; save(); render(); });
+  const cs = $("#customStep");
+  cs.onchange = () => { const v = Math.floor(+cs.value); if(v > 0){ S.step = v; save(); render(); } };
+  $("#undoBtn").onclick = undo;
+  $("#pauseBtn") && ($("#pauseBtn").onclick = togglePause);
+  $("#nextBtn") && ($("#nextBtn").onclick = nextLot);
+  lastCall = "";
+}
+
+function viewEnd(){
+  const sold = S.log.filter(l => l.pid);
+  const top = sold.slice().sort((a,b) => b.price - a.price)[0];
+  const cheap = sold.slice().sort((a,b) => a.price - b.price)[0];
+  const spend = p => p.won.reduce((s,w) => s + w.price, 0);
+  return `<section class="wrap">
+    <div class="results-head">
+      <div><div class="label">${esc(S.category || "Açık Arttırma")} · ${esc(S.players[0].name)} vs ${esc(S.players[1].name)}</div><h2>Açık arttırma bitti</h2><div class="question" style="margin-top:8px">${esc(questionOf(S.category))}</div></div>
+      <button class="btn" id="sameBtn">Aynı ikiliyle yeni kategori</button>
+    </div>
+    ${viewJudge(sold.length)}
+    ${sold.length ? `<div class="highlights">
+      ${top ? `<div class="hl">En pahalı: <b>${esc(top.item)}</b> · ${esc(player(top.pid).name)} · <span class="mono">${tl(top.price)}</span></div>` : ""}
+      ${cheap && cheap !== top ? `<div class="hl">En ucuz kapış: <b>${esc(cheap.item)}</b> · ${esc(player(cheap.pid).name)} · <span class="mono">${tl(cheap.price)}</span></div>` : ""}
+      <div class="hl">Satılmayan: <b>${S.log.length - sold.length}</b></div>
+    </div>` : ""}
+    <div class="results">
+      ${S.players.map(p => `<div class="panel res">
+        <div class="res-top"><span class="paddle-mini">${pad2(p.id)}</span><h3>${esc(p.name)}</h3></div>
+        <div class="res-nums"><div><span class="label">Harcadı</span><b>${tl(spend(p))}</b></div><div><span class="label">Kalan</span><b>${tl(p.balance)}</b></div></div>
+        ${slotsHTML(p)}
+      </div>`).join("")}
+    </div>
+  </section>`;
+}
+function bindEnd(){
+  $("#sameBtn").onclick = backToSetup;
+  const jb = $("#judgeBtn"); if(jb) jb.onclick = runJudge;
+  const st = $("#judgeStop"); if(st) st.onclick = () => judgeCtl?.abort();
+}
+
+/* ---------- Yapay zeka hakemi ---------- */
+let sampleFn = null, sampleChecked = false, judging = false, judgeErr = "", judgeCtl = null;
+(async () => {
+  try{ sampleFn = window.claude?.use ? await window.claude.use("sample") : null; }catch(e){ sampleFn = null; }
+  sampleChecked = true;
+  if(S.phase === "end") render();
+})();
+
+function viewJudge(soldCount){
+  const v = S.verdict;
+  let body;
+  if(v){
+    const w = player(v.winner_id);
+    const rows = (v.players || []).slice().sort((a,b) => (b.score||0) - (a.score||0));
+    body = `<div class="verdict">
+      <div class="verdict-win"><span class="paddle-mini">${w ? pad2(w.id) : "?"}</span>
+        <div><div class="label">Kazanan</div><div class="verdict-name">${esc(w ? w.name : "Belirsiz")}</div></div></div>
+      ${v.title ? `<h3 class="verdict-title">${esc(v.title)}</h3>` : ""}
+      <p class="verdict-text">${esc(v.summary || "")}</p>
+      <div class="scores">${rows.map(r => { const p = player(r.id); if(!p) return ""; const sc = Math.max(0, Math.min(100, Math.round(+r.score || 0)));
+        return `<div class="score-row">
+          <div class="score-top"><b>${esc(p.name)}</b><span class="mono">${sc}/100</span></div>
+          <div class="bar"><i style="transform:scaleX(${sc/100})"></i></div>
+          <div class="hint">${esc(r.comment || "")}</div></div>`; }).join("")}</div>
+      <div><button class="btn" id="judgeBtn" ${judging || !sampleFn ? "disabled" : ""}>Yeniden değerlendir</button></div>
+    </div>`;
+  } else if(judging){
+    body = `<div class="row" style="align-items:center"><span class="thinking">Hakem seçimleri inceliyor…</span><button class="btn" id="judgeStop">Durdur</button></div>`;
+  } else if(!soldCount){
+    body = `<p class="hint">Hiç ürün satılmadığı için değerlendirilecek bir şey yok.</p>`;
+  } else if(sampleChecked && !sampleFn){
+    body = `<p class="hint">Yapay zeka hakemi yalnızca sayfa Claude içinde açıldığında çalışır.</p>`;
+  } else {
+    body = `<p class="hint">Hakem fiyatlara bakmadan iki takımı kategorinin sorusuna göre karşılaştırır ve kazananı gerekçesiyle açıklar.</p>
+      <div><button class="btn primary big" id="judgeBtn" ${sampleFn?"":"disabled"}>${sampleFn ? "Kazananı açıkla" : "Hazırlanıyor…"}</button></div>`;
+  }
+  return `<div class="panel judge">
+    <div class="judge-head"><h2>Yapay zeka hakemi</h2><span class="label">Claude</span></div>
+    ${body}
+    ${judgeErr ? `<div class="error" role="alert">${esc(judgeErr)}</div>` : ""}
+  </div>`;
+}
+
+async function runJudge(){
+  if(!sampleFn || judging) return;
+  judging = true; judgeErr = ""; judgeCtl = new AbortController(); render();
+  const data = {
+    kategori: S.category || "Açık Arttırma",
+    baslangic_butcesi: S.settings.budget,
+    acilis_fiyati: S.settings.start,
+    soru: questionOf(S.category),
+    takimlar: S.players.map(p => ({id:p.id, ad:p.name, kadro: p.won.map(w => w.item)}))
+  };
+  const prompt = `İki kişinin karşı karşıya oynadığı bir açık arttırma oyununun hakemisin. İki oyuncu "${data.kategori}" kategorisinden sırayla gelen ürünler için teklif verdi ve her biri ${S.settings.slots} kişilik/parçalık bir takım kurdu.
+
+Kazananı YALNIZCA şu soruya göre seç:
+"${data.soru}"
+
+Kurallar:
+- Ürünlerin kaça alındığı, fiyat-performans, kalan para ya da teklif stratejisi HİÇ önemli değil. Bunlardan bahsetme bile.
+- Her takımı bir bütün olarak düşün: bu soru gerçekten yaşansaydı ne olurdu? Takımdaki parçaların birbirini nasıl tamamladığını ya da zayıf halkaları da hesaba kat.
+- Genel kültür bilginle somut gerekçeler ver (ör. kimin hangi özelliği, hangi ürünün neden öne çıktığı).
+- Soru bir karşılaşma ya da savaş ise kısa ve heyecanlı bir şekilde nasıl geçtiğini anlat.
+- Eğlenceli ama adil ol, kimseyi aşağılama. Türkçe yaz.
+
+Takımlar (JSON):
+${JSON.stringify(data.takimlar)}
+
+Yalnızca şu biçimde geçerli JSON döndür, başka metin yazma:
+{"winner_id": <kazananın id sayısı>, "title": "<kısa, esprili bir başlık>", "summary": "<soruya göre neden bu takımın kazandığını anlatan 3-5 cümle>", "players": [{"id": <id>, "score": <0-100 arası tam sayı, takımın bu sorudaki gücü>, "comment": "<bu takımın güçlü ve zayıf yanı hakkında 1-2 cümle>"}]}
+players listesinde iki oyuncu da birer kez yer alsın.`;
+  try{
+    const v = await sampleFn.json(prompt, {signal: judgeCtl.signal, modelTier:"default", cache:false});
+    if(!v || typeof v !== "object" || !player(+v.winner_id)) throw {code:"bad_shape"};
+    v.winner_id = +v.winner_id;
+    v.players = Array.isArray(v.players) ? v.players.map(r => ({id:+r.id, score:+r.score, comment:String(r.comment||"")})) : [];
+    v.title = String(v.title||""); v.summary = String(v.summary||"");
+    S.verdict = v; save();
+  }catch(e){
+    const c = e && e.code;
+    judgeErr = c === "not_granted" ? "Claude'u kullanma izni verilmedi. Hakem bu sayfada kapalı."
+      : c === "rate_limited" ? "Çok fazla istek gönderildi. Biraz bekleyip tekrar dene."
+      : c === "aborted" || (e && e.name === "AbortError") ? ""
+      : c === "bad_shape" ? "Hakemin cevabı okunamadı. Tekrar dene."
+      : "Hakem şu an cevap veremedi. Tekrar dene.";
+    if(c === "not_granted") sampleFn = null;
+  }finally{
+    judging = false; judgeCtl = null; render();
+  }
+}
+
+/* ---------- Klavye: 1. oyuncu A/S, 2. oyuncu K/L ---------- */
+document.addEventListener("keydown", e => {
+  if(S.phase !== "duel") return;
+  if(e.target.matches("input, textarea, select")) return;
+  const k = e.key.toLowerCase();
+  if(S.cur.result){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); nextLot(); } return; }
+  if(k === "a") raise(1); else if(k === "s") fold(1);
+  else if(k === "k") raise(2); else if(k === "l") fold(2);
+  else if(k === "z") undo();
+  else if(k === "p") togglePause();
+});
+
+render();
+})();
+</script>

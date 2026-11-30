@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tek ekran: oyunu gösteren tam ekran WebView. Sistem çubuklarının boşluğu dıştaki kutuya verilir
+     (WebView kendi padding'ini içeriğe uygulamıyor). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/oyun_arka_plan">
+
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/oyun_arka_plan" />
+
+</FrameLayout>

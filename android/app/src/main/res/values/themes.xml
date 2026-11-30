@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <!-- Oyun tek bir koyu temayla çizildiği için uygulama da hep koyu -->
+    <style name="Base.Theme.AcikArttirma" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/oyun_arka_plan</item>
+    </style>
+
+    <style name="Theme.AcikArttirma" parent="Base.Theme.AcikArttirma" />
+</resources>
