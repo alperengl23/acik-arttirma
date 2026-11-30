@@ -153,6 +153,19 @@ details.rules ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:c
 a.link{color:var(--brass);font-weight:700;text-align:center;text-decoration:none;padding:6px}
 
 .input::placeholder{color:var(--muted);opacity:.55}
+/* Üst başlık kutuları: basılan kutunun kategorileri hemen altındaki satırda açılır, diğer kutular görünür kalır */
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:row dense}
+@media (min-width:620px){.groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gtile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:104px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);min-width:0}
+.gtile .gicon{font-size:30px;line-height:1}
+.gtile b{font-size:18px;font-weight:800;margin-top:auto}
+.gtile .gcount{font-size:12px;color:var(--muted)}
+.gtile.has{border-color:var(--teal)}
+.gtile.has .gcount{color:var(--teal)}
+.gtile.open{border-color:var(--brass);background:linear-gradient(135deg, rgba(255,61,139,.24), rgba(255,122,69,.14));box-shadow:0 0 0 1px var(--brass), 0 0 18px rgba(255,61,139,.25)}
+.gpanel{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--brass);background:rgba(19,10,34,.55);animation:gopen .2s ease}
+@keyframes gopen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
 /* ---------- Tema katmanı ---------- */
 html{background:var(--bg)}
 body{background:
@@ -258,11 +271,13 @@ const GROUPS = {
     "Milli futbolcular": ["Arda Güler","Kenan Yıldız","Hakan Çalhanoğlu","Ferdi Kadıoğlu","Kerem Aktürkoğlu","Barış Alper Yılmaz","Orkun Kökçü","İrfan Can Kahveci","Merih Demiral","Abdülkerim Bardakcı","Uğurcan Çakır","Mert Günok","Çağlar Söyüncü","Kaan Ayhan","Zeki Çelik","Mert Müldür","İsmail Yüksek","Salih Özcan","Burak Yılmaz","Cenk Tosun","Yunus Akgün","Oğuz Aydın","Semih Kılıçsoy","Can Uzun","Altay Bayındır","Samet Akaydin","Kerem Demirbay","Okay Yokuşlu","Cengiz Ünder","Enes Ünal"],
     "Dünya yıldızları": ["Lionel Messi","Cristiano Ronaldo","Kylian Mbappé","Erling Haaland","Lamine Yamal","Vinícius Júnior","Jude Bellingham","Mohamed Salah","Harry Kane","Robert Lewandowski","Rodri","Kevin De Bruyne","Pedri","Florian Wirtz","Jamal Musiala","Bukayo Saka","Virgil van Dijk","Achraf Hakimi","Thibaut Courtois","Alisson Becker","Neymar","Antoine Griezmann","Lautaro Martínez","Victor Osimhen","Phil Foden","Martin Ødegaard","Declan Rice","Federico Valverde","Son Heung-min","Rafael Leão"],
     "Efsane futbolcular": ["Pelé","Diego Maradona","Johan Cruyff","Zinedine Zidane","Ronaldo Nazário","Ronaldinho","Franz Beckenbauer","Paolo Maldini","Lev Yaşin","Gianluigi Buffon","Michel Platini","Marco van Basten","Xavi","Andrés Iniesta","Thierry Henry","Kaká","Eusébio","Gerd Müller","Andrea Pirlo","Lothar Matthäus","Roberto Carlos","George Best","Didier Drogba","Gheorghe Hagi","Hakan Şükür","Metin Oktay","Rüştü Reçber","Alex de Souza","Lefter Küçükandonyadis","Tugay Kerimoğlu"],
-    "Basketbolcular": ["Michael Jordan","LeBron James","Kareem Abdul-Jabbar","Magic Johnson","Kobe Bryant","Larry Bird","Tim Duncan","Shaquille O'Neal","Stephen Curry","Hakeem Olajuwon","Nikola Jokić","Kevin Durant","Giannis Antetokounmpo","Dirk Nowitzki","Kevin Garnett","Dwyane Wade","Luka Dončić","Shai Gilgeous-Alexander","Kawhi Leonard","Joel Embiid","Allen Iverson","Chris Paul","Victor Wembanyama","Jayson Tatum","Alperen Şengün","Hedo Türkoğlu","Mehmet Okur","Ömer Aşık","Cedi Osman","Furkan Korkmaz"],
-    "Spor dalları": ["Futbol","Basketbol","Formula 1","Boks","Voleybol","Tenis","Amerikan futbolu","Buz hokeyi","E-spor","Motokros","Hentbol","Güreş","Atletizm","Jimnastik","Sörf","Kayak","Masa tenisi","Badminton","Judo","Eskrim","Beyzbol","Bisiklet","Satranç","Dart","Yüzme","Halter","Bilardo","Golf","Okçuluk","Kürek"],
     "Brezilyalı futbolcular": ["Pelé","Ronaldo Nazário","Ronaldinho","Garrincha","Romário","Zico","Kaká","Rivaldo","Cafu","Roberto Carlos","Neymar","Vinícius Júnior","Sócrates","Bebeto","Thiago Silva","Marcelo","Dani Alves","Casemiro","Alisson Becker","Taffarel","Adriano","Raphinha","Marquinhos","Ederson","Rodrygo","Fernandinho","Robinho","Hulk","Alex de Souza","Endrick"],
     "Süper Lig efsaneleri": ["Gheorghe Hagi","Alex de Souza","Metin Oktay","Lefter Küçükandonyadis","Tanju Çolak","Hakan Şükür","Didier Drogba","Wesley Sneijder","Rüştü Reçber","Taffarel","Mauro Icardi","Robin van Persie","Mário Jardel","Edin Džeko","Sergen Yalçın","Arda Turan","Emre Belözoğlu","Tugay Kerimoğlu","Rıdvan Dilmen","Feyyaz Uçar","Ricardo Quaresma","Pascal Nouma","Volkan Demirel","Şenol Güneş","Fatih Tekke","Ümit Karan","Gökdeniz Karadeniz","Oktay Derelioğlu","Sabri Sarıoğlu","Hami Mandıralı"],
+    "Türk kulüpleri": ["Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor","Bursaspor","Göztepe","Eskişehirspor","Samsunspor","Kocaelispor","Ankaragücü","Sakaryaspor","Karşıyaka","Konyaspor","Sivasspor","Antalyaspor","Adana Demirspor","Altay","Kayserispor","Rizespor","Erzurumspor","Gaziantep FK","Hatayspor","Gençlerbirliği","Boluspor","Manisa FK","Alanyaspor","Kasımpaşa","Başakşehir","Eyüpspor","Bodrumspor"],
     "Teknik direktörler": ["Sir Alex Ferguson","Pep Guardiola","Carlo Ancelotti","José Mourinho","Johan Cruyff","Rinus Michels","Jürgen Klopp","Arrigo Sacchi","Jupp Heynckes","Vicente del Bosque","Arsène Wenger","Zinedine Zidane","Luis Enrique","Hansi Flick","Diego Simeone","Antonio Conte","Thomas Tuchel","Louis van Gaal","Xabi Alonso","Mikel Arteta","Fatih Terim","Mircea Lucescu","Marcelo Bielsa","Unai Emery","Okan Buruk","Şenol Güneş","Mustafa Denizli","Aykut Kocaman","Ersun Yanal","Vincenzo Montella"],
+    "Basketbolcular": ["Michael Jordan","LeBron James","Kareem Abdul-Jabbar","Magic Johnson","Kobe Bryant","Larry Bird","Tim Duncan","Shaquille O'Neal","Stephen Curry","Hakeem Olajuwon","Nikola Jokić","Kevin Durant","Giannis Antetokounmpo","Dirk Nowitzki","Kevin Garnett","Dwyane Wade","Luka Dončić","Shai Gilgeous-Alexander","Kawhi Leonard","Joel Embiid","Allen Iverson","Chris Paul","Victor Wembanyama","Jayson Tatum","Alperen Şengün","Hedo Türkoğlu","Mehmet Okur","Ömer Aşık","Cedi Osman","Furkan Korkmaz"],
+    "Olimpiyat sporcularımız": ["Naim Süleymanoğlu","Hamza Yerlikaya","Halil Mutlu","Taha Akgül","Rıza Kayaalp","Busenaz Sürmeneli","Mete Gazoz","Yusuf Dikeç","Nurcan Taylan","Servet Tazegül","Eda Erdem","Melissa Vargas","Ebrar Karakurt","Zehra Güneş","Süreyya Ayhan","Elvan Abeylegesse","Nur Tatar","Buse Naz Çakıroğlu","Yasemin Adar","Hatice Akbaş","Neslihan Darnel","Gizem Örge","Ramil Guliyev","Yasmani Copello","Sümeyye Boyacı","Merve Tuncel","Emre Sakçı","İlkin Aydın","Cansu Özbay","Hande Baladın"],
+    "Spor dalları": ["Futbol","Basketbol","Formula 1","Boks","Voleybol","Tenis","Amerikan futbolu","Buz hokeyi","E-spor","Motokros","Hentbol","Güreş","Atletizm","Jimnastik","Sörf","Kayak","Masa tenisi","Badminton","Judo","Eskrim","Beyzbol","Bisiklet","Satranç","Dart","Yüzme","Halter","Bilardo","Golf","Okçuluk","Kürek"],
   },
   "Yemek": {
     "Sokak lezzetleri": ["Islak hamburger","Kokoreç","Döner dürüm","Lahmacun","Tantuni","Midye dolma","Balık ekmek","Kumru","Çiğ köfte dürüm","Köfte ekmek","Ciğer şiş","Sucuk ekmek","Pide","Kumpir","Ayvalık tostu","Bomba","Midye tava","Hamsi tava","Boyoz","Patso","Tavuk pilav","Gözleme","Kol böreği","Çiğ börek","Waffle","Maraş dondurması","Simit","Közlenmiş mısır","Kestane kebap","Pamuk şeker"],
@@ -276,38 +291,44 @@ const GROUPS = {
   "Dizi ve film": {
     "Türk dizileri": ["Kurtlar Vadisi","Muhteşem Yüzyıl","Aşk-ı Memnu","Ezel","Avrupa Yakası","Leyla ile Mecnun","Çukur","Diriliş Ertuğrul","Behzat Ç.","Yaprak Dökümü","Bir Zamanlar Çukurova","Kara Sevda","Sihirli Annem","Çocuklar Duymasın","Arka Sokaklar","Kuzey Güney","Kavak Yelleri","Öyle Bir Geçer Zaman ki","Medcezir","Bizimkiler","Gibi","Şahsiyet","Yalan Dünya","Kardeş Payı","Hayat Bilgisi","Dudaktan Kalbe","Poyraz Karayel","Bir İstanbul Masalı","Masum","Prens"],
     "Yabancı diziler": ["Breaking Bad","Game of Thrones","Friends","The Office","Stranger Things","Prison Break","La Casa de Papel","Peaky Blinders","Dark","Sherlock","The Sopranos","The Wire","Better Call Saul","Chernobyl","How I Met Your Mother","The Big Bang Theory","Squid Game","Black Mirror","The Last of Us","House of the Dragon","Narcos","Lost","The Walking Dead","Vikings","True Detective","Succession","Mr. Robot","Dexter","Wednesday","The Crown"],
+    "Dizi oyuncuları": ["Kıvanç Tatlıtuğ","Haluk Bilginer","Kenan İmirzalıoğlu","Halit Ergenç","Beren Saat","Tuba Büyüküstün","Çağatay Ulusoy","Burak Özçivit","Hande Erçel","Serenay Sarıkaya","Engin Akyürek","Aras Bulut İynemli","Kerem Bürsin","Can Yaman","Afra Saraçoğlu","Demet Özdemir","Barış Arduç","Burak Deniz","Nejat İşler","Uğur Yücel","Bergüzar Korel","Fahriye Evcen","Mert Ramazan Demir","Özge Yağız","Birce Akalay","Elçin Sangu","Okan Yalabık","Ahmet Mümtaz Taylan","Hazal Kaya","Pınar Deniz"],
     "Filmler": ["Esaretin Bedeli","Baba","Kara Şövalye","Yüzüklerin Efendisi","Yıldızlararası","Başlangıç","Matrix","Gladyatör","Forrest Gump","Titanik","Ucuz Roman","Dövüş Kulübü","Yeşil Yol","Er Ryan'ı Kurtarmak","Schindler'in Listesi","Kuzuların Sessizliği","Geleceğe Dönüş","Jurassic Park","Yenilmezler: Oyunun Sonu","Avatar","Joker","Prestij","Parazit","Whiplash","Harry Potter ve Felsefe Taşı","Karayip Korsanları","Oppenheimer","Mad Max: Fury Road","La La Land","Truman Show"],
     "Türk filmleri": ["Hababam Sınıfı","Tosun Paşa","Neşeli Günler","Süt Kardeşler","G.O.R.A.","Vizontele","Babam ve Oğlum","Eşkıya","Kibar Feyzo","Şabaniye","Selvi Boylum Al Yazmalım","Züğürt Ağa","Organize İşler","Recep İvedik","Yahşi Batı","Arog","Düğün Dernek","Bizim Aile","Kurtlar Vadisi Irak","Ayla","Müslüm","Hokkabaz","Gelin","Muhsin Bey","Kelebeğin Rüyası","Çakallarla Dans","Issız Adam","Bir Zamanlar Anadolu'da","Kış Uykusu","Ahlat Ağacı"],
     "Çizgi film karakterleri": ["Sünger Bob","Homer Simpson","Tom","Jerry","Shrek","Mickey Mouse","Bugs Bunny","Scooby-Doo","Pikachu","Goku","Simba","Elsa","Naruto","Ben 10","Buzz Lightyear","Woody","Temel Reis","Pembe Panter","Kral Şakir","Keloğlan","Rick Sanchez","Peter Griffin","Garfield","Tweety","Po","Doraemon","Şimşek McQueen","Aang","Pepee","Niloya"],
     "Süper kahramanlar": ["Süpermen","Thor","Hulk","Kaptan Marvel","Doktor Strange","Flash","Wonder Woman","Shazam","Demir Adam","Vision","Yeşil Fener","Storm","Profesör X","Aquaman","Örümcek Adam","Wolverine","Kaptan Amerika","Kara Panter","Batman","Moon Knight","Deadpool","Cyborg","Gambit","Blade","Daredevil","Kara Dul","Ant-Man","Star-Lord","Groot","Şahin Göz"],
+  },
+  "Ünlüler": {
+    "Türk şarkıcılar": ["Tarkan","Sezen Aksu","İbrahim Tatlıses","Müslüm Gürses","Ajda Pekkan","Barış Manço","Duman","Mabel Matiz","Ferdi Tayfur","Orhan Gencebay","Sertab Erener","Hadise","Zeki Müren","Bülent Ersoy","Kenan Doğulu","Sıla","Cem Karaca","Neşet Ertaş","Semicenk","Edis","Teoman","Şebnem Ferah","maNga","Mor ve Ötesi","Ceza","Athena","Zeynep Bastık","Gökhan Türkmen","Kıraç","Yıldız Tilbe"],
+    "Türk rapçiler": ["Ezhel","Ceza","Sagopa Kajmer","Uzi","Lvbel C5","Motive","Ben Fero","Murda","Reckol","Gazapizm","Şanışer","Norm Ender","Patron","Cakal","Heijan","Blok3","Organize","Allame","Contra","Joker","Server Uraz","Ati242","Mavi","Bege","Sefo","Batuflex","Khontkar","Tepki","Anıl Piyancı","Hidra"],
+    "Yabancı müzisyenler": ["Michael Jackson","Queen","The Beatles","Taylor Swift","Coldplay","Beyoncé","Eminem","Metallica","Elvis Presley","Madonna","Ed Sheeran","Rihanna","The Weeknd","Bruno Mars","Pink Floyd","AC/DC","Drake","Kanye West","Adele","Lady Gaga","Nirvana","Linkin Park","Billie Eilish","Dua Lipa","Shakira","Bob Marley","Imagine Dragons","Arctic Monkeys","Daft Punk","Frank Sinatra"],
     "Komedyenler": ["Cem Yılmaz","Kemal Sunal","Şener Şen","Ata Demirer","Şahan Gökbakar","Yılmaz Erdoğan","Hasan Can Kaya","Tolga Çevik","Münir Özkul","Adile Naşit","Zeki Alasya","Metin Akpınar","Gülse Birsel","Demet Akbağ","Ahmet Kural","Murat Cemcir","Cengiz Bozkurt","Feyyaz Yiğit","Levent Kırca","Şafak Sezer","Gupse Özay","Ezgi Mola","Rasim Öztekin","Ufuk Özkan","Ali Atay","Serkan Keskin","Bülent Polat","İbrahim Selim","Doğu Demirkol","Ersin Korkut"],
   },
-  "Müzik ve oyun": {
-    "Türk şarkıcılar": ["Tarkan","Sezen Aksu","İbrahim Tatlıses","Müslüm Gürses","Ajda Pekkan","Barış Manço","Duman","Mabel Matiz","Ferdi Tayfur","Orhan Gencebay","Sertab Erener","Hadise","Zeki Müren","Bülent Ersoy","Kenan Doğulu","Sıla","Cem Karaca","Neşet Ertaş","Semicenk","Edis","Teoman","Şebnem Ferah","maNga","Mor ve Ötesi","Ceza","Athena","Zeynep Bastık","Gökhan Türkmen","Kıraç","Yıldız Tilbe"],
-    "Yabancı müzisyenler": ["Michael Jackson","Queen","The Beatles","Taylor Swift","Coldplay","Beyoncé","Eminem","Metallica","Elvis Presley","Madonna","Ed Sheeran","Rihanna","The Weeknd","Bruno Mars","Pink Floyd","AC/DC","Drake","Kanye West","Adele","Lady Gaga","Nirvana","Linkin Park","Billie Eilish","Dua Lipa","Shakira","Bob Marley","Imagine Dragons","Arctic Monkeys","Daft Punk","Frank Sinatra"],
+  "Oyun": {
     "Video oyunları": ["Minecraft","GTA V","Red Dead Redemption 2","The Witcher 3","Elden Ring","Skyrim","League of Legends","Counter-Strike","Zelda: Breath of the Wild","God of War","Valorant","Fortnite","FIFA","Rocket League","The Sims","Call of Duty","Mount & Blade","Age of Empires II","PUBG","Clash of Clans","The Last of Us","Dark Souls","Hollow Knight","Half-Life 2","Pokémon Kırmızı","Super Mario Bros.","Among Us","Tetris","Candy Crush","Pac-Man"],
+    "Mobil oyunlar": ["Clash Royale","Brawl Stars","PUBG Mobile","Minecraft","Roblox","Among Us","Clash of Clans","Call of Duty Mobile","Genshin Impact","Free Fire","Pokémon GO","Subway Surfers","Stumble Guys","8 Ball Pool","Hay Day","Candy Crush","Fruit Ninja","Angry Birds","Temple Run","Geometry Dash","Hill Climb Racing","Plants vs. Zombies","Asphalt 9","Monopoly Go","Wordle","2048","Flappy Bird","Doodle Jump","Cut the Rope","Piano Tiles"],
     "Masa oyunları": ["Okey","Tabu","Uno","Vampir Köylü","Monopoly","Batak","Tavla","Codenames","Activity","Sessiz sinema","İsim Şehir Hayvan","Pişti","Catan","Dixit","Jenga","Twister","Risk","Cluedo","Bil bakalım ben kimim","Kızma Birader","Scrabble","Satranç","Amiral Battı","Domino","Dama","Mangala","Adam asmaca","Taş kağıt makas","Yapboz","Sudoku"],
   },
   "Gezi": {
     "Tatil yerleri": ["Kaş","Bodrum","Kapadokya","Fethiye","Çeşme","Alaçatı","Datça","Bozcaada","Kalkan","Kabak Koyu","Ayvalık","Assos","Marmaris","Olimpos","Kekova","Akyaka","Gökçeada","Şirince","Mardin","Safranbolu","Uzungöl","Ayder Yaylası","Side","Alanya","Kuşadası","Didim","Amasra","Abant","Sapanca","Uludağ"],
+    "Türkiye illeri": ["İzmir","Antalya","İstanbul","Muğla","Eskişehir","Çanakkale","Ankara","Bursa","Trabzon","Rize","Mersin","Aydın","Gaziantep","Hatay","Bolu","Sakarya","Edirne","Balıkesir","Mardin","Nevşehir","Denizli","Adana","Konya","Kayseri","Samsun","Kocaeli","Erzurum","Van","Diyarbakır","Şanlıurfa"],
+    "İstanbul semtleri": ["Moda","Bebek","Kadıköy","Beşiktaş","Cihangir","Kuzguncuk","Nişantaşı","Etiler","Caddebostan","Suadiye","Arnavutköy","Çengelköy","Ortaköy","Galata","Üsküdar","Sarıyer","Karaköy","Balat","Yeşilköy","Florya","Adalar","Beykoz","Levent","Ataşehir","Bakırköy","Fatih","Eyüp","Şile","Beylikdüzü","Büyükçekmece"],
     "Dünya şehirleri": ["Paris","Tokyo","New York","Roma","Barselona","Londra","Rio de Janeiro","Dubai","Venedik","Floransa","Kyoto","Seul","Amsterdam","Prag","Lizbon","Viyana","Sidney","Singapur","Bangkok","Hong Kong","Los Angeles","Las Vegas","Kahire","Marakeş","Buenos Aires","Cape Town","Budapeşte","Kopenhag","Berlin","Bakü"],
     "Ülkeler": ["İsviçre","Norveç","Japonya","Kanada","İtalya","İspanya","Hollanda","Almanya","Yeni Zelanda","Avustralya","Finlandiya","İsveç","Portekiz","Fransa","Güney Kore","Singapur","İzlanda","ABD","Yunanistan","Hırvatistan","Azerbaycan","Gürcistan","Arjantin","Brezilya","Tayland","Meksika","Fas","Endonezya","Mısır","Hindistan"],
-    "İstanbul semtleri": ["Moda","Bebek","Kadıköy","Beşiktaş","Cihangir","Kuzguncuk","Nişantaşı","Etiler","Caddebostan","Suadiye","Arnavutköy","Çengelköy","Ortaköy","Galata","Üsküdar","Sarıyer","Karaköy","Balat","Yeşilköy","Florya","Adalar","Beykoz","Levent","Ataşehir","Bakırköy","Fatih","Eyüp","Şile","Beylikdüzü","Büyükçekmece"],
     "Doğa harikaları": ["Kuzey Işıkları","Büyük Kanyon","Everest","Niagara Şelalesi","Maldivler","Bora Bora","Peri bacaları","Pamukkale","Iguazu Şelaleleri","Victoria Şelalesi","Büyük Set Resifi","Amazon Ormanı","Ha Long Körfezi","Salar de Uyuni","Santorini","Norveç fiyortları","Galapagos Adaları","Yellowstone","Kilimanjaro","Matterhorn","Antelope Kanyonu","Plitvice Gölleri","Ölüdeniz","Saklıkent Kanyonu","Sahra Çölü","Uluru","Nemrut Dağı","Ağrı Dağı","Van Gölü","Dev Sekoya Ormanı"],
-    "Türkiye illeri": ["İzmir","Antalya","İstanbul","Muğla","Eskişehir","Çanakkale","Ankara","Bursa","Trabzon","Rize","Mersin","Aydın","Gaziantep","Hatay","Bolu","Sakarya","Edirne","Balıkesir","Mardin","Nevşehir","Denizli","Adana","Konya","Kayseri","Samsun","Kocaeli","Erzurum","Van","Diyarbakır","Şanlıurfa"],
   },
   "Karışık": {
     "Hayvanlar": ["Fil","Gergedan","Su aygırı","Kutup ayısı","Kaplan","Aslan","Ayı","Goril","Timsah","Bizon","Jaguar","Çita","Anakonda","Komodo ejderi","Kral kobra","Bal porsuğu","Kurt","Zürafa","Zebra","Kanguru","Kartal","Akrep","Köpek","Tilki","Panda","Baykuş","Kedi","Kirpi","Penguen","Tavşan"],
-    "Arabalar": ["Koenigsegg","Bugatti","McLaren","Ferrari","Lamborghini","Porsche","Aston Martin","Nissan GT-R","Tesla","Mercedes","BMW","Audi","Ford Mustang","Chevrolet Camaro","Dodge Challenger","Bentley","Rolls-Royce","Honda Civic","Volkswagen","Toyota","Volvo","Mini Cooper","Togg","Renault Clio","Land Rover Defender","Jeep Wrangler","Fiat Doblo","Tofaş Şahin","Lada Niva","Anadol"],
     "Süper güçler": ["Telekinezi","Süper güç","Kuvvet alanı","Kurşun geçirmez deri","Süper hız","Işınlanma","Geleceği görmek","Akıl okumak","Kendini iyileştirme","Klonlanma","Ateş kontrolü","Elektrik kontrolü","Buz kontrolü","Yer çekimini kontrol etmek","Şekil değiştirme","Görünmezlik","Hava durumunu kontrol etmek","Uçmak","Duvarlardan geçmek","Ses dalgası","Dev olmak","Zehirli dokunuş","Bitki kontrolü","Röntgen görüşü","Süper zıplama","Gece görüşü","Küçülmek","Hayvanlarla konuşmak","Su altında nefes almak","Her dili konuşmak"],
     "Meslekler": ["Asker","Dağ rehberi","Doktor","Hemşire","Balıkçı","Çiftçi","Marangoz","Mühendis","Elektrikçi","İtfaiyeci","Botanikçi","Aşçı","Pilot","Dalgıç","Kasap","Veteriner","Polis","Astronot","Psikolog","Mimar","Futbolcu","Yazılımcı","Öğretmen","Berber","Gazeteci","Müzisyen","Oyuncu","Avukat","Muhasebeci","YouTuber"],
+    "Arabalar": ["Koenigsegg","Bugatti","McLaren","Ferrari","Lamborghini","Porsche","Aston Martin","Nissan GT-R","Tesla","Mercedes","BMW","Audi","Ford Mustang","Chevrolet Camaro","Dodge Challenger","Bentley","Rolls-Royce","Honda Civic","Volkswagen","Toyota","Volvo","Mini Cooper","Togg","Renault Clio","Land Rover Defender","Jeep Wrangler","Fiat Doblo","Tofaş Şahin","Lada Niva","Anadol"],
     "Bilim insanları": ["Albert Einstein","Isaac Newton","Nikola Tesla","Marie Curie","Leonardo da Vinci","Galileo Galilei","Richard Feynman","Niels Bohr","Alan Turing","Stephen Hawking","Charles Darwin","Louis Pasteur","Thomas Edison","Dmitri Mendeleyev","Johannes Kepler","Nikolaus Kopernik","Arşimet","El-Harezmi","İbn-i Sina","Aziz Sancar","Rosalind Franklin","Gregor Mendel","Ada Lovelace","Cahit Arf","Carl Sagan","Pisagor","Uluğ Bey","Ali Kuşçu","El-Cezeri","Gazi Yaşargil"],
     "Teknolojik eşyalar": ["Akıllı telefon","Laptop","Buzdolabı","Çamaşır makinesi","Klima","Masaüstü bilgisayar","Robot süpürge","Mikrodalga fırın","Akıllı televizyon","Tablet","Air fryer","Kahve makinesi","Kablosuz kulaklık","Powerbank","Akıllı saat","Elektrikli bisiklet","Saç kurutma makinesi","Oyun konsolu","Elektrikli scooter","Akıllı ev asistanı","Bluetooth hoparlör","Güneş paneli","GPS cihazı","Projeksiyon cihazı","Fotoğraf makinesi","E-kitap okuyucu","Uydu telefonu","VR gözlüğü","Drone","3D yazıcı"],
-    "Hafta sonu planları": ["Konser","Kamp","Maç izlemek","Serpme kahvaltı","Sinema","Boğaz turu","Mangal","Piknik","Su parkı","Lunapark","Kaçış oyunu","Go-kart","Paintball","Bowling","Karaoke","Stand-up gösterisi","Plaj","Doğa yürüyüşü","Tiyatro","Kutu oyunu gecesi","Bisiklet turu","Yüzme havuzu","Evde dizi maratonu","Kafe gezisi","Spa","Müze gezisi","Balık tutmak","Yemek kursu","Alışveriş merkezi","Bütün gün uyumak"],
     "Telefon uygulamaları": ["WhatsApp","Google Haritalar","YouTube","Instagram","Kamera","Gmail","Spotify","Netflix","Trendyol","Yemeksepeti","Google Çeviri","Takvim","TikTok","X","Telegram","Getir","BiTaksi","Hesap makinesi","Duolingo","Hava durumu","Discord","Reddit","LinkedIn","Twitch","El feneri","Shazam","Pinterest","Threads","Snapchat","Facebook"],
+    "Hafta sonu planları": ["Konser","Kamp","Maç izlemek","Serpme kahvaltı","Sinema","Boğaz turu","Mangal","Piknik","Su parkı","Lunapark","Kaçış oyunu","Go-kart","Paintball","Bowling","Karaoke","Stand-up gösterisi","Plaj","Doğa yürüyüşü","Tiyatro","Kutu oyunu gecesi","Bisiklet turu","Yüzme havuzu","Evde dizi maratonu","Kafe gezisi","Spa","Müze gezisi","Balık tutmak","Yemek kursu","Alışveriş merkezi","Bütün gün uyumak"],
     "Okul dersleri": ["Beden eğitimi","Müzik","Resim","Tiyatro","Kodlama","Robotik","Astronomi","Psikoloji","İngilizce","Bilişim","Tarih","Coğrafya","Satranç","Biyoloji","Felsefe","Edebiyat","Girişimcilik","Ekonomi","İlk yardım","Sosyoloji","Türkçe","Teknoloji tasarım","Almanca","Mantık","Rehberlik","Trafik ve güvenlik","Fizik","Kimya","Matematik","Geometri"],
   },
 };
+const GROUP_ICONS = {"Spor": "⚽", "Yemek": "🍔", "Dizi ve film": "🎬", "Ünlüler": "🎤", "Oyun": "🎮", "Gezi": "✈️", "Karışık": "🧩"};
 const PRESETS = Object.assign({}, ...Object.values(GROUPS));
 /* Dengeli seçim: havuz güçlüden zayıfa sıralı ve ardışık her iki ürün denk bir ikili.
    15 ikili 5 güç kademesine bölünür, her kademeden rastgele bir ikili seçilir:
@@ -367,6 +388,11 @@ const QUESTIONS = {
   "Türkiye illeri": "Bu 5 ilde sırayla birer yıl yaşasan hangi takımın 5 yılı daha güzel geçer?",
   "Telefon uygulamaları": "Bir yıl boyunca telefonunda sadece bu 5 uygulama olsa hangi takımın yılı daha rahat geçer?",
   "Okul dersleri": "Bir dönem boyunca sadece bu 5 dersi alsan hangi takımın dönemi daha keyifli geçer?",
+  "Türk rapçiler": "Aynı gece iki ayrı rap konseri olsa hangi takımın konserine daha çok kişi gelir?",
+  "Dizi oyuncuları": "Bu 5 oyuncuyla bir dizi çekilse hangi takımın dizisi reytinglerde kazanır?",
+  "Türk kulüpleri": "Bu 5 kulübün taraftarları aynı statta tezahürat yarışı yapsa hangi takım kazanır?",
+  "Olimpiyat sporcularımız": "Bu 5 sporcuyla bir olimpiyat takımı kurulsa hangi takım daha çok madalya kazanır?",
+  "Mobil oyunlar": "Bir ay boyunca telefonda sadece bu 5 oyunu oynayabilsen hangi takım daha çok eğlenir?",
 };
 const questionOf = cat => QUESTIONS[cat] || "Hangi takımın kadrosu daha iyi?";
 const SURPRISE = "__surpriz__";
@@ -569,9 +595,16 @@ function viewSetup(){
       <h2>Kategori</h2>
       <span class="hint">Her oyunda 30 ürünlük havuzdan dengeli 10 ürün gelir: her güçlü ürünün denk bir rakibi de vardır. Ürünler oyunda birer birer açılır.</span>
       <button class="cat surprise ${S.choice===SURPRISE?"on":""}" data-cat="${SURPRISE}"><b>Sürpriz kategori</b><span>Kategori de oyun başlayınca açıklanır</span></button>
-      ${Object.entries(GROUPS).map(([g, cats]) => `<div class="cat-group"><div class="label">${esc(g)}</div>
-        ${Object.keys(cats).map(k => `<button class="cat ${S.choice===k?"on":""}" data-cat="${esc(k)}"><b>${esc(k)}</b><span>${esc(questionOf(k))}</span>${S.played.includes(k) ? `<span class="played">oynandı</span>` : ""}</button>`).join("")}
-      </div>`).join("")}
+      <div class="groups">
+        ${Object.entries(GROUPS).map(([g, cats]) => {
+          const keys = Object.keys(cats), open = S.openGroup === g, has = keys.includes(S.choice);
+          const tile = `<button class="gtile ${open?"open":""} ${has?"has":""}" data-group="${esc(g)}" aria-expanded="${open}">
+            <span class="gicon" aria-hidden="true">${GROUP_ICONS[g] || ""}</span><b>${esc(g)}</b>
+            <span class="gcount">${keys.length} kategori${has ? " · seçili" : ""}</span></button>`;
+          const panel = open ? `<div class="gpanel">${keys.map(k => `<button class="cat ${S.choice===k?"on":""}" data-cat="${esc(k)}" aria-pressed="${S.choice===k}"><b>${esc(k)}</b><span>${esc(questionOf(k))}</span>${S.played.includes(k) ? `<span class="played">oynandı</span>` : ""}</button>`).join("")}</div>` : "";
+          return tile + panel;
+        }).join("")}
+      </div>
     </div>
   </div>
   <div class="bottom-bar">
@@ -586,6 +619,10 @@ function bindSetup(){
   $("#timer").onchange = e => { S.settings.timer = +e.target.value; save(); };
   document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
     S.choice = b.dataset.cat; save();
+    const y = $(".page").scrollTop; render(); $(".page").scrollTop = y;
+  });
+  document.querySelectorAll("[data-group]").forEach(b => b.onclick = () => {
+    S.openGroup = S.openGroup === b.dataset.group ? null : b.dataset.group; save();
     const y = $(".page").scrollTop; render(); $(".page").scrollTop = y;
   });
   $("#startBtn").onclick = startGame;
