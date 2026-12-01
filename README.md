@@ -32,7 +32,7 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 
 - **46 categories, 1,380 items** in 7 groups: sports, food, TV and film, celebrities, games, travel and a mixed group.
 - **Balanced draws:** each game picks 10 of the 30 items in a category so that every strong item comes with an equally strong rival (Messi with Ronaldo, Jordan with LeBron) and every strength tier is represented.
-- **Two modes:** Classic, and Secret Card with 360 hand-written clues across 12 categories. Each clue is specific enough to narrow it down but never states how good the item is.
+- **Two modes:** Classic, and Secret Card with 660 hand-written clues across 22 categories. Each clue is specific enough to narrow it down but never states how good the item is.
 - **Auction atmosphere:** cards slide in and flip, a gavel comes down on every sale, a "one, two, three" countdown runs on timed games, and confetti closes the game. Sounds are generated with the Web Audio API, so the game ships no audio files.
 - **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop the halves sit side by side.
 - **Works offline**, no ads, no accounts. Names and settings are remembered; an unfinished game is discarded on the next launch.
@@ -40,7 +40,7 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 
 ## Technical notes
 
-- **Plain HTML, CSS and JavaScript** in a single file ([`index.html`](index.html)), no framework, no build step, no dependencies. The whole game, including all category data, is about 110 KB.
+- **Plain HTML, CSS and JavaScript** in a single file ([`index.html`](index.html)), no framework, no build step, no dependencies. The whole game, including all category data, is about 130 KB.
 - **Balanced selection (`pickBalanced`):** every category list is stored ordered from strongest to weakest, and consecutive items form an evenly matched pair. The 15 pairs are split into 5 tiers and one random pair is drawn from each tier, so a game always has 2 very strong, 2 strong, 2 average, 2 weak and 2 very weak items. The rule was checked over 41,000 simulated draws.
 - **Game rules as state:** each item ("lot") has a price, a current holder, whose turn it is and a bid history (for undo). The 1-TL-per-empty-slot reserve caps every bid (`maxBid`), which guarantees both players can always fill their slots.
 - **Animations without a library:** the deal and flip effects are CSS 3D transforms (`perspective` + `rotateX/rotateY`) that run only when a new item arrives or an item is sold; confetti is a small self-removing `<canvas>`. All motion is switched off for users who prefer reduced motion.
@@ -81,7 +81,7 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 
 - **Hemen oyna:** https://alperengl23.github.io/acik-arttirma/
 - 46 kategori, 1.380 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
-- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (12 kategori, 360 ipucu)
+- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (22 kategori, 660 ipucu)
 - Kart açılma ve dönme animasyonları, tokmak, "bir, iki, üç" geri sayımı ve konfeti
 - Telefonda karşılıklı, bilgisayarda yan yana düzen
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
