@@ -26,13 +26,13 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 - You must always keep 1 TL for every empty slot, so you can never go broke before your team is full.
 - When one player's slots are full, the other picks the remaining items for 1 TL.
 - Every category has a question, for example *"If these superheroes fought, which team would win?"* Prices don't matter for the result: the players (or Claude, see below) decide which team answers the question better.
-- **Secret Card mode:** the item's name is hidden behind a clue such as *"Wore the numbers 19 and 30 during his career; left-footed"*. You bid on a guess, and the card flips over the moment the item is sold.
+- **Secret Card mode:** the item's name is hidden behind a clue such as *"Argentinian"* or *"A dessert soaked in syrup"*. Every clue fits several items in the category, some strong and some weak, so you never know whether you are bidding on a star or a dud. The card flips over the moment the item is sold.
 
 ## Features
 
 - **46 categories, 1,380 items** in 7 groups: sports, food, TV and film, celebrities, games, travel and a mixed group.
 - **Balanced draws:** each game picks 10 of the 30 items in a category so that every strong item comes with an equally strong rival (Messi with Ronaldo, Jordan with LeBron) and every strength tier is represented.
-- **Two modes:** Classic, and Secret Card with 870 hand-written clues across 29 categories. Each clue is specific enough to narrow it down but never states how good the item is.
+- **Two modes:** Classic, and Secret Card with clues for all 870 items in 29 categories. Clues are generated from hand-written tags (nationality, club, region, ingredient, genre...) and a checker only accepts a clue if it matches at least two items from clearly different strength tiers, so a clue can never give the item away.
 - **Auction atmosphere:** cards slide in and flip, a gavel comes down on every sale, a "one, two, three" countdown runs on timed games, and confetti closes the game. Sounds are generated with the Web Audio API, so the game ships no audio files.
 - **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop the halves sit side by side.
 - **Works offline**, no ads, no accounts. Names and settings are remembered; an unfinished game is discarded on the next launch.
@@ -81,7 +81,7 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 
 - **Hemen oyna:** https://alperengl23.github.io/acik-arttirma/
 - 46 kategori, 1.380 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
-- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (29 kategori, 870 ipucu)
+- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (29 kategori, 870 ipucu). Her ipucu kategoride hem güçlü hem zayıf birden fazla ürüne uyar, yani teklif verirken yıldız mı aldığını yoksa zayıf bir ürün mü aldığını bilemezsin
 - Kart açılma ve dönme animasyonları, tokmak, "bir, iki, üç" geri sayımı ve konfeti
 - Telefonda karşılıklı, bilgisayarda yan yana düzen
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
