@@ -166,6 +166,36 @@ a.link{color:var(--brass);font-weight:700;text-align:center;text-decoration:none
 .gpanel{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--brass);background:rgba(19,10,34,.55);animation:gopen .2s ease}
 @keyframes gopen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
+/* Mod seçimi */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);min-width:0}
+.mode .micon{font-size:28px;line-height:1}
+.mode b{font-size:18px;font-weight:800;margin-top:6px}
+.mode span{font-size:12.5px;color:var(--muted)}
+.mode.on{border-color:var(--brass);background:linear-gradient(135deg, rgba(255,61,139,.24), rgba(255,122,69,.14));box-shadow:0 0 0 1px var(--brass), 0 0 18px rgba(255,61,139,.25)}
+/* Gizli kart ve kart animasyonları */
+.gcard{border:1px solid var(--brass);border-radius:14px;padding:9px 12px;background:repeating-linear-gradient(135deg, rgba(255,61,139,.12) 0 10px, rgba(46,230,200,.06) 10px 20px), var(--surface);flex:1}
+.clue-tag{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);margin:2px 0 3px}
+.clue{font-weight:700;font-size:clamp(15px,4.3vw,19px);line-height:1.28;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dealin{animation:dealin .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes dealin{from{opacity:0;transform:perspective(700px) translateY(-18px) rotateX(70deg) scale(.95)}to{opacity:1;transform:none}}
+.flipin{animation:flipin .65s ease both}
+@keyframes flipin{0%{transform:perspective(700px) rotateY(90deg);opacity:.15}60%{transform:perspective(700px) rotateY(-12deg);opacity:1}100%{transform:perspective(700px) rotateY(0)}}
+.reveal{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:100%;padding:10px 16px;border-radius:14px;border:1px solid var(--teal);background:var(--surface);box-shadow:0 0 22px rgba(46,230,200,.25)}
+.reveal small{font-size:12px;color:var(--muted);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reveal b{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(22px,7vw,32px);text-transform:uppercase;line-height:1.05;text-align:center}
+.hit{display:flex;align-items:center;justify-content:center;gap:2px;max-width:100%}
+.gavel{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+@media (max-height:700px){.result .stamp b{font-size:28px}.result .stamp{padding:6px 14px}.reveal{padding:6px 12px}.result{gap:6px}}
+.gavel.slam{animation:slam .55s cubic-bezier(.3,1.6,.5,1) both;transform-origin:75% 80%}
+@keyframes slam{0%{transform:rotate(-60deg) translateY(-12px);opacity:0}55%{transform:rotate(10deg);opacity:1}75%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.result.anim .stamp{animation-delay:.28s}
+.result.anim .reveal{animation-delay:.05s}
+.result{gap:10px}
+.callout{position:absolute;left:0;right:0;top:40%;text-align:center;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(48px,16vw,80px);color:var(--warn);pointer-events:none;opacity:0;text-shadow:0 0 24px rgba(255,61,139,.6);z-index:2}
+.callout.show{animation:callout .9s ease-out both}
+@keyframes callout{0%{opacity:0;transform:scale(1.8)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.92)}}
+
 /* ---------- Tema katmanı ---------- */
 html{background:var(--bg)}
 body{background:
@@ -243,6 +273,8 @@ a.link{color:var(--teal)}
   .half{gap:14px}
   .q{font-size:15px;-webkit-line-clamp:3}
   .iname{font-size:clamp(34px,3.8vw,58px)}
+  .clue{font-size:clamp(18px,1.8vw,26px)}
+  .reveal b{font-size:clamp(28px,3vw,44px)}
   .price{font-size:clamp(60px,7vw,108px)}
   .status{font-size:16px}
   .money{font-size:15px;gap:20px}
@@ -395,13 +427,18 @@ const QUESTIONS = {
   "Mobil oyunlar": "Bir ay boyunca telefonda sadece bu 5 oyunu oynayabilsen hangi takım daha çok eğlenir?",
 };
 const questionOf = cat => QUESTIONS[cat] || "Hangi takımın kadrosu daha iyi?";
+/* Gizli Kart modu: ürün yerine gösterilen ipucu. Az kişiye uyan ama gücünü ele vermeyen somut bilgi. */
+const CLUES = {"Milli futbolcular": {"Arda Güler": "Ankara'da doğdu; 18 yaşında İspanya'nın başkentine transfer oldu","Kenan Yıldız": "Almanya'da doğdu; Torino şehrindeki kulübünde 10 numarayı devraldı","Hakan Çalhanoğlu": "Mannheim doğumlu; Milano'nun iki büyük kulübünde de forma giydi","Ferdi Kadıoğlu": "Hollanda'da doğdu; İstanbul'dan Premier Lig'e sol bek olarak transfer oldu","Kerem Aktürkoğlu": "Alt liglerden yükselip Portekiz'de Benfica'ya transfer olan kanat","Barış Alper Yılmaz": "Rizeli; Ankara Keçiörengücü'nden büyük bir İstanbul kulübüne geçti","Orkun Kökçü": "Hollanda doğumlu; Feyenoord'da kaptanlık yaptıktan sonra Portekiz'e gitti","İrfan Can Kahveci": "Ankara doğumlu; Başakşehir'den sonra sarı-lacivertli formayı giydi","Merih Demiral": "Juventus ve Atalanta'da oynadıktan sonra Suudi Arabistan'a giden stoper","Abdülkerim Bardakcı": "Konya doğumlu; memleketinin kulübünden Galatasaray'a geçen stoper","Uğurcan Çakır": "Trabzonspor altyapısından yetişip takımında kaptanlığa yükselen kaleci","Mert Günok": "Fenerbahçe altyapısından çıktı; Başakşehir ile lig şampiyonluğu yaşayan kaleci","Çağlar Söyüncü": "İzmir doğumlu; Leicester City formasıyla Premier Lig'de oynayan stoper","Kaan Ayhan": "Almanya'da Schalke altyapısından yetişti; İtalya'da Sassuolo'da oynadı","Zeki Çelik": "Lille ile Fransa'da şampiyon oldu, sonra Roma'ya transfer olan sağ bek","Mert Müldür": "Viyana doğumlu; İtalya'da Sassuolo'da oynayan sağ bek","İsmail Yüksek": "Kocaeli doğumlu; Fenerbahçe'de oynayan defansif orta saha","Salih Özcan": "Köln doğumlu; Borussia Dortmund'da forma giyen orta saha","Burak Yılmaz": "Lille ile Fransa'da şampiyon oldu; Türkiye'de üç farklı kulüple gol kralı oldu","Cenk Tosun": "Almanya doğumlu forvet; Premier Lig'de Everton'da oynadı","Yunus Akgün": "Galatasaray altyapısından yetişti; Leicester City'de kiralık oynadı","Oğuz Aydın": "Alanyaspor'da parlayıp Fenerbahçe'ye transfer olan kanat","Semih Kılıçsoy": "2005 doğumlu; Beşiktaş altyapısından çıkan genç forvet","Can Uzun": "Almanya doğumlu genç forvet; Nürnberg'den Eintracht Frankfurt'a geçti","Altay Bayındır": "Ankaragücü ve Fenerbahçe'den sonra Manchester'a giden kaleci","Samet Akaydin": "Yunanistan'da Panathinaikos'ta oynadıktan sonra Fenerbahçe'ye gelen stoper","Kerem Demirbay": "Almanya doğumlu; Bayer Leverkusen'de oynayıp Galatasaray'a geldi","Okay Yokuşlu": "İspanya'da Celta Vigo'da, İngiltere'de West Bromwich'te oynayan orta saha","Cengiz Ünder": "Balıkesir doğumlu; Roma ve Leicester'da oynayan sol ayaklı kanat","Enes Ünal": "İspanya'da Villarreal ve Getafe'de, İngiltere'de Bournemouth'ta oynayan forvet"},"Dünya yıldızları": {"Lionel Messi": "Kariyerinde 19 ve 30 numaralı formaları da giydi; sol ayaklı","Cristiano Ronaldo": "Kariyerinde 28 numaralı formayı da giydi; beş farklı ülkenin liginde oynadı","Kylian Mbappé": "Monaco'da profesyonel oldu; babası Kamerun kökenli","Erling Haaland": "İngiltere'de doğdu; babası da Premier Lig'de oynamıştı","Lamine Yamal": "2007 doğumlu; babası Fas, annesi Ekvator Ginesi kökenli","Vinícius Júnior": "Flamengo'dan genç yaşta Avrupa'ya transfer olan sol kanat","Jude Bellingham": "Birmingham City'de 22 numarası emekliye ayrıldı","Mohamed Salah": "Basel'de oynadı; Chelsea, Fiorentina ve Roma'dan geçti","Harry Kane": "Tottenham'da yetişti; kiralık olarak Leyton Orient ve Millwall'da oynadı","Robert Lewandowski": "Lech Poznań'dan Almanya'ya transfer oldu; iki farklı Alman kulübünde oynadı","Rodri": "Villarreal ve Atlético Madrid'de oynayan defansif orta saha","Kevin De Bruyne": "Genk'te başladı, Wolfsburg'da parladı","Pedri": "Kanarya Adaları'ndan; Las Palmas'tan büyük bir kulübe transfer oldu","Florian Wirtz": "Köln altyapısından Bayer Leverkusen'e geçti","Jamal Musiala": "Stuttgart doğumlu; çocukken Chelsea altyapısında oynadı","Bukayo Saka": "Kulübünün altyapısından yetişti; kariyerinin başında 87 numarayı giydi","Virgil van Dijk": "Celtic ve Southampton'dan geçen stoper","Achraf Hakimi": "Madrid doğumlu; Dortmund ve Inter'de oynayan sağ bek","Thibaut Courtois": "Genk'te başladı; Atlético Madrid'de kiralık oynayan kaleci","Alisson Becker": "Internacional ve Roma'dan geçen kaleci","Neymar": "Santos'ta parladı; Suudi Arabistan'a da transfer oldu","Antoine Griezmann": "Real Sociedad'da yetişti; Atlético Madrid'de iki ayrı dönem oynadı","Lautaro Martínez": "Racing Club'tan Inter'e transfer olan forvet","Victor Osimhen": "Wolfsburg, Lille ve Napoli'den geçti; Türkiye'de de oynadı","Phil Foden": "Stockport doğumlu; Manchester'daki kulübünün altyapısından yetişen sol ayaklı","Martin Ødegaard": "Norveçli; 16 yaşında Real Madrid'e transfer oldu","Declan Rice": "Chelsea altyapısından gönderildi; West Ham'da kaptan oldu","Federico Valverde": "Uruguaylı; Peñarol'dan Real Madrid'e transfer oldu","Son Heung-min": "Hamburg ve Leverkusen'de oynadıktan sonra Londra'ya geldi","Rafael Leão": "Sporting'den ayrılıp Lille'de oynadı, sonra Milano'ya gitti"},"Efsane futbolcular": {"Pelé": "Kariyerini büyük ölçüde Santos'ta geçirdi; sonra New York'ta oynadı","Diego Maradona": "Boca Juniors, Barcelona, Napoli ve Sevilla'da oynadı","Johan Cruyff": "Ajax'tan Barcelona'ya transfer oldu; sonra ABD'de de oynadı","Zinedine Zidane": "Cannes ve Bordeaux'dan geçti; İtalya'da da oynadı","Ronaldo Nazário": "Cruzeiro, PSV, Barcelona, Inter, Real Madrid ve Milan'da oynadı","Ronaldinho": "Grêmio ve PSG'den geçti; sonra Milan'da oynadı","Franz Beckenbauer": "Bayern Münih'te libero oynadı; sonra New York Cosmos'a gitti","Paolo Maldini": "Tüm kariyerini tek bir İtalyan kulübünde geçirdi; babası da o kulübün kaptanıydı","Lev Yaşin": "Tüm kariyerini Dinamo Moskova'da geçiren kaleci","Gianluigi Buffon": "Parma'da başladı, Paris'te bir sezon oynadı; kaleci","Michel Platini": "Nancy ve Saint-Étienne'den Juventus'a geçti","Marco van Basten": "Ajax'tan Milan'a geçti; sakatlık yüzünden erken bıraktı","Xavi": "Tüm Avrupa kariyerini tek kulüpte geçirdi; sonra Katar'da oynadı","Andrés Iniesta": "La Masia'da yetişti; sonra Japonya'da Vissel Kobe'de oynadı","Thierry Henry": "Monaco ve Juventus'tan geçip Londra'da uzun yıllar oynadı","Kaká": "São Paulo'dan Milan'a, sonra Real Madrid'e geçti","Eusébio": "Mozambik doğumlu; Benfica'da oynadı","Gerd Müller": "Bayern Münih'in golcüsüydü; sonra ABD'de Fort Lauderdale'de oynadı","Andrea Pirlo": "Brescia'da başladı; Milan'dan Juventus'a geçti, sonra New York'ta oynadı","Lothar Matthäus": "Mönchengladbach, Bayern Münih ve Inter'de oynayan orta saha","Roberto Carlos": "Inter'de bir sezon oynadıktan sonra Madrid'e gitti; Türkiye'de de forma giydi","George Best": "Kuzey İrlandalı; Manchester'da 7 numarayı giydi","Didier Drogba": "Marsilya'dan Londra'ya transfer oldu; Galatasaray'da da oynadı","Gheorghe Hagi": "Steaua Bükreş, Real Madrid, Barcelona ve Galatasaray'da oynadı","Hakan Şükür": "Adapazarı doğumlu; Inter, Parma ve Blackburn'de de oynadı","Metin Oktay": "1950-60'larda oynadı; İtalya'da Palermo'da da forma giydi","Rüştü Reçber": "Fenerbahçe'den Barcelona'ya transfer olan kaleci","Alex de Souza": "Brezilyalı 10 numara; Cruzeiro'dan Fenerbahçe'ye geldi","Lefter Küçükandonyadis": "Büyükada doğumlu; Fiorentina ve Nice'te de oynadı","Tugay Kerimoğlu": "Galatasaray'dan Rangers'a, sonra Blackburn'e giden orta saha"},"Brezilyalı futbolcular": {"Pelé": "Santos'ta başladı, kariyerini New York Cosmos'ta bitirdi","Ronaldo Nazário": "Hem Inter'de hem Milan'da oynadı; PSV'de de forma giydi","Ronaldinho": "Grêmio'dan Fransa'ya transfer oldu; Meksika'da Querétaro'da da oynadı","Garrincha": "Botafogo'nun sağ kanadıydı; bacakları doğuştan eğriydi","Romário": "Vasco da Gama'da yetişti; PSV ve Barcelona'da oynayan forvet","Zico": "Flamengo'da yıldızlaştı; İtalya'da Udinese'de ve Japonya'da oynadı","Kaká": "Milan'da 22 numarayı giydi; kariyerini Orlando City'de bitirdi","Rivaldo": "Deportivo La Coruña'dan Barcelona'ya geçti; Olympiakos'ta da oynadı","Cafu": "Sağ bek; Roma ve Milan'da oynadı","Roberto Carlos": "Sol bek; Real Madrid ve Fenerbahçe'de oynadı","Neymar": "Santos'tan Barcelona'ya, oradan rekor bir bedelle Paris'e gitti","Vinícius Júnior": "2000 doğumlu; Flamengo'dan Real Madrid'e geçti","Sócrates": "Aynı zamanda tıp doktoruydu; Corinthians'ta oynadı","Bebeto": "1994 Dünya Kupası'nda bebek sallama sevinciyle tanındı; Deportivo'da oynadı","Thiago Silva": "Fluminense, Milan, PSG ve Chelsea'de oynayan stoper","Marcelo": "Real Madrid'de uzun yıllar sol bek oynadı; sonra Fluminense'ye döndü","Dani Alves": "Sevilla, Barcelona, Juventus ve PSG'de oynayan sağ bek","Casemiro": "São Paulo'dan Real Madrid'e, sonra Manchester United'a geçti","Alisson Becker": "Roma'dan Liverpool'a geçen kaleci","Taffarel": "Galatasaray ile UEFA Kupası kazanan kaleci","Adriano": "Flamengo'dan Inter'e geçen, sol ayaklı güçlü forvet","Raphinha": "Leeds United'dan Barcelona'ya transfer oldu","Marquinhos": "Roma'dan PSG'ye geçen stoper","Ederson": "Benfica'dan Manchester City'ye geçen kaleci","Rodrygo": "Santos'tan Real Madrid'e geçen sağ kanat","Fernandinho": "Shakhtar Donetsk'te uzun yıllar oynayıp Manchester City'ye geçti","Robinho": "Santos'tan Real Madrid'e, sonra Manchester City'ye geçti; Türkiye'de de oynadı","Hulk": "Porto ve Zenit'te oynadı; Çin'de de forma giydi","Alex de Souza": "Fenerbahçe'nin 10 numarası olarak uzun yıllar oynadı","Endrick": "2006 doğumlu; Palmeiras'tan Real Madrid'e geçti"},"Süper Lig efsaneleri": {"Gheorghe Hagi": "Rumen orta saha; İstanbul'da UEFA Kupası kazandı","Alex de Souza": "Brezilyalı; Fenerbahçe'nin kaptanlığını yaptı, Kadıköy'de heykeli var","Metin Oktay": "Galatasaray'ın 1950-60'lardaki golcüsü","Lefter Küçükandonyadis": "Fenerbahçe'nin 1950'lerdeki golcüsü","Tanju Çolak": "Samsunspor'dan Galatasaray'a, sonra Fenerbahçe'ye geçen golcü","Hakan Şükür": "Bursaspor'da çıkış yaptı, 9 numaralı forvet","Didier Drogba": "Fildişi Sahili'nden; Galatasaray'da bir buçuk sezon oynadı","Wesley Sneijder": "Hollandalı; Inter'den Galatasaray'a geldi","Rüştü Reçber": "Afyon doğumlu; Fenerbahçe ve Beşiktaş'ta kaleci","Taffarel": "Brezilyalı kaleci; İstanbul'da UEFA Kupası kazandı","Mauro Icardi": "Arjantinli; Inter ve PSG'den Galatasaray'a geldi","Robin van Persie": "Hollandalı; Arsenal ve Manchester United'dan Fenerbahçe'ye geldi","Mário Jardel": "Brezilyalı; Porto'dan Galatasaray'a geldi","Edin Džeko": "Bosnalı forvet; Fenerbahçe'de oynadı","Sergen Yalçın": "Beşiktaş'ta yetişti; üç büyük İstanbul kulübünde de oynadı","Arda Turan": "Galatasaray'dan Atlético Madrid'e, oradan Barcelona'ya geçti","Emre Belözoğlu": "Galatasaray'da yetişti; Inter, Newcastle ve Atlético'da oynadı","Tugay Kerimoğlu": "Galatasaray'da orta saha; sonra İskoçya ve İngiltere'de oynadı","Rıdvan Dilmen": "Sarıyer'den Fenerbahçe'ye geldi; sonra yorumcu oldu","Feyyaz Uçar": "Beşiktaş'ta gol kralı oldu; Fenerbahçe'de de oynadı","Ricardo Quaresma": "Portekizli; dış falsolu ortalarıyla tanınan Beşiktaş kanadı","Pascal Nouma": "Fransız forvet; Beşiktaş'ta oynadı","Volkan Demirel": "Fenerbahçe'nin uzun yıllar kalecisi","Şenol Güneş": "Trabzonspor'un kalecisiydi; sonra teknik direktör oldu","Fatih Tekke": "Trabzonspor'da gol kralı oldu; Rusya'da Zenit'te de oynadı","Ümit Karan": "Gençlerbirliği'nden Galatasaray'a geçen forvet","Gökdeniz Karadeniz": "Trabzonspor'dan Rusya'da Rubin Kazan'a giden kanat","Oktay Derelioğlu": "Beşiktaş'ın 1990'lardaki hızlı kanat oyuncusu","Sabri Sarıoğlu": "Galatasaray'da uzun yıllar sağ bek oynadı","Hami Mandıralı": "Trabzonspor'da yetişti; Almanya'da Schalke'de oynadı"},"Basketbolcular": {"Michael Jordan": "Kariyerinde 45 numarayı da giydi; bir süre profesyonel beyzbol oynadı","LeBron James": "Liseden doğrudan NBA'e geçti; Cleveland'da iki ayrı dönem oynadı","Kareem Abdul-Jabbar": "Milwaukee'den Los Angeles'a geçen pivot; gözlükleriyle bilinir","Magic Johnson": "2,06 boyunda bir oyun kurucu; tüm kariyeri Los Angeles'ta geçti","Kobe Bryant": "Babası da NBA'de oynadı; çocukluğu İtalya'da geçti","Larry Bird": "Indiana'dan; tüm kariyerini Boston'da geçiren forvet","Tim Duncan": "Virgin Adaları'ndan; çocukken yüzücüydü, San Antonio'da oynadı","Shaquille O'Neal": "Orlando'da başladı; rap albümleri de çıkaran pivot","Stephen Curry": "Babası da NBA'de oynadı; Davidson Üniversitesi'nden çıktı","Hakeem Olajuwon": "Nijerya doğumlu; Houston'da oynayan pivot","Nikola Jokić": "Sırp; draftta ikinci turdan seçildi, Denver'da oynuyor","Kevin Durant": "Seattle'da başladı; Oklahoma, Golden State, Brooklyn ve Phoenix'te oynadı","Giannis Antetokounmpo": "Atina'da büyüdü; Milwaukee'de oynuyor","Dirk Nowitzki": "Würzburg doğumlu; tüm NBA kariyeri Dallas'ta geçti","Kevin Garnett": "Liseden NBA'e geçti; Minnesota ve Boston'da oynadı","Dwyane Wade": "Marquette Üniversitesi'nden çıktı; Miami'de oynadı","Luka Dončić": "Real Madrid'de profesyonel oldu; Dallas'tan Los Angeles'a takas edildi","Shai Gilgeous-Alexander": "Kanadalı; Los Angeles Clippers'tan Oklahoma'ya takas edildi","Kawhi Leonard": "San Antonio ve Toronto'da oynadıktan sonra Los Angeles'a geçti","Joel Embiid": "Kamerunlu; Philadelphia'da oynayan pivot","Allen Iverson": "1,83 boyunda; Philadelphia'da oynadı, Beşiktaş'ta da forma giydi","Chris Paul": "Wake Forest'tan çıkan oyun kurucu; NBA'e New Orleans'ta başladı","Victor Wembanyama": "Fransız; 2,20'nin üzerindeki boyuyla San Antonio'da oynuyor","Jayson Tatum": "St. Louis doğumlu; Duke Üniversitesi'nden Boston'a geçti","Alperen Şengün": "Giresun doğumlu; Beşiktaş'tan Houston'a gitti","Hedo Türkoğlu": "Efes'ten Sacramento'ya geçti; Orlando'da da oynadı","Mehmet Okur": "Bursa doğumlu; Detroit'te şampiyon oldu, Utah'ta oynadı","Ömer Aşık": "Bursa doğumlu pivot; Chicago ve Houston'da oynadı","Cedi Osman": "Ohri doğumlu; Cleveland'da oynayan forvet","Furkan Korkmaz": "Anadolu Efes'ten Philadelphia'ya giden şutör"},"Süper kahramanlar": {"Süpermen": "Bir gazetede muhabir; gözlük takınca kimse onu tanımıyor","Thor": "Silahını ondan başkası kaldıramıyor; kardeşiyle arası bozuk","Hulk": "Bir bilim insanı; gama ışınlarına maruz kaldı","Kaptan Marvel": "Eski bir ABD Hava Kuvvetleri pilotu","Doktor Strange": "Ellerini bir kazada yaralamadan önce ünlü bir beyin cerrahıydı","Flash": "Laboratuvarında yıldırım çarptıktan sonra güç kazandı","Wonder Woman": "Yalnızca kadınların yaşadığı gizli bir adada büyüdü","Shazam": "Tek bir kelime söyleyince yetişkin bir kahramana dönüşen çocuk","Demir Adam": "Milyarder bir mucit; zırhını kendisi yaptı","Vision": "Alnındaki taş sayesinde canlanan bir android","Yeşil Fener": "Gücünü bir yüzükten alan test pilotu","Storm": "Kenya'da büyüdü; hava olaylarını yönetebiliyor","Profesör X": "Tekerlekli sandalye kullanıyor; zihinleri okuyabiliyor","Aquaman": "Denizler altındaki bir krallığın tahtına aday; balıklarla konuşuyor","Örümcek Adam": "Queens'te yaşayan bir genç; bir laboratuvar ısırığıyla güç kazandı","Wolverine": "İskeleti metalle kaplı, yaraları hızla iyileşiyor","Kaptan Amerika": "II. Dünya Savaşı'nda bir serumla güçlendirildi, buzda donmuş bulundu","Kara Panter": "Gizli ve teknolojik bir Afrika ülkesinin kralı","Batman": "Hiçbir süper gücü yok; servetini ve aletlerini kullanıyor","Moon Knight": "Birden fazla kişiliği var; bir Mısır tanrısının hizmetkârı","Deadpool": "Çok konuşan, seyirciyle konuşup dördüncü duvarı yıkan paralı asker","Cyborg": "Bir kazadan sonra vücudunun yarısı makineyle tamamlandı","Gambit": "Dokunduğu oyun kartlarını patlatabiliyor","Blade": "Yarı insan yarı vampir; vampir avlıyor","Daredevil": "Görme engelli bir avukat","Kara Dul": "Rusya'daki bir casus okulunda yetişti","Ant-Man": "Karınca boyutuna küçülebilen eski bir hırsız","Star-Lord": "Çocukken uzaya kaçırıldı; eski bir kasetçalarla dolaşıyor","Groot": "Sadece tek bir cümle söyleyebilen, ağaca benzer bir canlı","Şahin Göz": "Hiç ıskalamayan bir okçu"},"Türk şarkıcılar": {"Tarkan": "Almanya'da doğdu; 1990'larda Avrupa müzik listelerine girdi","Sezen Aksu": "Denizli doğumlu; başka şarkıcılara da yüzlerce şarkı yazdı","İbrahim Tatlıses": "Urfa doğumlu; inşaat işçiliğinden sahnelere, televizyon programları da yaptı","Müslüm Gürses": "Halfeti doğumlu; hayatı bir sinema filmine konu oldu","Ajda Pekkan": "1960'lardan beri sahnede; Eurovision'da da yarıştı","Barış Manço": "Uzun kıvırcık saçlı; yıllarca çocuklar için televizyon programı yaptı","Duman": "1999'da kurulan bir rock grubu","Mabel Matiz": "Kendi şarkılarını yazan, 2010'larda çıkış yapan alternatif pop sanatçısı","Ferdi Tayfur": "Adana doğumlu; arabesk okudu, filmlerde de oynadı","Orhan Gencebay": "Samsun doğumlu bağlama virtüözü; arabeskin öncülerinden","Sertab Erener": "İstanbul doğumlu; şan eğitimi aldı, Eurovision'da yarıştı","Hadise": "Belçika'da doğdu; Eurovision'da Türkiye'yi temsil etti","Zeki Müren": "Bursa doğumlu; Türk sanat müziği okudu, sahne kostümleriyle tanınır","Bülent Ersoy": "Türk sanat müziği okuyan, 1980'lerde sahne yasağı yaşayan sanatçı","Kenan Doğulu": "Müzisyen bir ailenin çocuğu; Eurovision'da yarıştı","Sıla": "Denizli doğumlu; kendi şarkılarını yazan pop şarkıcısı","Cem Karaca": "Anadolu rock'ın öncülerinden; yıllarca Almanya'da yaşamak zorunda kaldı","Neşet Ertaş": "Kırşehirli halk ozanı ve bağlama ustası","Semicenk": "2020'lerde çıkış yapan, arabesk-pop tarzında şarkıcı","Edis": "2010'larda çıkış yapan, dans pop şarkıcısı","Teoman": "Kendi şarkılarını yazan rock şarkıcısı; bir dönem müziğe ara verdi","Şebnem Ferah": "Yalova doğumlu; bir kız rock grubundan solo kariyere geçti","maNga": "Nu-metal ve rock grubu; Eurovision'da ikinci oldu","Mor ve Ötesi": "Rock grubu; Eurovision'da Türkiye'yi temsil etti","Ceza": "Üsküdar'da büyüyen, hızlı söylemesiyle bilinen rapçi","Athena": "İkiz kardeşlerin kurduğu ska-punk grubu","Zeynep Bastık": "Cover şarkılarıyla tanınıp kendi şarkılarına geçen pop şarkıcısı","Gökhan Türkmen": "Romantik pop şarkılarıyla tanınan erkek şarkıcı; 2000'lerde çıkış yaptı","Kıraç": "Adana doğumlu; rock ile Anadolu ezgilerini birleştiren şarkıcı","Yıldız Tilbe": "Kendi bestelerini yapan, duygusal şarkılarıyla bilinen kadın şarkıcı"},"Dizi oyuncuları": {"Kıvanç Tatlıtuğ": "Adana doğumlu; basketbolcu ve model olarak başladı","Haluk Bilginer": "Tiyatrocu; İngiltere'de uzun soluklu bir dizide de oynadı","Kenan İmirzalıoğlu": "Ankara doğumlu; bir modellik yarışmasıyla tanındı","Halit Ergenç": "İstanbul doğumlu; müzikallerle başladı","Beren Saat": "Ankara doğumlu; romantik dram dizileriyle tanındı","Tuba Büyüküstün": "İstanbul doğumlu; Uluslararası Emmy'ye aday gösterildi","Çağatay Ulusoy": "Basketbol oynadı; bir modellik yarışmasını kazandı","Burak Özçivit": "Model olarak başladı; tarihi bir dizide bir beyliğin kurucusunu canlandırdı","Hande Erçel": "Bandırma doğumlu; Miss Turkey'de yarıştı","Serenay Sarıkaya": "Antalya doğumlu; Miss Turkey'de yarıştı","Engin Akyürek": "Ankara doğumlu; yazar olarak kitap da yayımladı","Aras Bulut İynemli": "İzmir doğumlu; tiyatro eğitimi aldı","Kerem Bürsin": "Çocukluğu yurt dışında geçti; ABD'de oyunculuk okudu","Can Yaman": "Hukuk okudu; İtalya'da da dizilerde oynadı","Afra Saraçoğlu": "Antalya doğumlu; romantik dizilerle tanınan genç kuşak oyuncu","Demet Özdemir": "Dansçı olarak başladı; romantik komedi dizileriyle tanındı","Barış Arduç": "İsviçre'de doğdu; romantik komedilerle tanındı","Burak Deniz": "İzmir doğumlu; genç yaşta başrollere geçen oyuncu","Nejat İşler": "Mardin doğumlu; sinemada da güçlü rolleriyle tanındı","Uğur Yücel": "Hem oyuncu hem yönetmen; 1980'lerden beri ekranda","Bergüzar Korel": "Anne ve babası da oyuncu","Fahriye Evcen": "Almanya doğumlu; bir oyuncuyla evli","Mert Ramazan Demir": "Genç kuşak oyuncu; romantik dizilerle kısa sürede çıkış yaptı","Özge Yağız": "Romantik dram dizileriyle tanınan genç kuşak oyuncu","Birce Akalay": "İstanbul doğumlu; modellikten oyunculuğa geçti","Elçin Sangu": "Romantik komedi dizileriyle tanınan kadın oyuncu","Okan Yalabık": "Tarihi bir dizide sadrazam rolüyle tanındı","Ahmet Mümtaz Taylan": "Tiyatrocu; dram dizilerinde baba rolleriyle tanınır","Hazal Kaya": "Çocuk yaşta oyunculuğa başladı","Pınar Deniz": "İzmir doğumlu; polisiye ve dram dizileriyle tanındı"},"Bilim insanları": {"Albert Einstein": "Bir patent ofisinde çalışırken önemli makalelerini yazdı","Isaac Newton": "Kraliyet Darphanesi'nin başına geçti, simyayla da ilgilendi","Nikola Tesla": "Bugünkü Hırvatistan'da doğdu; alternatif akımı savundu","Marie Curie": "Varşova doğumlu; Paris'te radyoaktiviteyi araştırdı","Leonardo da Vinci": "Hem ressam hem mühendis; notlarını aynalı yazıyla tuttu","Galileo Galilei": "Teleskopla Jüpiter'in uydularını gözlemledi; ev hapsine alındı","Richard Feynman": "Kuantum elektrodinamiği üzerine çalıştı; bongo çalardı","Niels Bohr": "Danimarkalı fizikçi; atom modeliyle tanınır","Alan Turing": "II. Dünya Savaşı'nda şifre kırdı; bilgisayar biliminin öncüsü","Stephen Hawking": "Kara delikler üzerine çalıştı; konuşmak için bilgisayar kullandı","Charles Darwin": "Beagle gemisiyle uzun bir deniz yolculuğu yaptı","Louis Pasteur": "Kuduz aşısını geliştirdi","Thomas Edison": "Menlo Park'taki laboratuvarında binden fazla patent aldı","Dmitri Mendeleyev": "Elementleri bir tabloda düzenledi","Johannes Kepler": "Gezegenlerin elips yörüngelerde döndüğünü buldu","Nikolaus Kopernik": "Polonyalı; Güneş merkezli sistemi savundu","Arşimet": "Sirakuzalı; banyoda 'Eureka' diye bağırdığı anlatılır","El-Harezmi": "Bağdat'ta çalıştı; 'algoritma' kelimesi onun adından gelir","İbn-i Sina": "Yazdığı tıp kitabı yüzyıllarca Avrupa'da okutuldu","Aziz Sancar": "Mardin Savur doğumlu; DNA onarımı üzerine çalıştı","Rosalind Franklin": "X-ışınlarıyla DNA'nın ünlü fotoğrafını çekti","Gregor Mendel": "Bezelyelerle kalıtım deneyleri yapan bir rahip","Ada Lovelace": "Lord Byron'ın kızı; ilk bilgisayar programını yazdığı kabul edilir","Cahit Arf": "Bir matematik kavramı onun adını taşır; 10 TL banknotlarda resmi vardı","Carl Sagan": "Gökbilimci; 'Kozmos' belgeselini sundu","Pisagor": "Sisam adasında doğdu; dik üçgenle ilgili teoremiyle bilinir","Uluğ Bey": "Semerkant'ta gözlemevi kurdu; Timur'un torunu","Ali Kuşçu": "Uluğ Bey'in öğrencisi; İstanbul'a gelip ders verdi","El-Cezeri": "12-13. yüzyılda Cizre'de otomatik makineler tasarladı","Gazi Yaşargil": "Lice doğumlu; mikrocerrahinin öncüsü beyin cerrahı"},"Filmler": {"Esaretin Bedeli": "Bir hapishanede geçer; bir posterin arkası çok önemli","Baba": "Bir mafya ailesinin hikâyesi; yatakta bir at başı sahnesi var","Kara Şövalye": "Bir süper kahraman filmi; kötü adamı bir iskambil kartıyla anılır","Yüzüklerin Efendisi": "Yeni Zelanda'da çekildi; bir yüzüğü yok etmek için yolculuk","Yıldızlararası": "Bir solucan deliğinden geçen astronotlar; zaman farklı akıyor","Başlangıç": "Rüya içinde rüya; sonunda dönen bir topaç","Matrix": "Kırmızı ve mavi hap arasında bir seçim","Gladyatör": "Bir Romalı generalin intikam hikâyesi","Forrest Gump": "Bir otobüs durağındaki bankta hayatını anlatan bir adam","Titanik": "1912'deki gerçek bir gemi kazası; değerli bir kolye","Ucuz Roman": "Sıra dışı bir kronolojiyle anlatılan suç hikâyeleri; ünlü bir dans sahnesi","Dövüş Kulübü": "Uykusuzluk çeken bir adam ve bir sabun satıcısı","Yeşil Yol": "Bir idam koridorunda geçer; şifa güçleri olan bir mahkûm","Er Ryan'ı Kurtarmak": "Normandiya çıkarmasıyla açılan bir savaş filmi","Schindler'in Listesi": "Siyah beyaz çekildi; kırmızı paltolu bir kız çocuğu","Kuzuların Sessizliği": "Bir FBI stajyeri hapisteki bir psikiyatristten yardım alır","Geleceğe Dönüş": "Zaman makinesine dönüştürülmüş bir araba","Jurassic Park": "Bir adada yeniden yaratılan, nesli tükenmiş canlılar","Yenilmezler: Oyunun Sonu": "Bir film serisinin büyük finali; zamanda yolculuk","Avatar": "Başka bir gezegende geçen, 3D gösterimleriyle rekorlar kıran film","Joker": "Merdivenlerde dans eden bir komedyen adayı","Prestij": "İki sihirbazın amansız rekabeti","Parazit": "Yarı bodrum katta yaşayan bir ailenin zengin bir eve sızması","Whiplash": "Genç bir davulcu ve acımasız hocası","Harry Potter ve Felsefe Taşı": "Merdiven altındaki bir dolapta yaşayan çocuğa mektuplar gelir","Karayip Korsanları": "Lanetli bir gemi; pusulası kuzeyi göstermeyen bir kaptan","Oppenheimer": "Bir bilim insanının biyografisi; Los Alamos'ta geçer","Mad Max: Fury Road": "Çölde geçen uzun bir kovalamaca; yakıt ve su kıtlığı","La La Land": "Los Angeles'ta bir caz piyanisti ve bir oyuncu adayı; müzikal","Truman Show": "Bütün hayatı habersizce canlı yayınlanan bir adam"},"Ülkeler": {"İsviçre": "Dört resmî dili var ve denize kıyısı yok","Norveç": "Fiyortlarıyla ünlü; petrol gelirlerinden dev bir fon kurdu","Japonya": "Bir ada ülkesi; trenleri dakikliğiyle ünlü","Kanada": "Dünyanın en uzun kıyı şeridine sahip; iki resmî dili var","İtalya": "Toprakları içinde iki bağımsız küçük devlet var","İspanya": "Öğleden sonra siesta geleneğiyle bilinir","Hollanda": "Topraklarının bir kısmı deniz seviyesinin altında","Almanya": "16 eyaletten oluşur; otobanlarının bir kısmında hız sınırı yok","Yeni Zelanda": "Uzun yıllar nüfusundan çok daha fazla koyuna ev sahipliği yaptı","Avustralya": "Hem bir ülke hem bir kıta","Finlandiya": "On binlerce gölü ve sauna kültürüyle ünlü","İsveç": "Başkenti adalar üzerine kurulu; dünyaya mobilya ve pop müzik ihraç eder","Portekiz": "Kıta Avrupası'nın en batısında; fado müziğinin ülkesi","Fransa": "Dünyada en çok turist çeken ülkelerden; yüzlerce peynir çeşidi var","Güney Kore": "Yarımadada; K-pop ve dizileriyle dünyaya açıldı","Singapur": "Hem şehir hem ülke; sakız satışı yasak","İzlanda": "Gayzerleri ve volkanlarıyla ünlü bir ada; ordusu yok","ABD": "50 eyaletten oluşur","Yunanistan": "Binlerce adası var; antik olimpiyatların doğduğu yer","Hırvatistan": "Adriyatik kıyısında; kravatın anavatanı sayılır","Azerbaycan": "'Ateşler ülkesi' diye anılır; Hazar Denizi kıyısında","Gürcistan": "Kendine özgü bir alfabesi var; şarapçılığın en eski merkezlerinden","Arjantin": "Tango ve Patagonya'nın ülkesi","Brezilya": "Güney Amerika'nın en büyük ülkesi; resmî dili Portekizce","Tayland": "Hiç sömürge olmamış bir Güneydoğu Asya ülkesi","Meksika": "Dünyada İspanyolca konuşanların en kalabalık olduğu ülke","Fas": "Hem Atlas Okyanusu'na hem Akdeniz'e kıyısı olan bir Kuzey Afrika ülkesi","Endonezya": "17.000'den fazla adadan oluşur","Mısır": "Nil kıyısında; hem Akdeniz'e hem Kızıldeniz'e kıyısı var","Hindistan": "Dünyanın en kalabalık ülkesi; yüzlerce dil konuşulur"}};
+const CLUE_CATS = Object.keys(CLUES);
+const clueOf = (cat, item) => (CLUES[cat] || {})[item] || "";
 const SURPRISE = "__surpriz__";
 const SLOTS = 5;
 const RAISES = [1,2,5];
 const KEY = "acik-arttirma-telefon-v1";
 const DEFAULT = () => ({
   phase:"setup",
-  settings:{budget:20,start:1,slots:SLOTS,timer:0},
+  settings:{budget:20,start:1,slots:SLOTS,timer:0,sound:true},
+  mode:"klasik", gameMode:"klasik",
   names:["",""],
   choice:SURPRISE, category:"", played:[],
   players:[], items:[], lot:0, cur:null, log:[]
@@ -410,7 +447,10 @@ let S = load() || DEFAULT();
 // Her açılışta ana menüden başla: yarıda kalan oyun silinir, isimler ve ayarlar kalır
 if(S.phase !== "setup"){ S.phase = "setup"; S.cur = null; }
 if(S.names && S.names[0] === "Oyuncu 1" && S.names[1] === "Oyuncu 2") S.names = ["",""]; // eski varsayılan adlar
+if(!S.mode) S.mode = "klasik";
+if(S.settings.sound === undefined) S.settings.sound = true;
 let tick = null, setupError = "", sheet = null, copyState = "";
+let dealtLot = -1, resultLot = -1, animDeal = false, animResult = false; // kart açılma / dönme animasyonları için
 
 function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
@@ -426,7 +466,7 @@ function buzz(ms){ try{ if(window.AndroidBridge && AndroidBridge.vibrate) Androi
 
 /* ---------- Ses ---------- */
 let actx = null;
-function ac(){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ actx = null; } return actx; }
+function ac(){ if(S && S.settings && S.settings.sound === false) return null; try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ actx = null; } return actx; }
 function knock(times=1){
   const a = ac(); if(!a) return;
   try{ for(let i=0;i<times;i++){
@@ -443,6 +483,41 @@ function blip(){
     o.connect(g).connect(a.destination); o.start(t0); o.stop(t0+0.09); }catch(e){}
 }
 
+function noise(dur, freq, vol){
+  const a = ac(); if(!a) return;
+  try{ const len = Math.floor(a.sampleRate*dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; g.gain.value = vol || 0.35;
+    src.connect(f).connect(g).connect(a.destination); src.start(); }catch(e){}
+}
+function swoosh(){ noise(0.22, 1800, 0.3); }      // yeni kart masaya geliyor
+function flipSnd(){ noise(0.12, 3200, 0.4); }     // kart dönüyor
+function fanfare(){                               // oyun sonu
+  const a = ac(); if(!a) return;
+  try{ [523, 659, 784, 1047].forEach((fr, i) => { const t0 = a.currentTime + i*0.12, o = a.createOscillator(), g = a.createGain();
+    o.type = "square"; o.frequency.value = fr; g.gain.setValueAtTime(0.07, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.32);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + 0.34); }); }catch(e){}
+}
+/* Oyun sonu konfetisi: hafif, kendi kendini silen bir canvas */
+function confetti(){
+  try{ if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; }catch(e){}
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d"); if(!cx) return;
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  cv.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:50";
+  document.body.appendChild(cv);
+  const cols = ["#FF3D8B","#FF7A45","#FFC24B","#2EE6C8","#FFF3EA"];
+  const ps = Array.from({length:140}, () => ({x:Math.random()*W, y:-20-Math.random()*H*0.5, vx:(Math.random()-0.5)*3, vy:2+Math.random()*3.5,
+    r:Math.random()*Math.PI, vr:(Math.random()-0.5)*0.3, w:6+Math.random()*6, h:8+Math.random()*8, c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0 = performance.now();
+  (function frame(t){
+    cx.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.r += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w/2, -p.h/2, p.w, p.h); cx.restore(); });
+    if(t - t0 < 3200) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
+}
+
 /* ---------- Oyun kuralları ----------
    Her ürün 1 TL'den açılır, ilk söz hakkı ürün ürün değişir.
    Sırası gelen +1/+2/+5 ile artırır ya da bırakır; bırakırsa ürün rakibine o anki fiyattan gider.
@@ -453,12 +528,13 @@ function startGame(){
   const st = S.settings; st.start = 1; st.slots = SLOTS;
   if(!(st.budget >= st.slots)){ setupError = `Bütçe en az ${st.slots} TL olmalı.`; return render(); }
   let cat = S.choice;
-  if(cat === SURPRISE || !PRESETS[cat]){
-    const all = Object.keys(PRESETS), fresh = all.filter(k => !S.played.includes(k));
+  const allowed = S.mode === "gizli" ? CLUE_CATS : Object.keys(PRESETS);   // Gizli Kart sadece ipucu olan kategorilerle
+  if(cat === SURPRISE || !PRESETS[cat] || !allowed.includes(cat)){
+    const all = allowed, fresh = all.filter(k => !S.played.includes(k));
     const pool = fresh.length ? fresh : all;
     cat = pool[Math.floor(Math.random()*pool.length)];
   }
-  S.category = cat;
+  S.category = cat; S.gameMode = S.mode; S.confettiShown = false; dealtLot = -1; resultLot = -1;
   if(!S.played.includes(cat)) S.played.push(cat);
   const items = pickBalanced(PRESETS[cat], st.slots*2);
   setupError = ""; copyState = "";
@@ -544,7 +620,11 @@ function updateTimer(){
   bar.firstElementChild.style.transform = `scaleX(${left/total})`;
   bar.classList.toggle("low", left <= 3000);
   const sec = Math.ceil(left/1000);
-  if(sec !== lastSec && sec > 0 && sec <= 3){ knock(1); }
+  if(sec !== lastSec && sec > 0 && sec <= 3){
+    knock(1);
+    const el = document.querySelector(".half" + (c.turn === 1 ? ":not(.top)" : ".top") + " .callout");
+    if(el){ el.textContent = ["", "ÜÇ…", "İKİ…", "BİR…"][sec]; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show"); }
+  }
   lastSec = sec;
   if(left <= 0){ fold(c.turn, true); }
 }
@@ -554,8 +634,14 @@ function bump(){ document.querySelectorAll(".price").forEach(el => { el.classLis
 function render(){
   const app = $("#app");
   if(S.phase === "setup"){ stopTick(); app.innerHTML = viewSetup(); bindSetup(); }
-  else if(S.phase === "duel"){ app.innerHTML = viewDuel(); bindDuel(); ensureTick(); }
-  else { stopTick(); app.innerHTML = viewEnd(); bindEnd(); }
+  else if(S.phase === "duel"){
+    animDeal = dealtLot !== S.lot;                                   // yeni ürün: kart masaya gelir
+    animResult = !!(S.cur && S.cur.result) && resultLot !== S.lot;   // satış anı: tokmak, gizli kart döner
+    app.innerHTML = viewDuel(); bindDuel(); ensureTick();
+    if(animDeal){ dealtLot = S.lot; swoosh(); }
+    if(animResult){ resultLot = S.lot; if(S.gameMode === "gizli") setTimeout(flipSnd, 120); }
+  }
+  else { stopTick(); app.innerHTML = viewEnd(); bindEnd(); if(!S.confettiShown){ S.confettiShown = true; save(); confetti(); fanfare(); } }
 }
 
 function viewSetup(){
@@ -579,8 +665,13 @@ function viewSetup(){
         <div class="field"><label for="budget">Bütçe (TL)</label><input class="input mono" id="budget" type="number" inputmode="numeric" min="5" value="${st.budget}"></div>
         <div class="field"><span class="fl">Slot</span><div class="input mono fixed">${SLOTS}</div></div>
       </div>
-      <div class="field"><label for="timer">Düşünme süresi</label>
-        <select class="input" id="timer">${[[0,"Süre yok"],[5,"5 saniye"],[8,"8 saniye"],[10,"10 saniye"],[15,"15 saniye"]].map(([v,t]) => `<option value="${v}" ${st.timer==v?"selected":""}>${t}</option>`).join("")}</select>
+      <div class="row">
+        <div class="field"><label for="timer">Düşünme süresi</label>
+          <select class="input" id="timer">${[[0,"Süre yok"],[5,"5 saniye"],[8,"8 saniye"],[10,"10 saniye"],[15,"15 saniye"]].map(([v,t]) => `<option value="${v}" ${st.timer==v?"selected":""}>${t}</option>`).join("")}</select>
+        </div>
+        <div class="field"><label for="sound">Ses</label>
+          <select class="input" id="sound"><option value="1" ${st.sound!==false?"selected":""}>Açık</option><option value="0" ${st.sound===false?"selected":""}>Kapalı</option></select>
+        </div>
       </div>
       <details class="rules"><summary>Nasıl oynanır?</summary><ul>
         <li>Her üründe ilk söz hakkı olan ürünü açmak zorunda, bırakamaz: en az 1 TL, istersen daha fazlasıyla açarsın. İlk söz her üründe değişir.</li>
@@ -589,15 +680,24 @@ function viewSetup(){
         <li>Biri slotlarını doldurunca diğeri kalan ürünlerden 1 TL'ye seçer.</li>
         <li>Her kategorinin bir sorusu var. Sonunda kim kazandı, ona göre karar verin ya da Claude'a sorun.</li>
         <li>Süre açıksa ve dolarsa sırası gelen bırakmış sayılır.</li>
+        <li><b>Gizli Kart modu:</b> Ürünün adı yerine bir ipucu görürsün. Kimin ya da neyin olduğunu tahmin ederek teklif verirsin; ürün satılınca kart döner.</li>
       </ul></details>
     </div>
     <div class="card">
+      <h2>Mod</h2>
+      <div class="modes">
+        <button class="mode ${S.mode!=="gizli"?"on":""}" data-mode="klasik" aria-pressed="${S.mode!=="gizli"}"><span class="micon" aria-hidden="true">⚖️</span><b>Klasik</b><span>Ürünlerin adı açık gelir</span></button>
+        <button class="mode ${S.mode==="gizli"?"on":""}" data-mode="gizli" aria-pressed="${S.mode==="gizli"}"><span class="micon" aria-hidden="true">🃏</span><b>Gizli Kart</b><span>Sadece ipucu görürsün, kart satılınca döner</span></button>
+      </div>
+    </div>
+    <div class="card">
       <h2>Kategori</h2>
-      <span class="hint">Her oyunda 30 ürünlük havuzdan dengeli 10 ürün gelir: her güçlü ürünün denk bir rakibi de vardır. Ürünler oyunda birer birer açılır.</span>
+      <span class="hint">${S.mode === "gizli" ? `Gizli Kart modunda ${CLUE_CATS.length} kategori oynanabilir. Her oyunda dengeli 10 kart gelir.` : "Her oyunda 30 ürünlük havuzdan dengeli 10 ürün gelir: her güçlü ürünün denk bir rakibi de vardır. Ürünler oyunda birer birer açılır."}</span>
       <button class="cat surprise ${S.choice===SURPRISE?"on":""}" data-cat="${SURPRISE}"><b>Sürpriz kategori</b><span>Kategori de oyun başlayınca açıklanır</span></button>
       <div class="groups">
         ${Object.entries(GROUPS).map(([g, cats]) => {
-          const keys = Object.keys(cats), open = S.openGroup === g, has = keys.includes(S.choice);
+          const keys = Object.keys(cats).filter(k => S.mode !== "gizli" || CLUES[k]); if(!keys.length) return "";
+          const open = S.openGroup === g, has = keys.includes(S.choice);
           const tile = `<button class="gtile ${open?"open":""} ${has?"has":""}" data-group="${esc(g)}" aria-expanded="${open}">
             <span class="gicon" aria-hidden="true">${GROUP_ICONS[g] || ""}</span><b>${esc(g)}</b>
             <span class="gcount">${keys.length} kategori${has ? " · seçili" : ""}</span></button>`;
@@ -609,7 +709,7 @@ function viewSetup(){
   </div>
   <div class="bottom-bar">
     ${setupError ? `<div class="error" role="alert">${esc(setupError)}</div>` : ""}
-    <button class="btn primary wide" id="startBtn">${S.choice===SURPRISE ? "Sürpriz kategoriyle başla" : `Başla: ${esc(S.choice)}`}</button>
+    <button class="btn primary wide" id="startBtn">${S.mode === "gizli" ? "🃏 " : ""}${S.choice===SURPRISE ? "Sürpriz kategoriyle başla" : `Başla: ${esc(S.choice)}`}</button>
   </div>`;
 }
 function bindSetup(){
@@ -617,6 +717,12 @@ function bindSetup(){
   $("#name2").oninput = e => { S.names[1] = e.target.value; save(); };
   $("#budget").oninput = e => { S.settings.budget = Math.floor(+e.target.value); save(); };
   $("#timer").onchange = e => { S.settings.timer = +e.target.value; save(); };
+  $("#sound").onchange = e => { S.settings.sound = e.target.value === "1"; save(); if(S.settings.sound) blip(); };
+  document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+    S.mode = b.dataset.mode;
+    if(S.mode === "gizli" && S.choice !== SURPRISE && !CLUES[S.choice]) S.choice = SURPRISE;   // bu kategoride ipucu yok
+    save(); const y = $(".page").scrollTop; render(); $(".page").scrollTop = y;
+  });
   document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
     S.choice = b.dataset.cat; save();
     const y = $(".page").scrollTop; render(); $(".page").scrollTop = y;
@@ -631,6 +737,7 @@ function bindSetup(){
 function viewHalf(p, top){
   const c = S.cur, me = p.id, opp = player(other(me)), item = S.items[S.lot];
   const active = !c.result && c.turn === me, full = empty(p) <= 0;
+  const hidden = S.gameMode === "gizli" && !c.result;   // gizli kart satılana kadar ipucu gösterilir
   let tag = full ? `<span class="tag done">SLOTLAR DOLU</span>` : active ? `<span class="tag turn">SIRA SENDE</span>` : c.result ? "" : `<span class="tag wait">bekle</span>`;
   let status;
   if(c.solo) status = c.solo === me ? `${esc(opp.name)} doldu. Kalan ${remainingItems()} üründen ${empty(p)} tane seç.` : `${esc(opp.name)} kalan ürünlerden seçiyor.`;
@@ -665,20 +772,25 @@ function viewHalf(p, top){
     if(r.sold && r.pid === me){ stamp = `<div class="stamp win"><b>ALDIN</b><span>${esc(item)} · ${tl(r.price)}</span></div>`; sub = r.solo ? "Slotuna eklendi." : `${esc(opp.name)} ${r.timeout ? "süreyi doldurdu" : "bıraktı"}.`; }
     else if(r.sold){ stamp = `<div class="stamp"><b>KAPTIRDIN</b><span>${esc(opp.name)} aldı · ${tl(r.price)}</span></div>`; sub = r.solo ? "" : r.folder === me ? (r.timeout ? "Süren doldu." : "Sen bıraktın.") : ""; }
     else { stamp = `<div class="stamp muted"><b>GEÇİLDİ</b><span>${esc(item)}</span></div>`; }
-    result = `<div class="result">${stamp}${sub ? `<div class="sub">${sub}</div>` : ""}
+    const gavel = r.sold ? `<svg class="gavel ${animResult?"slam":""}" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="14" y="12" width="36" height="16" rx="3" fill="#FFF3EA"/><rect x="18" y="12" width="4" height="16" fill="#FF4F93"/><rect x="42" y="12" width="4" height="16" fill="#FF4F93"/><rect x="29" y="28" width="6" height="30" rx="3" fill="#FFF3EA"/></g></svg>` : "";
+    const reveal = S.gameMode === "gizli" ? `<div class="reveal ${animResult?"flipin":""}"><small>${esc(clueOf(S.category, item))}</small><b>${esc(item)}</b></div>` : "";
+    result = `<div class="result ${animResult?"anim":""}">${reveal}<div class="hit">${gavel}${stamp}</div>${sub ? `<div class="sub">${sub}</div>` : ""}
       <button class="btn primary" data-next>${last ? "Sonuçları gör" : "Sonraki ürün"}</button></div>`;
   }
 
   return `<section class="half ${top?"top":""} ${active?"active":""}">
     <div class="half-head"><span class="pname">${esc(p.name)}</span>${tag}</div>
     <div class="item-row">
-      <div class="item"><div class="q">${esc(questionOf(S.category))}</div><div class="iname">${esc(item)}</div></div>
+      ${hidden
+        ? `<div class="item gcard ${animDeal?"dealin":""}"><div class="q">${esc(questionOf(S.category))}</div><span class="clue-tag">🃏 GİZLİ KART</span><div class="clue">${esc(clueOf(S.category, item))}</div></div>`
+        : `<div class="item ${animDeal?"dealin":""} ${animResult && S.gameMode==="gizli" ? "flipin" : ""}"><div class="q">${esc(questionOf(S.category))}</div><div class="iname">${esc(item)}</div></div>`}
       <div class="price">${c.price}<small>TL</small></div>
     </div>
     <div class="status">${status}</div>
     <div class="money"><span>Bakiye <b>${tl(p.balance)}</b></span>${full ? "" : `<span>En fazla <b>${tl(Math.max(0, maxBid(p)))}</b></span>`}<span><b>${p.won.length}/${SLOTS}</b> slot</span></div>
     <ul class="slots">${Array.from({length:SLOTS}, (_,i) => { const w = p.won[i]; return w ? `<li class="slot full">${esc(w.item)}<i>${w.price}</i></li>` : `<li class="slot">boş</li>`; }).join("")}</ul>
     ${acts}
+    <div class="callout" aria-live="polite"></div>
     ${result}
   </section>`;
 }
@@ -765,7 +877,7 @@ function viewEnd(){
   const top = sold.slice().sort((a,b) => b.price - a.price)[0];
   const spend = p => p.won.reduce((s,w) => s + w.price, 0);
   return `<div class="page">
-    <div class="res-head"><div class="label">${esc(S.category)} · ${esc(S.players[0].name)} vs ${esc(S.players[1].name)}</div><h2>Açık arttırma bitti</h2></div>
+    <div class="res-head"><div class="label">${S.gameMode === "gizli" ? "🃏 Gizli Kart · " : ""}${esc(S.category)} · ${esc(S.players[0].name)} vs ${esc(S.players[1].name)}</div><h2>Açık arttırma bitti</h2></div>
     <div class="q-big">${esc(questionOf(S.category))}</div>
     ${S.players.map(p => `<div class="card res">
       <div class="res-top"><h3>${esc(p.name)}</h3><span class="hint mono">${tl(spend(p))} harcadı</span></div>

@@ -14,6 +14,10 @@ On a wide screen the two players sit side by side instead of facing each other:
 
 ![Desktop layout](screenshots/desktop.png)
 
+In **Secret Card** mode you only see a clue, and the card flips to reveal the item when it is sold:
+
+![Secret Card mode](screenshots/secret-card.png)
+
 ## How to play
 
 - Both players start with **20 TL** of play money and **5 empty slots**.
@@ -22,20 +26,24 @@ On a wide screen the two players sit side by side instead of facing each other:
 - You must always keep 1 TL for every empty slot, so you can never go broke before your team is full.
 - When one player's slots are full, the other picks the remaining items for 1 TL.
 - Every category has a question, for example *"If these superheroes fought, which team would win?"* Prices don't matter for the result: the players (or Claude, see below) decide which team answers the question better.
+- **Secret Card mode:** the item's name is hidden behind a clue such as *"Wore the numbers 19 and 30 during his career; left-footed"*. You bid on a guess, and the card flips over the moment the item is sold.
 
 ## Features
 
 - **46 categories, 1,380 items** in 7 groups: sports, food, TV and film, celebrities, games, travel and a mixed group.
 - **Balanced draws:** each game picks 10 of the 30 items in a category so that every strong item comes with an equally strong rival (Messi with Ronaldo, Jordan with LeBron) and every strength tier is represented.
+- **Two modes:** Classic, and Secret Card with 360 hand-written clues across 12 categories. Each clue is specific enough to narrow it down but never states how good the item is.
+- **Auction atmosphere:** cards slide in and flip, a gavel comes down on every sale, a "one, two, three" countdown runs on timed games, and confetti closes the game. Sounds are generated with the Web Audio API, so the game ships no audio files.
 - **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop the halves sit side by side.
 - **Works offline**, no ads, no accounts. Names and settings are remembered; an unfinished game is discarded on the next launch.
 - **AI judge:** the results screen copies a ready-made judging prompt to paste into Claude. The [claude.ai variant](variants/claude-artifact.html) runs the judge inside the page.
 
 ## Technical notes
 
-- **Plain HTML, CSS and JavaScript** in a single file ([`index.html`](index.html)), no framework, no build step, no dependencies. The whole game, including all category data, is about 70 KB.
+- **Plain HTML, CSS and JavaScript** in a single file ([`index.html`](index.html)), no framework, no build step, no dependencies. The whole game, including all category data, is about 110 KB.
 - **Balanced selection (`pickBalanced`):** every category list is stored ordered from strongest to weakest, and consecutive items form an evenly matched pair. The 15 pairs are split into 5 tiers and one random pair is drawn from each tier, so a game always has 2 very strong, 2 strong, 2 average, 2 weak and 2 very weak items. The rule was checked over 41,000 simulated draws.
 - **Game rules as state:** each item ("lot") has a price, a current holder, whose turn it is and a bid history (for undo). The 1-TL-per-empty-slot reserve caps every bid (`maxBid`), which guarantees both players can always fill their slots.
+- **Animations without a library:** the deal and flip effects are CSS 3D transforms (`perspective` + `rotateX/rotateY`) that run only when a new item arrives or an item is sold; confetti is a small self-removing `<canvas>`. All motion is switched off for users who prefer reduced motion.
 - **Responsive duel layout:** a CSS grid with one half rotated 180° on phones; a media query (`min-width: 820px` and landscape) switches to a side-by-side layout without rotation.
 - **Android app ([`android/`](android)):** a Kotlin `WebView` wrapper around the same `index.html` (bundled as an asset, so it works offline). A small JavaScript bridge gives the page native features: copying to the clipboard, vibration and the system back button. Edge-to-edge insets are handled natively and the page's own safe-area padding is switched off to avoid double spacing.
 - **claude.ai variant ([`variants/claude-artifact.html`](variants/claude-artifact.html)):** a desktop-first version published as a Claude artifact, where the judge asks Claude directly through the artifact runtime and shows a winner, a score per team and a short explanation.
@@ -73,6 +81,8 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 
 - **Hemen oyna:** https://alperengl23.github.io/acik-arttirma/
 - 46 kategori, 1.380 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
+- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (12 kategori, 360 ipucu)
+- Kart açılma ve dönme animasyonları, tokmak, "bir, iki, üç" geri sayımı ve konfeti
 - Telefonda karşılıklı, bilgisayarda yan yana düzen
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
 - Tek dosyalık HTML/CSS/JavaScript, hiçbir kütüphane kullanılmadan
