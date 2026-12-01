@@ -98,6 +98,16 @@ details.rules ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:c
   border:1px solid color-mix(in srgb, var(--kb) 60%, transparent);box-shadow:inset 0 0 18px color-mix(in srgb, var(--kb) 25%, transparent)}
 .kit{width:82%;height:auto;filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
 .kitbox.sm{width:52px;border-radius:12px}
+.kitbox{position:relative}
+.kitbox.photo{border-radius:50%;border:3px solid var(--kb);background:#1a1030;box-shadow:0 0 0 2px color-mix(in srgb, var(--kt) 55%, transparent), 0 6px 18px rgba(0,0,0,.45)}
+.kitbox.photo{height:clamp(64px,19vw,88px)}
+.kitbox.photo.sm{height:56px}
+.kitbox.photo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block}
+.kitbox.photo .kit{position:absolute;width:42%;right:-8%;bottom:-4%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.kitbox.photo.sm{width:56px}
+details.credits{margin-top:8px}
+details.credits ul{font-size:12px;gap:4px}
+details.credits a{color:inherit}
 .kitc{display:block;margin-top:3px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .reveal .kitrow{justify-content:center}
 .q{font-size:12px;color:var(--brass);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -460,7 +470,17 @@ const KITS = {
     "Achraf Hakimi":"MAR","Thibaut Courtois":"BEL","Alisson Becker":"BRA","Neymar":"BRA","Antoine Griezmann":"FRA","Lautaro Martínez":"ARG",
     "Victor Osimhen":"NGA","Phil Foden":"ENG","Martin Ødegaard":"NOR","Declan Rice":"ENG","Federico Valverde":"URU","Son Heung-min":"KOR","Rafael Leão":"POR"}
 };
+/* Serbest lisanslı (Wikimedia Commons) oyuncu fotoğrafları; kaynakları ana ekrandaki "Fotoğraf kaynakları" bölümünde. */
+const PHOTOS = {"Dünya yıldızları": {"Lionel Messi":{"f":"img/oyuncular/lionel-messi.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"},"Cristiano Ronaldo":{"f":"img/oyuncular/cristiano-ronaldo.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"},"Kylian Mbappé":{"f":"img/oyuncular/kylian-mbappe.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"},"Erling Haaland":{"f":"img/oyuncular/erling-haaland.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Erling_Haaland_France_v_Norway_26_June_26-008.jpg"},"Lamine Yamal":{"f":"img/oyuncular/lamine-yamal.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-142.jpg"},"Vinícius Júnior":{"f":"img/oyuncular/vinicius-junior.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg"},"Jude Bellingham":{"f":"img/oyuncular/jude-bellingham.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg"},"Mohamed Salah":{"f":"img/oyuncular/mohamed-salah.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg"},"Harry Kane":{"f":"img/oyuncular/harry-kane.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Harry_Kane_England_v_Ghana_23_June_2026-024_(cropped).jpg"},"Robert Lewandowski":{"f":"img/oyuncular/robert-lewandowski.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg"},"Rodri":{"f":"img/oyuncular/rodri.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Rodri_Argentina_v_Spain_19_July_2026-187_(cropped).jpg"},"Kevin De Bruyne":{"f":"img/oyuncular/kevin-de-bruyne.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_(cropped).jpg"},"Pedri":{"f":"img/oyuncular/pedri.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-026.jpg"},"Florian Wirtz":{"f":"img/oyuncular/florian-wirtz.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_(cropped).jpg"},"Jamal Musiala":{"f":"img/oyuncular/jamal-musiala.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_(cropped).jpg"},"Bukayo Saka":{"f":"img/oyuncular/bukayo-saka.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_(cropped).jpg"},"Virgil van Dijk":{"f":"img/oyuncular/virgil-van-dijk.jpg","a":"Ailura","l":"CC BY-SA 3.0 at","u":"https://commons.wikimedia.org/wiki/File:20160604_AUT_NED_8876_(cropped).jpg"},"Achraf Hakimi":{"f":"img/oyuncular/achraf-hakimi.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg"},"Thibaut Courtois":{"f":"img/oyuncular/thibaut-courtois.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_(cropped).jpg"},"Alisson Becker":{"f":"img/oyuncular/alisson-becker.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Alisson_Becker_Brazil_V_Morocco_13_June_2026-117_(cropped).jpg"},"Neymar":{"f":"img/oyuncular/neymar.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"},"Antoine Griezmann":{"f":"img/oyuncular/antoine-griezmann.jpg","a":"Антон Зайцев","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:FRA-ARG_(10)_(cropped).jpg"},"Lautaro Martínez":{"f":"img/oyuncular/lautaro-martinez.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_(cropped).jpg"},"Victor Osimhen":{"f":"img/oyuncular/victor-osimhen.jpg","a":"Fédération Guinéenne Football","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Victor-osimhen-nigeria-2024-3-4.jpg"},"Phil Foden":{"f":"img/oyuncular/phil-foden.jpg","a":"Steffen Prößdorf","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2613,_Phil_Foden.jpg"},"Martin Ødegaard":{"f":"img/oyuncular/martin-odegaard.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Martin_Odegaard_France_v_Norway_26_June_26-014.jpg"},"Declan Rice":{"f":"img/oyuncular/declan-rice.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150.jpg"},"Federico Valverde":{"f":"img/oyuncular/federico-valverde.jpg","a":"Real Madrid","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Federico_Valverde_2021_(cropped).jpg"},"Son Heung-min":{"f":"img/oyuncular/son-heung-min.jpg","a":"Ujishadow","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:BFA_2023_-2_Heung-Min_Son_(cropped).jpg"},"Rafael Leão":{"f":"img/oyuncular/rafael-leao.jpg","a":"Bryan Berlin","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Rafael_Leao_Croatia_v_Portugal_2_July_2026-187_(cropped).jpg"}}};
+const photoOf = (cat, item) => (PHOTOS[cat] || {})[item] || null;
 const kitOf = (cat, item) => { const code = (KITS[cat] || {})[item]; return code ? {code, ...NATIONS[code]} : null; };
+// Fotoğraf varsa yuvarlak fotoğraf + köşede küçük forma rozeti; fotoğraf yüklenemezse sadece forma kalır
+function kitArt(cat, item, k, small = false){
+  const ph = photoOf(cat, item), svg = kitSvg(k, small ? "kit sm" : "kit");
+  if(!ph) return svg;
+  return svg.replace('<span class="kitbox', `<span class="kitbox photo`)
+            .replace("<svg ", `<img src="${ph.f}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('photo');this.remove()"><svg `);
+}
 function kitSvg(k, cls = "kit"){
   const shirt = "M22 6 12 10 2 22l8 8 6-5v33h32V25l6 5 8-8-10-12-10-4c-2 5-6 7-10 7s-8-2-10-7Z";
   const stripes = k.s ? `<clipPath id="kc-${k.code}"><path d="${shirt}"/></clipPath><g clip-path="url(#kc-${k.code})" fill="${k.s}">${[19,29,39].map(x => `<rect x="${x}" y="0" width="6" height="64"/>`).join("")}</g>` : "";
@@ -724,6 +744,10 @@ function viewSetup(){
         <li>Süre açıksa ve dolarsa sırası gelen bırakmış sayılır.</li>
         <li><b>Gizli Kart modu:</b> Ürünün adı yerine bir ipucu görürsün. Kimin ya da neyin olduğunu tahmin ederek teklif verirsin; ürün satılınca kart döner.</li>
       </ul></details>
+      <details class="rules credits"><summary>Fotoğraf kaynakları</summary><ul>
+        <li>Oyuncu fotoğrafları Wikimedia Commons'tan, serbest lisanslarla kullanılıyor ve oyunda yuvarlak çerçeveye sığacak şekilde gösteriliyor. Oyuncular bu oyunla bağlantılı değildir.</li>
+        ${Object.entries(PHOTOS).flatMap(([cat, ps]) => Object.entries(ps).map(([name, p]) => `<li>${esc(name)}: ${esc(p.a || "bilinmiyor")}, ${esc(p.l)} · <a href="${esc(p.u)}" target="_blank" rel="noopener">kaynak</a></li>`)).join("")}
+      </ul></details>
     </div>
     <div class="card">
       <h2>Mod</h2>
@@ -816,7 +840,7 @@ function viewHalf(p, top){
     else if(r.sold){ stamp = `<div class="stamp"><b>KAPTIRDIN</b><span>${esc(opp.name)} aldı · ${tl(r.price)}</span></div>`; sub = r.solo ? "" : r.folder === me ? (r.timeout ? "Süren doldu." : "Sen bıraktın.") : ""; }
     else { stamp = `<div class="stamp muted"><b>GEÇİLDİ</b><span>${esc(item)}</span></div>`; }
     const gavel = r.sold ? `<svg class="gavel ${animResult?"slam":""}" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="14" y="12" width="36" height="16" rx="3" fill="#FFF3EA"/><rect x="18" y="12" width="4" height="16" fill="#FF4F93"/><rect x="42" y="12" width="4" height="16" fill="#FF4F93"/><rect x="29" y="28" width="6" height="30" rx="3" fill="#FFF3EA"/></g></svg>` : "";
-    const reveal = S.gameMode === "gizli" ? `<div class="reveal ${animResult?"flipin":""}"><small>${esc(clueOf(S.category, item))}</small>${kit ? `<div class="kitrow">${kitSvg(kit, "kit sm")}<b>${esc(item)}</b></div>` : `<b>${esc(item)}</b>`}</div>` : "";
+    const reveal = S.gameMode === "gizli" ? `<div class="reveal ${animResult?"flipin":""}"><small>${esc(clueOf(S.category, item))}</small>${kit ? `<div class="kitrow">${kitArt(S.category, item, kit, true)}<b>${esc(item)}</b></div>` : `<b>${esc(item)}</b>`}</div>` : "";
     result = `<div class="result ${animResult?"anim":""}">${reveal}<div class="hit">${gavel}${stamp}</div>${sub ? `<div class="sub">${sub}</div>` : ""}
       <button class="btn primary" data-next>${last ? "Sonuçları gör" : "Sonraki ürün"}</button></div>`;
   }
@@ -826,7 +850,7 @@ function viewHalf(p, top){
     <div class="item-row">
       ${hidden
         ? `<div class="item gcard ${animDeal?"dealin":""}"><div class="q">${esc(questionOf(S.category))}</div><span class="clue-tag">🃏 GİZLİ KART</span><div class="clue">${esc(clueOf(S.category, item))}</div></div>`
-        : `<div class="item ${animDeal?"dealin":""} ${animResult && S.gameMode==="gizli" ? "flipin" : ""}"><div class="q">${esc(questionOf(S.category))}</div>${kit ? `<div class="kitrow">${kitSvg(kit)}<div class="kittxt"><div class="iname">${esc(item)}</div><span class="kitc">${esc(kit.n)}</span></div></div>` : `<div class="iname">${esc(item)}</div>`}</div>`}
+        : `<div class="item ${animDeal?"dealin":""} ${animResult && S.gameMode==="gizli" ? "flipin" : ""}"><div class="q">${esc(questionOf(S.category))}</div>${kit ? `<div class="kitrow">${kitArt(S.category, item, kit)}<div class="kittxt"><div class="iname">${esc(item)}</div><span class="kitc">${esc(kit.n)}</span></div></div>` : `<div class="iname">${esc(item)}</div>`}</div>`}
       <div class="price">${c.price}<small>TL</small></div>
     </div>
     <div class="status">${status}</div>
