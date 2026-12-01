@@ -35,7 +35,7 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 - **Two modes:** Classic, and Secret Card with clues for all 870 items in 29 categories. Clues are generated from hand-written tags (nationality, club, region, ingredient, genre...) and a checker only accepts a clue if it matches at least two items from clearly different strength tiers, so a clue can never give the item away.
 - **Auction atmosphere:** cards slide in and flip, a gavel comes down on every sale, a "one, two, three" countdown runs on timed games, and confetti closes the game. Sounds are generated with the Web Audio API, so the game ships no audio files.
 - **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop the halves sit side by side.
-- **Works offline**, no ads, no accounts. Names and settings are remembered; an unfinished game is discarded on the next launch.
+- **Works offline**, no ads, no accounts. Every launch starts fresh on the main menu with empty name fields; only the sound setting is remembered.
 - **AI judge:** the results screen copies a ready-made judging prompt to paste into Claude. The [claude.ai variant](variants/claude-artifact.html) runs the judge inside the page.
 
 ## Technical notes

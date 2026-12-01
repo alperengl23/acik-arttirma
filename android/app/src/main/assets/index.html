@@ -443,10 +443,10 @@ const DEFAULT = () => ({
   choice:SURPRISE, category:"", played:[],
   players:[], items:[], lot:0, cur:null, log:[]
 });
-let S = load() || DEFAULT();
-// Her açılışta ana menüden başla: yarıda kalan oyun silinir, isimler ve ayarlar kalır
-if(S.phase !== "setup"){ S.phase = "setup"; S.cur = null; }
-if(S.names && S.names[0] === "Oyuncu 1" && S.names[1] === "Oyuncu 2") S.names = ["",""]; // eski varsayılan adlar
+// Her açılış tertemiz başlar: isimler boş (silik "Oyuncu 1 / Oyuncu 2"), seçimler ve "oynandı" işaretleri sıfır.
+// Önceki ziyaretten sadece ses açık/kapalı tercihi hatırlanır.
+let S = DEFAULT();
+{ const old = load(); if(old && old.settings && typeof old.settings.sound === "boolean") S.settings.sound = old.settings.sound; }
 if(!S.mode) S.mode = "klasik";
 if(S.settings.sound === undefined) S.settings.sound = true;
 let tick = null, setupError = "", sheet = null, copyState = "";
