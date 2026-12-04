@@ -23,8 +23,8 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 - Both players start with **20 TL** of play money and **5 empty slots**.
 - Items from the chosen category come up one by one. The player who has the first turn **must open** the item (1, 2 or 5 TL) and cannot pass.
 - After that, players take turns: **raise** (+1, +2, +5) or **fold**. Whoever folds gives the item to the other player at the current price.
-- You must always keep 1 TL for every empty slot, so you can never go broke before your team is full.
-- When one player's slots are full, the other picks the remaining items for 1 TL.
+- You can spend all your money on a single item if you want.
+- When one player's slots are full or their money runs out, the remaining items come to the other player one by one: take it for 1 TL or pass.
 - Every category has a question, for example *"If these superheroes fought, which team would win?"* Prices don't matter for the result: the players (or Claude, see below) decide which team answers the question better.
 - **Secret Card mode:** the item's name is hidden behind a clue such as *"Argentinian"* or *"A dessert soaked in syrup"*. Every clue fits several items in the category, some strong and some weak, so you never know whether you are bidding on a star or a dud. The card flips over the moment the item is sold.
 
@@ -43,7 +43,7 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 
 - **Plain HTML, CSS and JavaScript** in a single file ([`index.html`](index.html)), no framework, no build step, no dependencies. The whole game, including all category data, is about 150 KB.
 - **Balanced selection (`pickBalanced`):** every category list is stored ordered from strongest to weakest, and consecutive items form an evenly matched pair. The 15 pairs are split into 5 tiers and one random pair is drawn from each tier, so a game always has 2 very strong, 2 strong, 2 average, 2 weak and 2 very weak items. The rule was checked over 41,000 simulated draws.
-- **Game rules as state:** each item ("lot") has a price, a current holder, whose turn it is and a bid history (for undo). The 1-TL-per-empty-slot reserve caps every bid (`maxBid`), which guarantees both players can always fill their slots.
+- **Game rules as state:** each item ("lot") has a price, a current holder, whose turn it is and a bid history (for undo). A player stays in the auction while they have an empty slot and at least 1 TL (`canAct`); once one of them drops out, the other gets the remaining items one by one, and the game ends when neither can buy.
 - **Animations without a library:** the deal and flip effects are CSS 3D transforms (`perspective` + `rotateX/rotateY`) that run only when a new item arrives or an item is sold; confetti is a small self-removing `<canvas>`. All motion is switched off for users who prefer reduced motion.
 - **Responsive duel layout:** a CSS grid with one half rotated 180° on phones; a media query (`min-width: 820px` and landscape) switches to a side-by-side layout without rotation.
 - **Android app ([`android/`](android)):** a Kotlin `WebView` wrapper around the same `index.html` (bundled as an asset, so it works offline). A small JavaScript bridge gives the page native features: copying to the clipboard, vibration and the system back button. Edge-to-edge insets are handled natively and the page's own safe-area padding is switched off to avoid double spacing.
@@ -78,7 +78,7 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 
 ## Türkçe özet
 
-**Açık Arttırma**, tek telefonda karşılıklı oynanan iki kişilik bir açık arttırma oyunu. Telefonu ikinizin arasına koyuyorsunuz, seçtiğiniz kategoriden gelen ürünler için sırayla teklif veriyorsunuz. Herkesin 20 TL'si ve 5 slotu var. Sonunda kategorinin sorusuna göre ("Savaşsalar hangi takım kazanır?" gibi) kimin daha iyi takım kurduğunu tartışıyorsunuz ya da Claude'a soruyorsunuz.
+**Açık Arttırma**, tek telefonda karşılıklı oynanan iki kişilik bir açık arttırma oyunu. Telefonu ikinizin arasına koyuyorsunuz, seçtiğiniz kategoriden gelen ürünler için sırayla teklif veriyorsunuz. Herkesin 20 TL'si ve 5 slotu var; istersen bütün paranı tek ürüne verebilirsin, parası biten oyuncunun yerine kalan ürünler sırayla rakibine gelir. Sonunda kategorinin sorusuna göre ("Savaşsalar hangi takım kazanır?" gibi) kimin daha iyi takım kurduğunu tartışıyorsunuz ya da Claude'a soruyorsunuz.
 
 - **Hemen oyna:** https://alperengl23.github.io/acik-arttirma/
 - 46 kategori, 1.380 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
