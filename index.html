@@ -608,9 +608,8 @@ function confetti(){
    Her ürün 1 TL'den açılır, ilk söz hakkı ürün ürün değişir.
    Sırası gelen +1/+2/+5 ile artırır ya da bırakır; bırakırsa ürün rakibine o anki fiyattan gider.
    Herkesin 5 slotu var; bir ürüne bütün parasını da verebilir.
-   Biri slotlarını doldurur ya da parası biterse kalan ürünler sırayla diğerine gelir: 1 TL'ye alır ya da bırakır;
-   bırakılan ürün, boş slotu varsa parası biten oyuncuya bedavaya gider.
-   İkisi de alamaz duruma gelince oyun biter. */
+   Biri parasını bitirir ya da slotlarını doldurursa kalan ürünler sırayla, para ödenmeden dağıtılır: karar veren alır
+   ya da bırakır (bırakılan rakibe gider); rakibin slotu doluysa almak zorunda. Hiçbir ürün boşa gitmez. */
 function startGame(){
   const names = S.names.map((n,i) => n.trim() || `Oyuncu ${i+1}`);
   const st = S.settings; st.start = 1; st.slots = SLOTS;
@@ -631,35 +630,35 @@ function startGame(){
   newLot(); save(); render();
 }
 function newLot(){
-  const a = canAct(S.players[0]), b = canAct(S.players[1]);
-  const solo = a && b ? null : (a ? 1 : 2);
+  // İkisi de teklif verebiliyorsa açık arttırma; yoksa kalan ürünler sırayla, bedavaya dağıtılır.
+  // Karar veren: parası ve boş slotu olan; ikisinin de parası bittiyse boş slotu olanlardan sıradaki.
+  let solo = null;
+  if(!S.players.every(canAct)){
+    const open = S.players.filter(p => empty(p) > 0), rich = open.filter(p => p.balance >= S.settings.start);
+    solo = (rich[0] || open[S.lot % open.length]).id;
+  }
   S.cur = {price:S.settings.start, holder:null, turn: solo || (S.lot % 2) + 1, solo, bids:[], deadline:null, result:null};
   armTimer();
 }
 function armTimer(){ if(S.settings.timer > 0) S.cur.deadline = Date.now() + S.settings.timer*1000; }
-function gameOver(){ return S.lot + 1 >= S.items.length || !S.players.some(canAct); }
+function gameOver(){ return S.lot + 1 >= S.items.length || S.players.every(p => empty(p) <= 0); }
+const canGive = pid => empty(player(other(pid))) > 0;   // rakibin boş slotu yoksa bırakılamaz, almak zorunlu
 function amountFor(step){ return S.cur.holder == null ? step : S.cur.price + step; } // açılışta seçilen tutar (1, 2 ya da 5 TL)
 
 function soloPick(pid, take, byTimeout){
   const c = S.cur, p = player(pid), item = S.items[S.lot];
+  if(!take && !canGive(pid)) take = true;            // rakibin slotu doluysa ürün mecburen sende kalır
   if(take){
-    p.balance -= S.settings.start; p.won.push({item, price:S.settings.start});
-    c.result = {sold:true, pid, price:S.settings.start, solo:true};
-    S.log.unshift({lot:S.lot+1, item, pid, price:S.settings.start});
-    knock(2);
+    p.won.push({item, price:0});
+    c.result = {sold:true, pid, price:0, solo:true};
+    S.log.unshift({lot:S.lot+1, item, pid, price:0});
   }else{
-    // Bırakılan ürün boşa gitmez: parası biten (boş slotu olan) rakibe bedavaya gider
-    const opp = player(other(pid));
-    if(empty(opp) > 0){
-      opp.won.push({item, price:0});
-      c.result = {sold:true, pid:opp.id, price:0, solo:true, given:true, folder:pid, timeout:!!byTimeout};
-      S.log.unshift({lot:S.lot+1, item, pid:opp.id, price:0});
-      knock(2);
-    }else{
-      c.result = {sold:false, solo:true, pid};
-      S.log.unshift({lot:S.lot+1, item, pid:null, price:0});
-    }
+    const opp = player(other(pid));                   // bırakılan ürün boşa gitmez, bedavaya rakibe gider
+    opp.won.push({item, price:0});
+    c.result = {sold:true, pid:opp.id, price:0, solo:true, given:true, folder:pid, timeout:!!byTimeout};
+    S.log.unshift({lot:S.lot+1, item, pid:opp.id, price:0});
   }
+  knock(2);
   c.deadline = null; buzz(40); save(); render();
 }
 function raise(pid, step){
@@ -772,7 +771,7 @@ function viewSetup(){
         <li>Her üründe ilk söz hakkı olan ürünü açmak zorunda, bırakamaz: en az 1 TL, istersen daha fazlasıyla açarsın. İlk söz her üründe değişir.</li>
         <li>Sıran gelince +1, +2 ya da +5 ile artırırsın veya bırakırsın. Bırakırsan ürün o anki fiyattan rakibine gider.</li>
         <li>Amaç 5 slotu doldurmak. İstersen bütün paranı tek bir ürüne de verebilirsin.</li>
-        <li>Biri slotlarını doldurur ya da parası biterse kalan ürünler sırayla diğer oyuncuya gelir: 1 TL'ye alır ya da bırakır. Bırakırsa ürün, parası biten oyuncuya bedavaya gider.</li>
+        <li>Biri parasını bitirir ya da slotlarını doldurursa açık arttırma biter, kalan ürünler sırayla parası olan oyuncuya gelir ve para ödenmez: alırsa onda kalır, bırakırsa rakibine gider. Rakibin slotları doluysa almak zorunda. Hiçbir ürün boşa gitmez, oyun sonunda iki oyuncunun da slotları dolar.</li>
         <li>Her kategorinin bir sorusu var. Sonunda kim kazandı, ona göre karar verin ya da Claude'a sorun.</li>
         <li>Süre açıksa ve dolarsa sırası gelen bırakmış sayılır.</li>
         <li><b>Gizli Kart modu:</b> Ürünün adı yerine bir ipucu görürsün. Kimin ya da neyin olduğunu tahmin ederek teklif verirsin; ürün satılınca kart döner.</li>
@@ -839,19 +838,24 @@ function viewHalf(p, top){
   const hidden = S.gameMode === "gizli" && !c.result;   // gizli kart satılana kadar ipucu gösterilir
   const kit = kitOf(S.category, item);
   const art = hidden ? "" : artOf(S.category, item), artSm = c.result && S.gameMode === "gizli" ? artOf(S.category, item, true) : "";
-  let tag = full ? `<span class="tag done">SLOTLAR DOLU</span>` : broke ? `<span class="tag done">PARA BİTTİ</span>` : active ? `<span class="tag turn">SIRA SENDE</span>` : c.result ? "" : `<span class="tag wait">bekle</span>`;
+  let tag = full ? `<span class="tag done">SLOTLAR DOLU</span>` : active ? `<span class="tag turn">SIRA SENDE</span>` : broke ? `<span class="tag done">PARA BİTTİ</span>` : c.result ? "" : `<span class="tag wait">bekle</span>`;
   let status;
-  if(c.solo) status = c.solo === me ? `${esc(opp.name)} ${empty(opp) <= 0 ? "slotlarını doldurdu" : "parasını bitirdi"}. Kalan ürünler sırayla sana geliyor: 1 TL'ye <b>al</b> ya da <b>bırak</b>${empty(opp) > 0 ? `, bırakırsan ${esc(opp.name)} bedavaya alır` : ""}.` : `Parası olan ${esc(opp.name)}: alırsa 1 TL öder, bırakırsa ürün ${empty(p) > 0 ? "bedavaya sana gelir" : "kimseye gitmez"}.`;
+  if(c.solo) status = c.solo === me
+      ? (canGive(me) ? `Kalan ürünler para ödenmeden dağıtılıyor: <b>al</b> ya da <b>bırak</b>, bırakırsan ${esc(opp.name)} alır.` : `${esc(opp.name)} oyuncusunun slotları dolu: kalan ürünleri <b>sen alıyorsun</b>.`)
+      : (full ? `Slotların dolu, kalan ürünler ${esc(opp.name)} oyuncusuna gidiyor.` : `${esc(opp.name)} kalan ürünleri dağıtıyor: aldığı onda kalır, bıraktığı bedavaya sana gelir.`);
   else if(c.holder == null) status = c.turn === me ? "İlk söz sende: ürünü <b>aç</b>, bırakamazsın." : `İlk söz ${esc(opp.name)} oyuncusunda, ürünü açacak.`;
   else status = c.holder === me ? "Son teklif <b>senin</b>." : `Son teklif <b>${esc(opp.name)}</b> oyuncusunun.`;
 
   let acts;
-  if(full || broke){
-    acts = `<div class="full-note">${full ? "SLOTLARIN DOLDU" : "PARAN BİTTİ"}</div>`;
+  if(full){
+    acts = `<div class="full-note">SLOTLARIN DOLDU</div>`;
   }else if(c.solo){
-    acts = `<div class="acts two">
-      <button class="btn primary" data-raise="${me}" data-step="1" ${active?"":"disabled"}>Al · ${tl(S.settings.start)}</button>
-      <button class="btn fold" data-fold="${me}" ${active?"":"disabled"}>Bırak</button></div>`;
+    acts = c.solo === me ? `<div class="acts two">
+      <button class="btn primary" data-raise="${me}" data-step="1" ${active?"":"disabled"}>Al<small>BEDAVA</small></button>
+      <button class="btn fold" data-fold="${me}" ${active && canGive(me) ? "" : "disabled"}>Bırak</button></div>`
+      : `<div class="full-note">${broke ? "PARAN BİTTİ" : "SIRA RAKİBİNDE"}</div>`;
+  }else if(broke){
+    acts = `<div class="full-note">PARAN BİTTİ</div>`;
   }else if(c.holder == null){
     // Açılış: ilk söz hakkı olan tutarı kendi seçer, Bırak kapalı
     const mb = maxBid(p);
