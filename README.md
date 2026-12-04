@@ -24,7 +24,7 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 - Items from the chosen category come up one by one. The player who has the first turn **must open** the item (1, 2 or 5 TL) and cannot pass.
 - After that, players take turns: **raise** (+1, +2, +5) or **fold**. Whoever folds gives the item to the other player at the current price.
 - You can spend all your money on a single item if you want.
-- When one player's slots are full or their money runs out, the remaining items come to the other player one by one: take it for 1 TL or pass.
+- When one player's slots are full or their money runs out, the remaining items come to the other player one by one: take it for 1 TL, or pass and the item goes to the broke player for free.
 - Every category has a question, for example *"If these superheroes fought, which team would win?"* Prices don't matter for the result: the players (or Claude, see below) decide which team answers the question better.
 - **Secret Card mode:** the item's name is hidden behind a clue such as *"Argentinian"* or *"A dessert soaked in syrup"*. Every clue fits several items in the category, some strong and some weak, so you never know whether you are bidding on a star or a dud. The card flips over the moment the item is sold.
 
@@ -78,7 +78,7 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 
 ## Türkçe özet
 
-**Açık Arttırma**, tek telefonda karşılıklı oynanan iki kişilik bir açık arttırma oyunu. Telefonu ikinizin arasına koyuyorsunuz, seçtiğiniz kategoriden gelen ürünler için sırayla teklif veriyorsunuz. Herkesin 20 TL'si ve 5 slotu var; istersen bütün paranı tek ürüne verebilirsin, parası biten oyuncunun yerine kalan ürünler sırayla rakibine gelir. Sonunda kategorinin sorusuna göre ("Savaşsalar hangi takım kazanır?" gibi) kimin daha iyi takım kurduğunu tartışıyorsunuz ya da Claude'a soruyorsunuz.
+**Açık Arttırma**, tek telefonda karşılıklı oynanan iki kişilik bir açık arttırma oyunu. Telefonu ikinizin arasına koyuyorsunuz, seçtiğiniz kategoriden gelen ürünler için sırayla teklif veriyorsunuz. Herkesin 20 TL'si ve 5 slotu var; istersen bütün paranı tek ürüne verebilirsin, parası biten oyuncunun yerine kalan ürünler sırayla rakibine gelir; rakip bırakırsa ürün parası bitene bedavaya gider. Sonunda kategorinin sorusuna göre ("Savaşsalar hangi takım kazanır?" gibi) kimin daha iyi takım kurduğunu tartışıyorsunuz ya da Claude'a soruyorsunuz.
 
 - **Hemen oyna:** https://alperengl23.github.io/acik-arttirma/
 - 46 kategori, 1.380 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
