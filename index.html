@@ -637,7 +637,7 @@ function newLot(){
     const open = S.players.filter(p => empty(p) > 0), rich = open.filter(p => p.balance >= S.settings.start);
     solo = (rich[0] || open[S.lot % open.length]).id;
   }
-  S.cur = {price:S.settings.start, holder:null, turn: solo || (S.lot % 2) + 1, solo, bids:[], deadline:null, result:null};
+  S.cur = {price: solo ? 0 : S.settings.start, holder:null, turn: solo || (S.lot % 2) + 1, solo, bids:[], deadline:null, result:null};   // dağıtım aşamasında ürünler bedava
   armTimer();
 }
 function armTimer(){ if(S.settings.timer > 0) S.cur.deadline = Date.now() + S.settings.timer*1000; }
