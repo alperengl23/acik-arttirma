@@ -904,3 +904,260 @@ Photos in `img/` come from Wikimedia Commons and Wikipedia under free licenses (
 - **Yüzme havuzu**: unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Fm_stirling_pool.jpg
 - **Spa**: Harkany, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Medicinal_spa_of_Hark%C3%A1ny.jpg
 - **Alışveriş merkezi**: The original uploader was Nightscream at İngilizce Vikipedi., CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:9.3.07GardenStatePlazaMallbyLuigiNovi.JPG
+
+## Süper Lig transferleri
+
+- **Didier Drogba**: Y.Leclercq©, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Didier_Drogba_(2019)_(cropped).jpg
+- **Wesley Sneijder**: Ultraslansi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Wesley_Sneijder_%2714-15.JPG
+- **Samuel Eto'o**: Ultraslansi, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Samuel_Eto%27o%2714.JPG
+- **Robin van Persie**: Елена Рыбакова, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Loco-Fener_(10).jpg
+- **Mesut Özil**: Amir Hosseini, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Mesut_%C3%96zil_at_Baku_before_2019_UEFA_Europe_League_Final.jpg
+- **Radamel Falcao**: Futbolero, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Radamel_Falcao_Garc%C3%ADa_en_Millonarios.jpg
+- **Guti**: Juan Fernández, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:JM_Guti.jpg
+- **Lukas Podolski**: Jacek Stanislawek, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lukas_Podolski_2023.jpg
+- **Nani**: Кирилл Венедиктов, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:New_Zealand-Portugal_Nani.jpg
+- **Ricardo Quaresma**: Анна Нэсси, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ricardo_Quaresma_(cropped)_2.jpg
+- **Mario Gómez**: Jeollo von VfB-exklusiv.de, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Mario_gomez.jpg
+- **Dirk Kuyt**: User:Zafer, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dirk_Kuyt_Fenerbah%C3%A7e_20261103_(2).JPG
+- **Felipe Melo**: Show do Esporte, CC BY 3.0, https://commons.wikimedia.org/wiki/File:FelipeMeloFlu.png
+- **Emmanuel Adebayor**: Jan S0L0, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Adebayor.jpg
+- **Diego Ribas**: Fenerli1978, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Diego_Ribas_@_Fenerbahce_-_Altinordu_23_December_2014.jpg
+- **Álvaro Negredo**: Werner100359, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%C3%81lvaro_Negredo_VCF.JPG
+- **Ryan Babel**: Maciej Brencz from Poznań, Poland, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Ryan_Babel_2018_(cropped).jpg
+- **Daniel Güiza**: Mikialbert, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Danig.jpg
+- **Mamadou Niang**: Doha Stadium Plus Qatar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mamadou_Niang_2011_(1).jpg
+- **Roberto Soldado**: CarlosRM, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Soldado_capit%C3%A0.jpg
+- **Hugo Almeida**: Владислав Федченко, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Kub-Mordovia_(6).jpg
+- **Mathieu Valbuena**: Дмитрий Пукалик, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mathieu_Valbuena_2019.jpg
+- **Jeremain Lens**: ИЛЬЯ ХОХЛОВ, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Jeremain_Lens_2015.jpg
+- **Yuto Nagatomo**: Светлана Бекетова, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Yuto_Nagatomo_2018_(cropped).jpg
+- **Kostas Mitroglou**: Ailura, CC BY-SA 3.0 at, https://commons.wikimedia.org/wiki/File:20130814_AT-GR_Kostas_Mitroglou_2795_(cropped).jpg
+- **Kléberson**: Alex Carvalho, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Kleberson_Fla_2010.jpg
+- **André Santos**: wonker, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Andre_Santos_2011.jpg
+- **Bebé**: Roi González Villa (Vivaelcelta), CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tiago_Manuel_Dias_Correia.JPG
+- **Loris Karius**: Антон Зайцев, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Loris_Karius.jpg
+
+## Futbol hocaları
+
+- **Sir Alex Ferguson**: Gobierno de Chile, CC BY 2.0, https://commons.wikimedia.org/wiki/File:17.10.2010_Gira_Europa_(5093568820)_(Alex_Ferguson).jpg
+- **Pep Guardiola**: Steffen Prößdorf, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Josep_Guardiola_2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2797_(cropped).jpg
+- **Carlo Ancelotti**: Bryan Berlin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carlo_Ancelotti_Brazil_V_Morocco_13_June_2026-47.jpg
+- **José Mourinho**: Zafer, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_(1).jpg
+- **Jürgen Klopp**: Türetilmiş iş: EndzoneEnthusiast, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2243_by_Stepro_(cropped)_(cropped).jpg
+- **Zinedine Zidane**: Hadi Abyar, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg
+- **Fatih Terim**: Ирина Рыбакова, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Fatih_Terim_2018.jpg
+- **Arsène Wenger**: Barcex, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Ars%C3%A8ne_Wenger_-_240422_192850_(cropped).jpg
+- **Jupp Heynckes**: Doha Stadium Plus Qatar Fotoğraf: Mohan (www.dohastadiumplusqatar.com), CC BY 2.0, https://commons.wikimedia.org/wiki/File:Jupp_Heynckes_2013-01-04_(cropped).jpg
+- **Luis Enrique**: Lluís from Sabadell (Barcelona), España, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Luis_Enrique_2014.jpg
+- **Diego Simeone**: Barcex, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Diego_Simeone_-_240422_192621-2_(cropped).jpg
+- **Unai Emery**: Amir Hosseini, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Unai_Emery_at_Baku_before_2019_UEFA_Europe_League_Final.jpg
+- **Mikel Arteta**: Prime Video AU & NZ, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Mikel_Arteta_2021_(cropped).png
+- **Mircea Lucescu**: Кирилл Венедиктов, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mircea_Lucescu_2017.jpg
+- **Şenol Güneş**: Senol Sengül, CC0, https://commons.wikimedia.org/wiki/File:%C5%9Eenol_G%C3%BCne%C5%9F,_Aug_2017_(cropped)_2.jpg
+- **Okan Buruk**: User:Zafer, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Okan_Buruk_Galatasaray_20261123.jpg
+- **Mustafa Denizli**: Amirali Razaghi, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Mustafa_Denzili,_Tractor-Nassaji_20191021.jpg
+- **Ole Gunnar Solskjær**: Christian Thorkildsen, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Solskj%C3%A6r_Molde_2012.jpg
+- **Roberto Di Matteo**: Daniel Kraski, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Roberto_Di_Matteo_S04_2015_(cropped).jpg
+- **Andrea Pirlo**: Simon Heseltine, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Andrea_Pirlo_NYCFC.JPG
+- **Frank Lampard**: Mehdi Bolourian, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Frank_Lampard_2019.jpg
+- **Ersun Yanal**: Роман Шевчук, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Ersun_Yanal.jpg
+- **Aykut Kocaman**: БОГДАН ЗАЯЦ, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Aykut_Kocaman_2016_Konyaspor.jpg
+- **Avram Grant**: Medija centar Beograd, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Avram_Grant_2012.jpg
+- **Steve McClaren**: Thomas Rodenbücher, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Steve_McClaren_2012_1_(cropped).jpg
+- **Gary Neville**: Austin Osuide, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Gary_Neville.jpg
+- **Phil Neville**: Biser Todorov, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Phil_neville.jpg
+- **Tim Sherwood**: Brian Minkoff-London Pixels, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sherwood_v_Chelsea.jpg
+- **Rıza Çalımbay**: Beşiktaş JK, CC BY 2.0, https://commons.wikimedia.org/wiki/File:R%C4%B1za_%C3%87al%C4%B1mbay_20231111_(cropped).jpg
+- **Thierry Henry**: Web Summit, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Thierry_Henry_(51649035951)_(cropped).jpg
+
+## Şarkıcılar ve gruplar
+
+- **Michael Jackson**: Matthew Rolston; Distributed by Epic Records, Public domain, https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg
+- **The Beatles**: United Press International (UPI Telephoto) Cropping and retouching: User:Indopug and User:Misterweiss, Public domain, https://commons.wikimedia.org/wiki/File:The_Beatles_members_at_New_York_City_in_1964.jpg
+- **Queen**: Images by Eddie, Thomas Steffan, Compadre Edua'h and Carl Lender. Compilation by KPFC based on the idea of Fronteira., CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Queen_%E2%80%93_montagem_%E2%80%93_new.png
+- **Elvis Presley**: Metro-Goldwyn-Mayer, Inc. Reproduction Number: LC-USZ6-2067 Location: NYWTS -- BIOG, Public domain, https://commons.wikimedia.org/wiki/File:Elvis_Presley_promoting_Jailhouse_Rock.jpg
+- **Tarkan**: Hakki.T (Hakki Topcu), CC BY 2.0, https://commons.wikimedia.org/wiki/File:Tarkan_(9).jpg
+- **Sezen Aksu**: E4024, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sezen_Aksu_(Minik_Ser%C3%A7e)_(cropped).jpg
+- **Madonna**: Raph_PH, CC BY 2.0, https://commons.wikimedia.org/wiki/File:MadonnaO2171023_(97_of_133)_(53269593787)_(cropped).jpg
+- **Coldplay**: Nababan, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Coldplay_Viva_La_Vida_Tour_in_Hannover_August_25th_2009.jpg
+- **Eminem**: Brendan_linden, CC0, https://commons.wikimedia.org/wiki/File:Eminem_2021_Color_Corrected.jpg
+- **Ajda Pekkan**: Firuza48, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Ajda_Pekkan_2013.jpg
+- **Sertab Erener**: Gurdenizb, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sertab_Erener_konser_%C3%B6ncesi_kulisinde..jpg
+- **Kenan Doğulu**: Nevit Dilmen (talk), CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Kenan_Dogulu_1060880_Nevit.jpg
+- **Hadise**: Kaylorensen, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hadise_2023.jpg
+- **Mor ve Ötesi**: Daniel Aragay from Terrassa, Catalunya, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mor_ve_%C3%96tesi,_Turkey,_Eurovision_2008.jpg
+- **Şebnem Ferah**: Maneki Neko, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sebnem_Ferah_VF.jpg
+- **PSY**: Korea.net / Korean Culture and Information Service (Jeon Han), CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:PSY_EMTV_logo_27_(8198008711).jpg
+- **Gotye**: Mandy Hall, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Gotye.jpg
+- **Los del Río**: Paconi, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Los_del_R%C3%ADo.jpg
+- **Vanilla Ice**: Dave Kleinschmidt from Williamstown, MA, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Vanilla_Ice.jpg
+- **Lou Bega**: Sven Mandel, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lou_Bega_-_2018111210128_2018-04-21_30_Jahre_Radio_Regenbogen_-_Sven_-_1D_X_MK_II_-_0516_-_AK8I7268_(cropped).jpg
+- **Aqua**: BulsaraAndDeacon, Public domain, https://commons.wikimedia.org/wiki/File:Aqua_Gron_Concert_2008.jpg
+- **Milli Vanilli**: Alan Light, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Milli_Vanilli_and_C._Michael_Greene.jpg
+- **Las Ketchup**: Pimpinelaindyzaida, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Las_Ketchup_en_2003.jpg
+- **Big Shaq**: Gymshark, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Dapaah_in_2023.png
+- **Rebecca Black**: Justin Higuchi, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Rebecca_Black_@_El_Rey_05_20_2023_(53047678286)_(cropped).jpg
+- **William Hung**: Brad Gocken, CC BY 2.0, https://commons.wikimedia.org/wiki/File:William_Hung_(cropped).jpg
+
+## Teknoloji ürünleri
+
+- **iPod**: Kyro, CC BY 3.0, https://commons.wikimedia.org/wiki/File:IPod_family.png
+- **Kindle**: NotFromUtrecht, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Amazon_Kindle_3.JPG
+- **Tesla Model 3**: Vauxford, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Performance_AWD_Front.jpg
+- **AirPods**: Maurizio Pesce from Milan, Italia, CC BY 2.0, https://commons.wikimedia.org/wiki/File:AirPods_(cropped).jpg
+- **Apple Watch**: Terminator216, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_8_Midnight_Aluminium_Case.jpg
+- **Nokia 3310**: Multicherry, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nokia_3310_grey_all_sides.jpg
+- **BlackBerry**: 個人, Public domain, https://commons.wikimedia.org/wiki/File:BlackBerry_Bold9700.jpg
+- **Segway**: Gnsin, CC BY 2.1 jp, https://commons.wikimedia.org/wiki/File:Segway_01.JPG
+- **Wii U**: Takimata (edited by:Tokyoship), CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Wii_U_Console_and_Gamepad.png
+- **Google Glass**: Ted Eytan, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Google_Glass_Explorer_Edition.jpeg
+- **Windows Phone**: ϺΥ ΡΗΟΝΕ, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Windows_Phone.jpg
+
+## Tarihi kişilikler
+
+- **Fatih Sultan Mehmet**: Gentile Bellini, Public domain, https://commons.wikimedia.org/wiki/File:Bellini,_Gentile_-_Sultan_Mehmet_II.jpg
+- **Büyük İskender**: BilinmiyorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:Alexander_the_Great_mosaic_(cropped).jpg
+- **Cengiz Han**: BilinmiyorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg
+- **Napolyon Bonapart**: Antoine-Jean Gros, Public domain, https://commons.wikimedia.org/wiki/File:1801_Antoine-Jean_Gros_-_Bonaparte_on_the_Bridge_at_Arcole.jpg
+- **Julius Caesar**: Andreas Wahra, Public domain, https://commons.wikimedia.org/wiki/File:Bust_of_Gaius_Iulius_Caesar_in_Naples.jpg
+- **Kanuni Sultan Süleyman**: Circle of Tiziano, Public domain, https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg
+- **Mustafa Kemal Atatürk**: BilinmiyorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg
+- **Hannibal**: Fratelli Alinari, Public domain, https://commons.wikimedia.org/wiki/File:Hannibal_Barca_bust_from_Capua_photo.jpg
+- **Selahaddin Eyyubi**: Classical Numismatic Group (CNG), CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Al-Nasir_I_Salah_al-Din_Yusuf_(Saladin)._AH_564-589_(1169-1193_CE)_%C3%86_Dirham_(30.1mm,_13.28_g,_6h)._Without_mint-name._Dated_AH_586_(AD_1190-91)._Sultan_sitting_facing,_cross-legged,_on_high-backed_throne_(obverse).jpg
+- **Timur**: user:shakko, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Timur_reconstruction03.jpg
+- **Yavuz Sultan Selim**: Naḳḳāş ʿOs̠mān, Public domain, https://commons.wikimedia.org/wiki/File:Nakka%C5%9F_Selim.jpg
+- **Attila**: Eugène Delacroix, Public domain, https://commons.wikimedia.org/wiki/File:Eugene_Ferdinand_Victor_Delacroix_Attila_fragment_(cropped).jpg
+- **Alp Arslan**: Hafiz-i Abru, Public domain, https://commons.wikimedia.org/wiki/File:Alp_Arslan_on_throne_Majma_al-Tawarikh_by_Hafiz_Abru_(cropped).png
+- **Barbaros Hayreddin Paşa**: BilinmiyorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:Barbarossa_Hayreddin_Pasha.jpg
+- **Aslan Yürekli Richard**: Merry-Joseph Blondel, Public domain, https://commons.wikimedia.org/wiki/File:Richard_coeur_de_lion.jpg
+- **Kserkses**: Flickr user dynamosquito, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Xerxes_Image.png
+- **Kleopatra**: Louis le Grand, Public domain, https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg
+- **Jeanne d'Arc**: unknown, Public domain, https://commons.wikimedia.org/wiki/File:Joan_of_Arc_miniature_graded.jpg
+- **Spartaküs**: unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Spartacus_statue_by_Denis_Foyatier.jpg
+- **Vlad Tepeş**: AnonimUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:Vlad_%C5%A2epe%C5%9F,_the_Impaler,_Prince_of_Wallachia_(1456-1462)_(died_1477).jpg
+- **Montezuma**: BilinmiyorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File:Moctezuma_Mendoza.jpg
+- **Nero**: unknown, Public domain, https://commons.wikimedia.org/wiki/File:Nero_Glyptothek_Munich_321.jpg
+- **Caligula**: Sergey Sosnovskiy from Saint-Petersburg, Russia, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Caligula.Carlsberg_Glyptotek.(cropped).jpg
+- **II. Edward**: Founder of Oriel College, after a painting in the Bodleian Library (colour engraving) by English School (19th century), Public domain, https://commons.wikimedia.org/wiki/File:King_Edward_II_of_England.jpg
+- **III. Napolyon**: Hippolyte Flandrin, Public domain, https://commons.wikimedia.org/wiki/File:Napol%C3%A9on_III_par_Jean_Hippolyte_Flandrin.jpg
+- **XVI. Louis**: Antoine-François Callet, Public domain, https://commons.wikimedia.org/wiki/File:Antoine-Fran%C3%A7ois_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_rev%C3%AAtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg
+- **Commodus**: J. Paul Getty Museum, No restrictions, https://commons.wikimedia.org/wiki/File:CommodusHeadDetailFrontGetty.jpg
+- **Sultan İbrahim**: unknown, Public domain, https://commons.wikimedia.org/wiki/File:Ibrahim_I.jpg
+- **Marie Antoinette**: After Jean-Baptiste André Gautier-Dagoty, Public domain, https://commons.wikimedia.org/wiki/File:Marie-Antoinette,_1775_-_Mus%C3%A9e_Antoine_L%C3%A9cuyer.jpg
+
+## Otomobil modelleri
+
+- **Ferrari F40**: Will ainsworth, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:F40_Ferrari_20090509.jpg
+- **McLaren F1**: Chelsea Jay, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:1996_McLaren_F1_Chassis_No_63_6.1_Front.jpg
+- **Bugatti Veyron**: Norbert Aepli, Switzerland (User:Noebu), CC BY 3.0, https://commons.wikimedia.org/wiki/File:2013-03-05_Geneva_Motor_Show_7941.JPG
+- **Lamborghini Countach**: Brian Snelson from Hockley, Essex, England, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Lamborghini_Countach_-_Flickr_-_exfordy_(2)_(cropped-2).jpg
+- **Porsche 911**: Matti Blume, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg
+- **Nissan GT-R**: Hatsukari715, Public domain, https://commons.wikimedia.org/wiki/File:Nissan_GT-R_01.JPG
+- **Toyota Supra**: Alexander Migl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Toyota_Supra_GR_Genf_2019_1Y7A5650.jpg
+- **Ford Mustang**: Alexander Migl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg
+- **Tesla Model S**: Peteratkins, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tesla_Model_S_(Facelift_ab_04-2016)_(cropped).jpg
+- **Land Rover Defender**: OSX, Public domain, https://commons.wikimedia.org/wiki/File:2015_Land_Rover_Defender_(L316_MY15)_90_3-door_wagon_(2015-10-24)_01.jpg
+- **BMW M3 (E30)**: Alexander Migl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:BMW_M3_Competition_(G80)_IMG_4041.jpg
+- **Volkswagen Golf GTI**: Vauxford, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Golf_Style_1.5_Front.jpg
+- **Mini Cooper**: Alexander-93, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mini_Hatch_(J01)_Ditzingen_Mobil_IMG_9772_(cropped).jpg
+- **Volkswagen Beetle**: Lothar Spurzem, CC BY-SA 2.0 de, https://commons.wikimedia.org/wiki/File:VW_K%C3%A4fer,_Bj._1958_(2015-09-12_3727_b2).JPG
+- **Jeep Wrangler**: Benespit, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:0_Jeep_Wrangler_Rubicon_(JL)_1.jpg
+- **Fiat 500**: Rudolf Stricker, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Fiat_500_front_20071020.jpg
+- **DeLorean DMC-12**: unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:De_Lorean_DMC-12.jpg
+- **Lada Niva**: Christo, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Budapest,_Hungexpo,_AMTS_2017,_51.jpg
+- **Tofaş Şahin**: Khutuck, Public domain, https://commons.wikimedia.org/wiki/File:Tofa%C5%9F_%C5%9Eahin.jpg
+- **Renault 12 Toros**: Snoopy1974, Public domain, https://commons.wikimedia.org/wiki/File:R12TL.JPG
+- **Fiat Doblo**: TuRbO_J from Adelaide, Australia, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Fiat_Doblo_(22707961995).jpg
+- **Smart Fortwo**: IFCAR, Public domain, https://commons.wikimedia.org/wiki/File:2008_Smart_ForTwo_Passion_convertible_--_04-22-2011_2.jpg
+- **Pontiac Aztek**: IFCAR, Public domain, https://commons.wikimedia.org/wiki/File:2002-05_Pontiac_Aztek.jpg
+- **Trabant**: DoD photo by: STAFF SERGEANT F. LEE COCKRAN, Public domain, https://commons.wikimedia.org/wiki/File:Checkpoint_Charlie_Nov._1989,_Ostberliner_%C3%BCberqueren_zum_ersten_Mal_die_Grenze_nach_Westberlin_ohne_Grenzkontrolle._DF-ST-91-01399.jpg
+- **Fiat Multipla**: Corvettec6r, Public domain, https://commons.wikimedia.org/wiki/File:Fiat_Multipla_silver_front.JPG
+- **Yugo**: ZivojinMisic slike, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Yugo_Koral.jpg
+- **Reliant Robin**: Niels de Wit from Lunteren, The Netherlands, CC BY 2.0, https://commons.wikimedia.org/wiki/File:1977_Reliant_Robin_850_(14136529926)_(cropped).jpg
+- **Peel P50**: Philip (flip) Kromer from Austin, TX, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:1965_Peel_P50,_The_World%27s_Smallest_Car_(Lane_Motor_Museum).jpg
+
+## Nostaljik oyuncaklar ve atıştırmalıklar
+
+- **Game Boy**: Transfrom JPEG version and remove white background. Original by Evan-Amos., Public domain, https://commons.wikimedia.org/wiki/File:Game-Boy-FL.png
+- **Rubik küpü**: This image was created by me, Booyabazooka, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Rubik%27s_cube.svg
+- **Tamagotchi**: Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail.com], CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tamagotchi_0124_ubt.jpeg
+- **Sega Mega Drive**: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg
+- **Uçurtma**: Jon Sullivan, Public domain, https://commons.wikimedia.org/wiki/File:Kitesflying.jpg
+- **Yo-yo**: XuliánConX, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Wooden_yo-yo.jpg
+- **Misket**: Sam Fentress, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:WestAfricanMarbles.jpg
+- **Pamuk şeker**: FocalPoint, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cotton_candy_%CE%9C%CE%B1%CE%BB%CE%BB%CE%AF_%CF%84%CE%B7%CF%82_%CE%B3%CF%81%CE%B9%CE%AC%CF%82.JPG
+- **Kaykay**: Lewis Sharman from i dont live in a city :(, England, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Tommy_shiffty.jpg
+- **Sabun köpüğü**: Brocken Inaglory. The image was edited by user:Alvesgaspar, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Reflection_in_a_soap_bubble_edit.jpg
+- **Ayçekirdeği**: Kaldari, Public domain, https://commons.wikimedia.org/wiki/File:Sunflower_Seeds_Kaldari.jpg
+
+## Yöresel lezzetler
+
+- **Adana kebap**: Garrett Ziegler, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Adana_Kebap.jpg
+- **İskender kebap**: Garrett Ziegler, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%C4%B0skender_Kebap.jpg
+- **Karadeniz pidesi**: E4024, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Pide_-_Ayran.jpg
+- **Maraş dondurması**: Klearchos Kapoutsis from Santorini, Greece, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dondurma_(5065600007).jpg
+- **Tokat kebabı**: E4024, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tokat_kebap.jpg
+- **Ayvalık tostu**: E4024, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ayval%C4%B1k_tostu_in_Ankara_-_2018.jpg
+- **Hamsili pilav**: gülin vardar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Hamsili_pilav_-_Flickr_-_gulinvardar.jpg
+- **Testi kebabı**: Niels Elgaard Larsen, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:TestiKebabGoreme.jpg
+- **Keşkek**: E4024, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tokat_keshkek.jpg
+- **Zerde**: E4024, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Zerde.jpg
+- **Tarhana çorbası**: E4024, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tarhana_soup_in_Ankara.jpg
+- **Kaygana**: E4024, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kaygana.jpg
+- **Gaziantep baklavası**: Sakaman, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Baklava(1).png
+- **Hatay künefesi**: Basak, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_20230904.jpg
+- **Mersin tantunisi**: Joquee, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tantuni_sokak_yeme%C4%9Fi.jpg
+- **Kayseri mantısı**: Kızılkum, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kayseride_bir_restoranda_Kayseri_mant%C4%B1s%C4%B1_(cropped).jpg
+- **Konya etli ekmeği**: Intension, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Etliekmek.jpg
+- **Erzurum cağ kebabı**: Eaeeae, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Ca%C4%9Fkebab%C4%B15.jpg
+
+## Dünya mutfakları
+
+- **Pizza**: igorovsyannykov, CC0, https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg
+- **Hamburger**: Evan-Amos, CC0, https://commons.wikimedia.org/wiki/File:McDonald%27s_Quarter_Pounder_with_Cheese,_United_States.jpg
+- **Sushi**: chidorian from Japan, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg
+- **Ramen**: Bject, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gyoza_no_Ousho_20191210_125203.jpg
+- **Taco**: Evgeny Krivosheev, Public domain, https://commons.wikimedia.org/wiki/File:Tacos_on_a_plate.jpg
+- **Paella**: Jan Harenburg, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg
+- **Pad Thai**: Takeaway, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg
+- **Fish and chips**: Matthias Meckel, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg
+- **Biryani**: Mahi Tatavarty, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg
+- **Dim sum**: LeonardKong, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chinese_DimSum_(9023590541).jpg
+- **Pho**: SerraKnightz, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg
+- **Kimchi**: unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Korean_Gimchi01.jpg
+- **Burrito**: samuelfernandezrivera, CC0, https://commons.wikimedia.org/wiki/File:Burrito.JPG
+- **Falafel**: The original uploader was Jerem at Fransızca Vikipedi., CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Falafel.JPG
+- **Gyoza**: Yeepunchmen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou,_Taiwan_Caotun_dumplings.jpg
+- **Bratwurst**: Gerbis, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:German_Bratw%C3%BCrste.jpg
+- **Ceviche**: Picanteria karol, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cebiche_de_corvina.JPG
+- **Poutine**: Camelia.boban, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Food_at_WIkimanian_2017_02.jpg
+- **Haggis**: unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Haggis_uncooked.jpg
+- **Gulaş**: Lily15, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Gulyas080.jpg
+- **Borş**: liz west from Boxborough, MA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Borscht_served.jpg
+- **Vegemite**: Tristanb, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Vegemiteontoast_large.jpg
+- **Natto**: User:Gleam, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Natto_mixed.jpg
+- **Balut**: Marshall Astor from San Pedro, United States, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Inside_a_Balut_-_Embryo_and_Yolk.jpg
+- **Marmite**: unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Marmite.jpg
+- **Surströmming**: Lapplaender, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Surstr%C3%B6mming.jpg
+- **Hákarl**: Chris 73, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Hakarl_near_Bjarnah%C3%B6fn_in_Iceland.JPG
+
+## YouTuber'lar ve yayıncılar
+
+- **MrBeast**: Tyren Redd, CC BY 4.0, https://commons.wikimedia.org/wiki/File:MrBeast_in_2026_(cropped_4).png
+- **PewDiePie**: Cold Ones Clips, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Pewdiepie_head_shot.jpg
+- **Khaby Lame**: Web Summit, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Khaby_Lame,_Nov_2025_(cropped1).jpg
+- **Kai Cenat**: Agent 00 Gaming, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Kai_Cenat.png
+- **Mark Rober**: Newhcrossaint, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mark_Rober-_Close.png
+- **Ibai**: Suzyroxx, CC BY 3.0, https://commons.wikimedia.org/wiki/File:As%C3%AD_fue_la_Presentaci%C3%B3n_de_la_Velada_del_A%C3%B1o_5_24.jpg
+- **Orkun Işıtmak**: Onur, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Orkun_I%C5%9F%C4%B1tmak_-_21.1.17.jpg
+- **Logan Paul**: U.S. Air Force Staff Sgt. Eugene Oliver, Public domain, https://commons.wikimedia.org/wiki/File:Logan_Paul_in_2026_(crop).jpg
+- **KSI**: MILLION DOLLAZ WORTH OF GAME - YouTube, CC BY 3.0, https://commons.wikimedia.org/wiki/File:KSI_in_2024.png
+- **Reynmen**: Müzikonair, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Reynmen_M%C3%BCzikonair.jpg
+- **Markiplier**: Gage Skidmore from Peoria, AZ, United States of America, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Markiplier_(29479437367)_(cropped).jpg
+- **Ruhi Çenet**: tonguç AKADEMİ, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Ruhi_%C3%87enet.jpg
+- **Pqueen**: NETlab New Media Research Lab, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Pelin_Baynazo%C4%9Flu.png
+- **Like Nastya**: Like Nastya, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Anastasia_Radzinskaya.png
+- **Jake Paul**: The White House, Public domain, https://commons.wikimedia.org/wiki/File:Jake_Paul_March_2026_(3x4_cropped).jpg
+- **Charli D'Amelio**: Priyanka Pruthi, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Charli_D%27Amelio_3.jpg
+- **Bella Poarch**: Angie Freems, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Bella_Poarch_-_Pink_Aura_Tour.jpg
+- **Addison Rae**: Raph_PH, CC BY 4.0, https://commons.wikimedia.org/wiki/File:LanaWembley030725-144_-_54640470921_(Addison_Rae).jpg
