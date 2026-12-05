@@ -782,7 +782,7 @@ Photos in `img/` come from Wikimedia Commons and Wikipedia under free licenses (
 - **Akrep**: Chris huh, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Asian_forest_scorpion_in_Khao_Yai_National_Park.JPG
 - **Köpek**: YellowLabradorLooking_new.jpg: *derivative work: Djmirko (talk) YellowLabradorLooking.jpg: User:Habj Golden_Retriever_Sa, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Collage_of_Nine_Dogs.jpg
 - **Tilki**: 菅野温泉（かんのおんせん）玄関のキタキツネP6270365.jpg: Snake Head 1995 Rüppell's_fox.jpg: HelmutBoehm Vulpes corsac 2010.JPG: 4028mdk09 Arct, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Genus_vulpes.jpg
-- **Panda**: J. Patrick Fischer, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG
+- **Rakun**: Rhododendrites, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_(35264).jpg
 - **Baykuş**: This images belongs to his respective owners., Public domain, https://commons.wikimedia.org/wiki/File:Portrait_of_owls.jpg
 - **Kedi**: Alvesgaspar, Martin Bahmann, Hisashi, Von.grzanka, Dovenetel, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cat_poster_1.jpg
 - **Kirpi**: Gibe, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Igel.JPG
