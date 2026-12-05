@@ -26,14 +26,14 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 - You can spend all your money on a single item if you want.
 - When one player runs out of money or fills their slots, the auction ends and the remaining items are handed out one by one for free: the player who still has money keeps an item or passes it to the opponent. If the opponent's slots are full, they must keep it. No item is wasted, so both teams always end up full.
 - Every category has a question, for example *"If these superheroes fought, which team would win?"* Prices don't matter for the result: the players (or Claude, see below) decide which team answers the question better.
-- **Secret Card mode:** the item's name is hidden behind a clue such as *"Argentinian"* or *"A dessert soaked in syrup"*. Every clue fits several items in the category, some strong and some weak, so you never know whether you are bidding on a star or a dud. The card flips over the moment the item is sold.
+- **Secret Card mode:** the item's name is hidden behind a clue, and the card flips over the moment the item is sold. Many clues are deliberately misleading: an impressive-sounding clue such as *"Goalkeeper in Manchester City's title-winning squad"* can turn out to be the backup keeper, while some clues honestly point to a star, so you never know whether you are bidding on a star or a dud.
 
 ## Features
 
-- **46 categories, 1,380 items** in 7 groups: sports, food, TV and film, celebrities, games, travel and a mixed group.
+- **61 categories, 1,830 items** in 7 groups: sports, food, TV and film, celebrities, games, travel and a mixed group.
 - **Balanced draws:** each game picks 10 of the 30 items in a category so that every strong item comes with an equally strong rival (Messi with Ronaldo, Jordan with LeBron) and every strength tier is represented.
-- **Two modes:** Classic, and Secret Card with clues for all 870 items in 29 categories. Clues are generated from hand-written tags (nationality, club, region, ingredient, genre...) and a checker only accepts a clue if it matches at least two items from clearly different strength tiers, so a clue can never give the item away.
-- **Photos:** about 1,000 items in 44 categories (people, food, places, animals, cars...) are shown with a freely licensed photo from Wikimedia Commons in a round frame; footballers in *World stars* also get an SVG jersey badge in their national colours. Every photo was checked by hand, and credits are listed in the game under "Fotoğraf kaynakları" and in [`img/CREDITS.md`](img/CREDITS.md). TV series, films, cartoon characters, games and apps have no photos because their artwork is copyrighted.
+- **Two modes:** Classic (58 categories) and Secret Card (15 categories with 450 hand-written clues, 12 of them shared with Classic). Secret Card has its own item lists, so the clues can be built around surprises: big names that disappointed and small names that turned out great.
+- **Photos:** about 1,030 items in 44 categories (people, food, places, animals, cars...) are shown with a freely licensed photo from Wikimedia Commons in a round frame; footballers in *World stars* also get an SVG jersey badge in their national colours. Every photo was checked by hand, and credits are listed in the game under "Fotoğraf kaynakları" and in [`img/CREDITS.md`](img/CREDITS.md). TV series, films, cartoon characters, games and apps have no photos because their artwork is copyrighted.
 - **Auction atmosphere:** cards slide in and flip, a gavel comes down on every sale, a "one, two, three" countdown runs on timed games, and confetti closes the game. Sounds are generated with the Web Audio API, so the game ships no audio files.
 - **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop the halves sit side by side.
 - **Works offline**, no ads, no accounts. Every launch starts fresh on the main menu with empty name fields; only the sound setting is remembered.
@@ -41,7 +41,7 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 
 ## Technical notes
 
-- **Plain HTML, CSS and JavaScript** in a single file ([`index.html`](index.html)), no framework, no build step, no dependencies. The whole game, including all category data, is about 150 KB.
+- **Plain HTML, CSS and JavaScript** in a single file ([`index.html`](index.html)), no framework, no build step, no dependencies. The whole game, including all category data, is about 360 KB; the photos are separate small JPEG files.
 - **Balanced selection (`pickBalanced`):** every category list is stored ordered from strongest to weakest, and consecutive items form an evenly matched pair. The 15 pairs are split into 5 tiers and one random pair is drawn from each tier, so a game always has 2 very strong, 2 strong, 2 average, 2 weak and 2 very weak items. The rule was checked over 41,000 simulated draws.
 - **Game rules as state:** each item ("lot") has a price, a current holder, whose turn it is and a bid history (for undo). A player stays in the auction while they have an empty slot and at least 1 TL (`canAct`); once one of them drops out, the remaining items are distributed for free (keep or pass, forced keep when the opponent is full), so all ten items always end up in a slot.
 - **Animations without a library:** the deal and flip effects are CSS 3D transforms (`perspective` + `rotateX/rotateY`) that run only when a new item arrives or an item is sold; confetti is a small self-removing `<canvas>`. All motion is switched off for users who prefer reduced motion.
@@ -81,8 +81,9 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 **Açık Arttırma**, tek telefonda karşılıklı oynanan iki kişilik bir açık arttırma oyunu. Telefonu ikinizin arasına koyuyorsunuz, seçtiğiniz kategoriden gelen ürünler için sırayla teklif veriyorsunuz. Herkesin 20 TL'si ve 5 slotu var; istersen bütün paranı tek ürüne verebilirsin, biri parasını bitirince kalan ürünler para ödenmeden dağıtılır: parası olan alır ya da rakibine bırakır, hiçbir ürün boşa gitmez. Sonunda kategorinin sorusuna göre ("Savaşsalar hangi takım kazanır?" gibi) kimin daha iyi takım kurduğunu tartışıyorsunuz ya da Claude'a soruyorsunuz.
 
 - **Hemen oyna:** https://alperengl23.github.io/acik-arttirma/
-- 46 kategori, 1.380 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
-- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (29 kategori, 870 ipucu). Her ipucu kategoride hem güçlü hem zayıf birden fazla ürüne uyar, yani teklif verirken yıldız mı aldığını yoksa zayıf bir ürün mü aldığını bilemezsin
+- 61 kategori, 1.830 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
+- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (15 kategori, 450 ipucu). İpuçlarının çoğu ters köşe: kulağa büyük gelen bir ipucunun altından zayıf bir ürün çıkabilir, bazıları da gerçekten yıldızı anlatır, yani teklif verirken ne aldığını bilemezsin
+- Yaklaşık 1.030 üründe serbest lisanslı (Wikimedia Commons) fotoğraf
 - Kart açılma ve dönme animasyonları, tokmak, "bir, iki, üç" geri sayımı ve konfeti
 - Telefonda karşılıklı, bilgisayarda yan yana düzen
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
