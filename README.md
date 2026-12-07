@@ -76,6 +76,10 @@ Designed and built by [@alperengl23](https://github.com/alperengl23), with [Clau
 
 Planned next: a Google Play release, an in-app AI judge through the Claude API (with a small server so no API key ships in the app), and more Secret Card categories.
 
+## Privacy
+
+The game collects no personal data: no accounts, ads, analytics or network requests. See the [privacy policy](https://alperengl23.github.io/acik-arttirma/privacy.html).
+
 ## License
 
 [MIT](LICENSE)
@@ -95,3 +99,4 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 - Telefon dikken karşılıklı, yan çevrilince ya da bilgisayarda yan yana düzen
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
 - Tek dosyalık HTML/CSS/JavaScript, hiçbir kütüphane kullanılmadan
+- Hiçbir kişisel veri toplanmaz: [gizlilik politikası](https://alperengl23.github.io/acik-arttirma/privacy.html)
