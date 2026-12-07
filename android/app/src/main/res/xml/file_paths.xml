@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paylaşılan sonuç kartları uygulamanın önbelleğindeki share/ klasörüne yazılır -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

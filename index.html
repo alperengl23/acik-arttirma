@@ -583,7 +583,7 @@ let S = DEFAULT();
 { const old = load(); if(old && old.settings && typeof old.settings.sound === "boolean") S.settings.sound = old.settings.sound; }
 if(!S.mode) S.mode = "klasik";
 if(S.settings.sound === undefined) S.settings.sound = true;
-let tick = null, setupError = "", sheet = null, copyState = "";
+let tick = null, setupError = "", sheet = null, copyState = "", shareState = "";
 let dealtLot = -1, resultLot = -1, animDeal = false, animResult = false; // kart açılma / dönme animasyonları için
 
 function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
@@ -673,7 +673,7 @@ function startGame(){
   S.category = cat; S.gameMode = S.mode; S.confettiShown = false; dealtLot = -1; resultLot = -1;
   if(!S.played.includes(cat)) S.played.push(cat);
   const items = pickBalanced(PRESETS[cat], st.slots*2);
-  setupError = ""; copyState = "";
+  setupError = ""; copyState = ""; shareState = "";
   S.players = names.map((name,i) => ({id:i+1, name, balance:st.budget, won:[]}));
   S.items = items; S.lot = 0; S.log = []; S.phase = "duel";
   newLot(); save(); render();
@@ -1039,6 +1039,102 @@ function copyText(t){
   return Promise.resolve(fallback());
 }
 
+/* ---------- Sonuç kartı: iki takımı gösteren paylaşılabilir görsel (1080x1350, Instagram/WhatsApp'a uygun) ----------
+   Fotoğraf konmaz (lisansları kaynak gösterilmesini istiyor); sadece yazı ve tema renkleri. */
+const SITE_URL = "https://alperengl23.github.io/acik-arttirma/";
+function drawCard(){
+  const W = 1080, H = 1350, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  const DISP = '"Roboto Condensed","sans-serif-condensed","Arial Narrow",system-ui,sans-serif';
+  const BODY = 'system-ui,-apple-system,"Roboto","Segoe UI",sans-serif';
+  const MONO = 'ui-monospace,"Roboto Mono","SF Mono",Menlo,monospace';
+  const font = (w, px, fam, it) => (it ? "italic " : "") + w + " " + px + "px " + fam;
+  // Yazı genişliğe sığmazsa önce küçült, en son üç nokta koy
+  const fit = (t, max, w, px, fam, min, it) => {
+    let size = px; c.font = font(w, size, fam, it);
+    while(c.measureText(t).width > max && size > min){ size -= 1; c.font = font(w, size, fam, it); }
+    if(c.measureText(t).width > max){ while(t.length > 1 && c.measureText(t + "…").width > max) t = t.slice(0, -1); t += "…"; }
+    return t;
+  };
+  const wrap = (t, max) => { const out = []; let line = ""; for(const w of t.split(" ")){ const tryL = line ? line + " " + w : w; if(c.measureText(tryL).width > max && line){ out.push(line); line = w; } else line = tryL; } if(line) out.push(line); return out; };
+  const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  const sun = (x0, x1) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#FF3D8B"); g.addColorStop(.55, "#FF7A45"); g.addColorStop(1, "#FFC24B"); return g; };
+
+  // Zemin: gece moru, üstte gün batımı parıltısı
+  c.fillStyle = "#130A22"; c.fillRect(0, 0, W, H);
+  let g = c.createRadialGradient(W / 2, -120, 40, W / 2, -120, 900);
+  g.addColorStop(0, "rgba(255,61,139,.55)"); g.addColorStop(.45, "rgba(255,122,69,.18)"); g.addColorStop(1, "rgba(19,10,34,0)");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "rgba(46,230,200,.10)"; c.lineWidth = 2;
+  for(let i = 0; i < 9; i++){ const y = H - 60 - i * i * 7; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+
+  const M = 64; let y = 120;
+  c.textAlign = "center"; c.textBaseline = "alphabetic";
+  c.font = font(900, 92, DISP, true); c.fillStyle = sun(W / 2 - 330, W / 2 + 330);
+  c.fillText("AÇIK ARTTIRMA", W / 2, y);
+  y += 54;
+  const label = (S.gameMode === "gizli" ? "GİZLİ KART · " : "") + S.category.toLocaleUpperCase("tr");
+  c.fillStyle = "#B9A3CC"; c.fillText(fit(label, W - 2 * M, 700, 28, MONO, 18), W / 2, y);
+  y += 58;
+  c.font = font(700, 36, BODY); c.fillStyle = "#2EE6C8";
+  const qLines = wrap(questionOf(S.category), W - 2 * M - 40).slice(0, 3);
+  qLines.forEach(l => { c.fillText(l, W / 2, y); y += 46; });
+
+  // İki takım kartı
+  const n = SLOTS, rowH = n > 5 ? Math.floor(300 / n) : 60, cardH = 92 + n * rowH + 18;
+  const top = Math.max(y + 18, 330), gap = 66;
+  S.players.forEach((p, k) => {
+    const cy = top + k * (cardH + gap), col = k === 0 ? "#FF4F93" : "#2EE6C8";
+    rr(M, cy, W - 2 * M, cardH, 28); c.fillStyle = "#1E1034"; c.fill();
+    c.lineWidth = 3; c.strokeStyle = col; c.stroke();
+    c.textAlign = "left"; c.fillStyle = "#FFF3EA";
+    c.fillText(fit(p.name.toLocaleUpperCase("tr"), 560, 900, 50, DISP, 30, true), M + 34, cy + 66);
+    const spent = p.won.reduce((t, w) => t + w.price, 0);
+    c.textAlign = "right"; c.font = font(700, 28, MONO); c.fillStyle = "#B9A3CC";
+    c.fillText(tl(spent) + " harcadı", W - M - 34, cy + 64);
+    for(let i = 0; i < n; i++){
+      const w = p.won[i], ry = cy + 92 + i * rowH;
+      rr(M + 24, ry, W - 2 * M - 48, rowH - 10, 14);
+      c.fillStyle = w ? "rgba(255,79,147,.10)" : "rgba(255,255,255,.03)"; c.fill();
+      c.lineWidth = 2; c.strokeStyle = w ? (k === 0 ? "rgba(255,79,147,.55)" : "rgba(46,230,200,.55)") : "rgba(185,163,204,.25)"; c.stroke();
+      const mid = ry + (rowH - 10) / 2 + 11;
+      c.textAlign = "left"; c.fillStyle = w ? "#FFF3EA" : "#B9A3CC";
+      c.fillText(fit(w ? w.item : "boş slot", W - 2 * M - 250, w ? 700 : 400, 32, BODY, 20), M + 48, mid);
+      if(w){ c.textAlign = "right"; c.font = font(700, 30, MONO); c.fillStyle = col; c.fillText(tl(w.price), W - M - 48, mid); }
+    }
+  });
+  // VS rozeti iki kartın arasında
+  const vy = top + cardH + gap / 2;
+  c.beginPath(); c.arc(W / 2, vy, 40, 0, Math.PI * 2); c.fillStyle = "#2A1746"; c.fill();
+  c.lineWidth = 3; c.strokeStyle = "#FF7A45"; c.stroke();
+  c.textAlign = "center"; c.font = font(900, 36, DISP, true); c.fillStyle = sun(W / 2 - 30, W / 2 + 30); c.fillText("VS", W / 2, vy + 13);
+
+  // Alt kısım: soru çağrısı ve adres
+  const fy = Math.min(H - 60, top + 2 * cardH + gap + 82);
+  c.font = font(900, 46, DISP, true); c.fillStyle = "#FFF3EA"; c.fillText("Sence hangi takım kazanır?", W / 2, fy);
+  c.font = font(700, 26, MONO); c.fillStyle = "#B9A3CC"; c.fillText(SITE_URL.replace("https://", "").replace(/\/$/, ""), W / 2, fy + 46);
+  return cv;
+}
+function shareText(){
+  return `Açık Arttırma'da "${S.category}" oynadık. ${questionOf(S.category)} Sence hangi takım kazanır? ${SITE_URL}`;
+}
+async function shareCard(){
+  const cv = drawCard(), text = shareText(), name = "acik-arttirma-sonuc.png";
+  // Android uygulaması: WebView paylaşamaz, görseli uygulamaya verip telefonun paylaşım menüsünü açtırırız
+  try{ if(window.AndroidBridge && AndroidBridge.shareImage){ AndroidBridge.shareImage(cv.toDataURL("image/png").split(",")[1], text); return "ok"; } }catch(e){}
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  if(!blob) return "fail";
+  const file = new File([blob], name, {type: "image/png"});
+  try{
+    if(navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], text}); return "ok"; }
+  }catch(e){ if(e && e.name === "AbortError") return ""; }
+  // Paylaşım menüsü yoksa (çoğu bilgisayar) görseli indir
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return "saved";
+}
+
 function viewEnd(){
   const sold = S.log.filter(l => l.pid);
   const top = sold.slice().sort((a,b) => b.price - a.price)[0];
@@ -1051,6 +1147,12 @@ function viewEnd(){
       <ul>${Array.from({length:SLOTS}, (_,i) => { const w = p.won[i]; return w ? `<li><span>${esc(w.item)}</span><span class="mono">${tl(w.price)}</span></li>` : `<li class="empty"><span>boş slot</span></li>`; }).join("")}</ul>
     </div>`).join("")}
     ${top ? `<div class="hl">En pahalı ürün: <b>${esc(top.item)}</b> · ${esc(player(top.pid).name)} · <span class="mono">${tl(top.price)}</span></div>` : ""}
+    <div class="card judge share">
+      <h2>Sonucu paylaş</h2>
+      <span class="hint">İki takımı tek bir görselde arkadaşlarına at, kimin kazandığını onlar söylesin.</span>
+      <button class="btn primary wide" id="shareBtn">Sonuç kartını paylaş</button>
+      ${shareState === "saved" ? `<div class="copied" role="status">Görsel indirildi. İstediğin yerde paylaşabilirsin.</div>` : shareState === "fail" ? `<div class="error" role="alert">Görsel hazırlanamadı, tekrar dene.</div>` : ""}
+    </div>
     <div class="card judge">
       <h2>Kazananı kim belirlesin?</h2>
       <span class="hint">Kendi aranızda tartışın ya da Claude'a hakemlik yaptırın.</span>
@@ -1064,6 +1166,14 @@ function viewEnd(){
 }
 function bindEnd(){
   $("#copyBtn").onclick = () => copyText(judgePrompt()).then(ok => { copyState = ok ? "ok" : "fail"; buzz(30); const y = $(".page").scrollTop; render(); $(".page").scrollTop = y; });
+  $("#shareBtn").onclick = () => {
+    buzz(20);
+    shareCard().catch(() => "fail").then(st => {
+      const next = (st === "saved" || st === "fail") ? st : "";   // paylaşım menüsü açıldıysa ekranda not göstermeye gerek yok
+      if(next === shareState) return;
+      shareState = next; const y = $(".page").scrollTop; render(); $(".page").scrollTop = y;
+    });
+  };
   $("#againBtn").onclick = toSetup;
 }
 

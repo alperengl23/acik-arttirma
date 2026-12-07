@@ -1,6 +1,7 @@
 package com.acikarttirma.oyun
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -10,6 +11,7 @@ import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.util.Base64
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -18,14 +20,16 @@ import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import java.io.File
 
 /**
  * Oyunun tamamı assets/index.html içinde (AcikArttirma/telefon/index.html'in kopyası).
  * Bu ekran onu tam ekran bir WebView'da açar ve oyuna küçük bir köprü verir:
- * panoya kopyalama, titreşim ve geri tuşu.
+ * panoya kopyalama, titreşim, sonuç kartını paylaşma ve geri tuşu.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -97,6 +101,28 @@ class MainActivity : AppCompatActivity() {
         fun copy(text: String) {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("Hakem sorusu", text))
+        }
+
+        /** Sonuç kartı: oyun PNG'yi base64 olarak verir, telefonun paylaşım menüsü açılır (WebView kendisi paylaşamaz). */
+        @JavascriptInterface
+        fun shareImage(base64Png: String, text: String) {
+            val activity = context as? Activity ?: return
+            activity.runOnUiThread {
+                runCatching {
+                    val dir = File(activity.cacheDir, "share").apply { mkdirs() }
+                    val file = File(dir, "acik-arttirma-sonuc.png")
+                    file.writeBytes(Base64.decode(base64Png, Base64.DEFAULT))
+                    val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.fileprovider", file)
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "image/png"
+                        putExtra(Intent.EXTRA_STREAM, uri)
+                        putExtra(Intent.EXTRA_TEXT, text)
+                        clipData = ClipData.newRawUri("Sonuç kartı", uri)
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    activity.startActivity(Intent.createChooser(send, "Sonucu paylaş"))
+                }
+            }
         }
 
         @JavascriptInterface
