@@ -30,12 +30,12 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 
 ## Features
 
-- **61 categories, 1,830 items** in 7 groups: sports, food, TV and film, celebrities, games, travel and a mixed group.
+- **60 categories, 1,800 items** in 7 groups: sports, food, TV and film, celebrities, games, travel and a mixed group.
 - **Balanced draws:** each game picks 10 of the 30 items in a category so that every strong item comes with an equally strong rival (Messi with Ronaldo, Jordan with LeBron) and every strength tier is represented.
-- **Two modes:** Classic (58 categories) and Secret Card (15 categories with 450 hand-written clues, 12 of them shared with Classic). Secret Card has its own item lists, so the clues can be built around surprises: big names that disappointed and small names that turned out great.
+- **Two modes:** Classic (54 categories) and Secret Card (14 categories with 420 hand-written clues, 9 of them shared with Classic). Secret Card has its own item lists, so the clues can be built around surprises: big names that disappointed and small names that turned out great.
 - **Photos:** about 1,030 items in 44 categories (people, food, places, animals, cars...) are shown with a freely licensed photo from Wikimedia Commons in a round frame; footballers in *World stars* also get an SVG jersey badge in their national colours. Every photo was checked by hand, and credits are listed in the game under "Fotoğraf kaynakları" and in [`img/CREDITS.md`](img/CREDITS.md). TV series, films, cartoon characters, games and apps have no photos because their artwork is copyrighted.
 - **Auction atmosphere:** cards slide in and flip, a gavel comes down on every sale, a "one, two, three" countdown runs on timed games, and confetti closes the game. Sounds are generated with the Web Audio API, so the game ships no audio files.
-- **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop the halves sit side by side.
+- **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop, or when a phone or tablet is turned sideways, the halves sit side by side.
 - **Works offline**, no ads, no accounts. Every launch starts fresh on the main menu with empty name fields; only the sound setting is remembered.
 - **AI judge:** the results screen copies a ready-made judging prompt to paste into Claude. The [claude.ai variant](variants/claude-artifact.html) runs the judge inside the page.
 
@@ -45,7 +45,7 @@ In **Secret Card** mode you only see a clue, and the card flips to reveal the it
 - **Balanced selection (`pickBalanced`):** every category list is stored ordered from strongest to weakest, and consecutive items form an evenly matched pair. The 15 pairs are split into 5 tiers and one random pair is drawn from each tier, so a game always has 2 very strong, 2 strong, 2 average, 2 weak and 2 very weak items. The rule was checked over 41,000 simulated draws.
 - **Game rules as state:** each item ("lot") has a price, a current holder, whose turn it is and a bid history (for undo). A player stays in the auction while they have an empty slot and at least 1 TL (`canAct`); once one of them drops out, the remaining items are distributed for free (keep or pass, forced keep when the opponent is full), so all ten items always end up in a slot.
 - **Animations without a library:** the deal and flip effects are CSS 3D transforms (`perspective` + `rotateX/rotateY`) that run only when a new item arrives or an item is sold; confetti is a small self-removing `<canvas>`. All motion is switched off for users who prefer reduced motion.
-- **Responsive duel layout:** a CSS grid with one half rotated 180° on phones; a media query (`min-width: 820px` and landscape) switches to a side-by-side layout without rotation.
+- **Responsive duel layout:** a CSS grid with one half rotated 180° on phones; a media query (landscape, at least 480px wide) switches to a side-by-side layout without rotation, with a compact variant for short phone screens. Long questions and clues are never cut off: if a half overflows, its text is scaled down in two steps.
 - **Android app ([`android/`](android)):** a Kotlin `WebView` wrapper around the same `index.html` (bundled as an asset, so it works offline). A small JavaScript bridge gives the page native features: copying to the clipboard, vibration and the system back button. Edge-to-edge insets are handled natively and the page's own safe-area padding is switched off to avoid double spacing.
 - **claude.ai variant ([`variants/claude-artifact.html`](variants/claude-artifact.html)):** a desktop-first version published as a Claude artifact, where the judge asks Claude directly through the artifact runtime and shows a winner, a score per team and a short explanation.
 
@@ -81,10 +81,10 @@ Planned next: a Google Play release, an in-app AI judge through the Claude API (
 **Açık Arttırma**, tek telefonda karşılıklı oynanan iki kişilik bir açık arttırma oyunu. Telefonu ikinizin arasına koyuyorsunuz, seçtiğiniz kategoriden gelen ürünler için sırayla teklif veriyorsunuz. Herkesin 20 TL'si ve 5 slotu var; istersen bütün paranı tek ürüne verebilirsin, biri parasını bitirince kalan ürünler para ödenmeden dağıtılır: parası olan alır ya da rakibine bırakır, hiçbir ürün boşa gitmez. Sonunda kategorinin sorusuna göre ("Savaşsalar hangi takım kazanır?" gibi) kimin daha iyi takım kurduğunu tartışıyorsunuz ya da Claude'a soruyorsunuz.
 
 - **Hemen oyna:** https://alperengl23.github.io/acik-arttirma/
-- 61 kategori, 1.830 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
-- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (15 kategori, 450 ipucu). İpuçlarının çoğu ters köşe: kulağa büyük gelen bir ipucunun altından zayıf bir ürün çıkabilir, bazıları da gerçekten yıldızı anlatır, yani teklif verirken ne aldığını bilemezsin
+- 60 kategori, 1.800 ürün, her oyunda dengeli 10 ürün (her güçlü ürünün denk bir rakibi de gelir)
+- **Gizli Kart modu:** Ürünün adı yerine bir ipucu görürsün, ürün satılınca kart döner (14 kategori, 420 ipucu). İpuçlarının çoğu ters köşe: kulağa büyük gelen bir ipucunun altından zayıf bir ürün çıkabilir, bazıları da gerçekten yıldızı anlatır, yani teklif verirken ne aldığını bilemezsin
 - Yaklaşık 1.030 üründe serbest lisanslı (Wikimedia Commons) fotoğraf
 - Kart açılma ve dönme animasyonları, tokmak, "bir, iki, üç" geri sayımı ve konfeti
-- Telefonda karşılıklı, bilgisayarda yan yana düzen
+- Telefon dikken karşılıklı, yan çevrilince ya da bilgisayarda yan yana düzen
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
 - Tek dosyalık HTML/CSS/JavaScript, hiçbir kütüphane kullanılmadan
