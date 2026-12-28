@@ -4,6 +4,8 @@
 
     <!-- Teklif verince kısa titreşim için -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Sadece uzaktan oyun (iki telefon, davet kodu) için; tek telefonda oyun internetsiz çalışır -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"

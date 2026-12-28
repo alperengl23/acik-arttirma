@@ -4,7 +4,7 @@
 
 **▶ Play in the browser:** https://alperengl23.github.io/acik-arttirma/ (no install, no account)
 
-The game is in Turkish. It runs as a web page and as an Android app (offline, from the same code).
+The game is in Turkish. It runs as a web page and as an Android app from the same code, on one shared phone or on two phones with an invite code.
 
 | Categories | Bidding | Sold | Results |
 |---|---|---|---|
@@ -40,7 +40,8 @@ When the game ends, both teams can be shared as a single image:
 - **Photos:** about 1,030 items in 44 categories (people, food, places, animals, cars...) are shown with a freely licensed photo from Wikimedia Commons in a round frame; footballers in *World stars* also get an SVG jersey badge in their national colours. Every photo was checked by hand, and credits are listed in the game under "Fotoğraf kaynakları" and in [`img/CREDITS.md`](img/CREDITS.md). TV series, films, cartoon characters, games and apps have no photos because their artwork is copyrighted.
 - **Auction atmosphere:** cards slide in and flip, a gavel comes down on every sale, a "one, two, three" countdown runs on timed games, and confetti closes the game. Sounds are generated with the Web Audio API, so the game ships no audio files.
 - **One phone, two players:** the top half of the screen is rotated 180° for the player across the table. On desktop, or when a phone or tablet is turned sideways, the halves sit side by side.
-- **Ad-free and offline:** no ads, no accounts, no data collection. Every launch starts fresh on the main menu with empty name fields; only the sound setting is remembered.
+- **Remote play with an invite code:** two phones stay in sync through Firebase Realtime Database, used directly over its REST and streaming API (no SDK, no custom server). A room stores the setup and a numbered, write-once move list; both phones replay the same moves, so a player who loses connection simply re-reads the list and continues. Access rules are in [`firebase/kurallar.json`](firebase/kurallar.json).
+- **Ad-free:** no ads, no accounts, no tracking. Single-phone play works offline. Every launch starts fresh on the main menu with empty name fields; only the sound setting is remembered.
 - **Shareable result card:** one tap draws both teams, the category and its question on a 1080×1350 image and opens the phone's share menu (WhatsApp, Instagram...). On a computer the image is downloaded instead.
 - **AI judge:** the results screen copies a ready-made judging prompt to paste into Claude. The [claude.ai variant](variants/claude-artifact.html) runs the judge inside the page.
 
@@ -97,7 +98,8 @@ The game collects no personal data: no accounts, ads, analytics or network reque
 - Oyun sonunda iki takımı tek görselde paylaşma (WhatsApp, Instagram...)
 - Kart açılma ve dönme animasyonları, tokmak, "bir, iki, üç" geri sayımı ve konfeti
 - Telefon dikken karşılıklı, yan çevrilince ya da bilgisayarda yan yana düzen
-- Reklam yok, hesap yok, veri toplanmaz
+- Davet koduyla iki telefondan uzaktan oyun; internet kopunca kaldığı yerden devam eder
+- Reklam yok, hesap yok; tek telefonda internetsiz çalışır
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
 - Tek dosyalık HTML/CSS/JavaScript, hiçbir kütüphane kullanılmadan
 - Hiçbir kişisel veri toplanmaz: [gizlilik politikası](https://alperengl23.github.io/acik-arttirma/privacy.html)

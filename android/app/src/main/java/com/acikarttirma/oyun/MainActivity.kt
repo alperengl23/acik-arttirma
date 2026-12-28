@@ -29,7 +29,7 @@ import java.io.File
 /**
  * Oyunun tamamı assets/index.html içinde (AcikArttirma/telefon/index.html'in kopyası).
  * Bu ekran onu tam ekran bir WebView'da açar ve oyuna küçük bir köprü verir:
- * panoya kopyalama, titreşim, sonuç kartını paylaşma ve geri tuşu.
+ * panoya kopyalama, titreşim, sonuç kartını ve oyun davetini paylaşma, geri tuşu.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -101,6 +101,21 @@ class MainActivity : AppCompatActivity() {
         fun copy(text: String) {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("Hakem sorusu", text))
+        }
+
+        /** Uzaktan oyun daveti: telefonun paylaşım menüsünü yazıyla açar. */
+        @JavascriptInterface
+        fun shareText(text: String) {
+            val activity = context as? Activity ?: return
+            activity.runOnUiThread {
+                runCatching {
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    }
+                    activity.startActivity(Intent.createChooser(send, "Daveti gönder"))
+                }
+            }
         }
 
         /** Sonuç kartı: oyun PNG'yi base64 olarak verir, telefonun paylaşım menüsü açılır (WebView kendisi paylaşamaz). */
