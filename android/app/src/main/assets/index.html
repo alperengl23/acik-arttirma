@@ -348,6 +348,17 @@ a.link{color:var(--teal)}
 .half.tight .acts .btn{height:38px}
 .half.tight .result{gap:5px;padding:6px 10px}
 .half.tight .result .btn{height:40px}
+/* Sonraki ürün: iki silüet, ikisi de hazır olunca geçilir */
+.ready{display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%}
+.ready .btn{min-width:0;flex:0 1 200px;width:200px}
+.who{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);opacity:.45;transition:opacity .2s,color .2s}
+.who svg{width:34px;height:34px;overflow:visible;fill:currentColor}
+.who i{font-style:normal;font-size:11px;font-weight:700;line-height:1.1}
+.who.ok{opacity:1;color:var(--teal)}
+.who .tb{fill:var(--teal);stroke:var(--bg);stroke-width:2}
+.who .tk{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.half.tight .who svg{width:26px;height:26px}
+@media (max-width:360px){.ready{gap:8px}}
 /* Uzaktan oyun: üstte rakibin özeti, altta kendi tarafın */
 .duel.online{grid-template-rows:auto auto minmax(0,1fr)}
 .duel.online .mid{grid-template-columns:1fr auto}
@@ -371,6 +382,23 @@ a.link{color:var(--teal)}
   .opp{grid-column:3;grid-row:1;padding:26px 28px;gap:14px}
 }
 @media (min-width:480px) and (orientation:landscape) and (max-height:560px){.opp{padding:8px max(12px, var(--sar)) 8px 12px;gap:5px}}
+/* Kategorinin sorusu: kazananı o belirlediği için her yerde aynı sarı etiketle öne çıkar */
+.q,.q-big,.qstrip,.iq{color:#FFD88A;font-weight:800;overflow-wrap:anywhere}
+.q i,.q-big i,.qstrip i{display:inline-block;font-style:normal;font-weight:900;font-size:.72em;letter-spacing:.06em;line-height:1;padding:.32em .5em;margin-right:.55em;border-radius:.45em;background:var(--sun);color:var(--brass-ink);vertical-align:.1em}
+.q{font-size:max(9px, calc(var(--k,1)*15.5px));line-height:1.25}
+.q-big{font-size:20px;line-height:1.3}
+.cat .cq{font-size:14.5px;line-height:1.3;font-weight:600;color:#F3DDB4}
+.cat.on .cq{font-size:16px;font-weight:800;color:#FFD88A}
+.qstrip{font-size:16px;line-height:1.3;padding:10px 12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(255,194,75,.45);background:#2C1A35}
+.result.intro{background:var(--bg);gap:calc(var(--k,1)*12px)}
+.intro .icat{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;color:var(--teal);font-size:max(9px, calc(var(--k,1)*18px))}
+.intro .iq{font-size:max(12px, calc(var(--k,1)*25px));line-height:1.2;max-width:22em}
+.page:has(~ .bottom-bar .qstrip){padding-bottom:calc(210px + var(--sab))}
+.codein{text-transform:uppercase;letter-spacing:.12em}
+.codein::placeholder{text-transform:none;letter-spacing:0}
+@media (min-width:480px) and (orientation:landscape) and (max-height:560px){.q{font-size:max(9px, calc(var(--k,1)*13px))}.intro .iq{font-size:max(12px, calc(var(--k,1)*20px))}}
+@media (prefers-reduced-motion: no-preference){.intro.yeni .iq{animation:soruGel .45s cubic-bezier(.2,1.4,.4,1) both}}
+@keyframes soruGel{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -589,7 +617,7 @@ const DEFAULT = () => ({
   phase:"setup",
   settings:{budget:20,start:1,slots:SLOTS,timer:0,sound:true},
   mode:"klasik", gameMode:"klasik",
-  names:["",""], where:"yerel", onlineName:"",
+  names:["",""], where:"yerel", onlineName:"", onlineTab:"kur",
   choice:SURPRISE, category:"", played:[],
   players:[], items:[], lot:0, cur:null, log:[]
 });
@@ -691,7 +719,7 @@ function startGame(){
   const items = pickBalanced(PRESETS[cat], st.slots*2);
   setupError = ""; copyState = ""; shareState = "";
   S.players = names.map((name,i) => ({id:i+1, name, balance:st.budget, won:[]}));
-  S.items = items; S.lot = 0; S.log = []; S.phase = "duel";
+  S.items = items; S.lot = 0; S.log = []; S.phase = "duel"; S.intro = {};
   newLot(); save(); render();
 }
 function newLot(){
@@ -728,7 +756,7 @@ function soloPick(pid, take, byTimeout){
 }
 function raise(pid, step){
   const c = S.cur;
-  if(S.phase !== "duel" || c.result || c.turn !== pid) return;
+  if(S.phase !== "duel" || S.intro || c.result || c.turn !== pid) return;
   if(c.solo) return soloPick(pid, true);
   const p = player(pid), amount = amountFor(step);
   if(amount > maxBid(p)) return;
@@ -738,7 +766,7 @@ function raise(pid, step){
 }
 function fold(pid, byTimeout){
   const c = S.cur;
-  if(S.phase !== "duel" || c.result || c.turn !== pid) return;
+  if(S.phase !== "duel" || S.intro || c.result || c.turn !== pid) return;
   if(c.solo){ return soloPick(pid, false, byTimeout); }   // süre dolarsa bırakmış sayılır
   // Açılışta bırakılamaz; süre dolduysa en düşük tutarla açılmış sayılır
   if(c.holder == null){ if(byTimeout) raise(pid, S.settings.start); return; }
@@ -760,6 +788,14 @@ function undo(){
   c.turn = last.pid;
   armTimer(); save(); render();
 }
+const readyOf = pid => !!((S.intro || S.cur.ready || {})[pid] || (ON && ON.pending && ON.pending.a === "n" && ON.me === pid));
+function setReady(pid){   // soru tanıtımı ve sonraki ürün: iki oyuncu da hazır olunca geçilir
+  const c = S.cur; if(S.phase !== "duel" || !c || !(S.intro || c.result)) return;
+  const r = S.intro || (c.ready = c.ready || {}); if(r[pid]) return;
+  r[pid] = true;
+  if(r[1] && r[2]){ if(!S.intro) return nextLot(); S.intro = null; armTimer(); buzz(40); save(); render(); return; }
+  blip(); buzz(25); save(); render();
+}
 function nextLot(){
   if(!S.cur || !S.cur.result) return;
   if(gameOver()){ S.phase = "end"; S.cur = null; }
@@ -774,7 +810,7 @@ function ensureTick(){ stopTick(); if(S.phase === "duel" && S.settings.timer > 0
 let lastSec = 0;
 function updateTimer(){
   const c = S.cur, bar = $("#tbar"); if(!c || !bar) return;
-  if(c.result || (sheet && !ON)){ return; }
+  if(S.intro || c.result || (sheet && !ON)){ return; }
   const total = S.settings.timer*1000, left = Math.max(0, c.deadline - Date.now());
   bar.firstElementChild.style.transform = `scaleX(${left/total})`;
   bar.classList.toggle("low", left <= 3000);
@@ -821,7 +857,7 @@ function render(){
   if(S.phase === "setup"){ stopTick(); app.innerHTML = viewSetup(); bindSetup(); }
   else if(S.phase === "lobby"){ stopTick(); app.innerHTML = viewLobby(); bindLobby(); }
   else if(S.phase === "duel"){
-    animDeal = dealtLot !== S.lot;                                   // yeni ürün: kart masaya gelir
+    animDeal = !S.intro && dealtLot !== S.lot;                                   // yeni ürün: kart masaya gelir
     animResult = !!(S.cur && S.cur.result) && resultLot !== S.lot;   // satış anı: tokmak, gizli kart döner
     if(ON){ app.innerHTML = viewOnlineDuel(); bindOnlineDuel(); } else { app.innerHTML = viewDuel(); bindDuel(); } ensureTick(); fitHalves();
     if(animDeal){ dealtLot = S.lot; swoosh(); }
@@ -832,7 +868,7 @@ function render(){
 
 function viewSetup(){
   const st = S.settings;
-  const online = !!ONLINE_DB && S.where === "online";
+  const online = !!ONLINE_DB && S.where === "online", joining = online && S.onlineTab === "katil";
   return `<div class="page">
     <div class="brand"><svg width="46" height="46" viewBox="0 0 40 40" aria-hidden="true">
       <defs><linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24B"/><stop offset=".55" stop-color="#FF7A45"/><stop offset="1" stop-color="#FF3D8B"/></linearGradient>
@@ -841,7 +877,7 @@ function viewSetup(){
       <rect y="23" width="40" height="1.6" fill="#130A22"/><rect y="27.5" width="40" height="2.2" fill="#130A22"/><rect y="32.5" width="40" height="3" fill="#130A22"/></g></svg>
       <div><h1>Açık Arttırma</h1><div class="tagline">1 TL'den başla, kadronu kur</div><div class="promise">Reklam yok · Hesap yok · ${ONLINE_DB ? "Yan yana ya da uzaktan" : "Tek telefonda 2 kişi"}</div></div></div>
     ${ONLINE_DB ? viewWhere() : ""}${online ? viewOnlineCard() : ""}
-    ${online && invited ? "" : `<div class="card">
+    ${joining ? "" : `<div class="card">
       ${online ? `<h2>Oda ayarları</h2>` : `<h2>Rakipler</h2>
       <div class="vs">
         <input class="input" id="name1" value="${esc(S.names[0])}" placeholder="Oyuncu 1" maxlength="16" aria-label="1. oyuncunun adı">
@@ -894,21 +930,22 @@ function viewSetup(){
           const tile = `<button class="gtile ${open?"open":""} ${has?"has":""}" data-group="${esc(g)}" aria-expanded="${open}">
             <span class="gicon" aria-hidden="true">${GROUP_ICONS[g] || ""}</span><b>${esc(g)}</b>
             <span class="gcount">${keys.length} kategori${has ? " · seçili" : ""}</span></button>`;
-          const panel = open ? `<div class="gpanel">${keys.map(k => `<button class="cat ${S.choice===k?"on":""}" data-cat="${esc(k)}" aria-pressed="${S.choice===k}"><b>${esc(k)}</b><span>${esc(questionOf(k))}</span>${S.played.includes(k) ? `<span class="played">oynandı</span>` : ""}</button>`).join("")}</div>` : "";
+          const panel = open ? `<div class="gpanel">${keys.map(k => `<button class="cat ${S.choice===k?"on":""}" data-cat="${esc(k)}" aria-pressed="${S.choice===k}"><b>${esc(k)}</b><span class="cq">${esc(questionOf(k))}</span>${S.played.includes(k) ? `<span class="played">oynandı</span>` : ""}</button>`).join("")}</div>` : "";
           return tile + panel;
         }).join("")}
       </div>
     </div>`}
   </div>
   <div class="bottom-bar">
+    ${S.choice === SURPRISE || joining ? "" : `<div class="qstrip"><i>SORU</i>${esc(questionOf(S.choice))}</div>`}
     ${setupError || onlineErr ? `<div class="error" role="alert">${esc(setupError || onlineErr)}</div>` : ""}
-    ${online ? (onlineBusy ? `<button class="btn primary wide" disabled>${esc(onlineBusy)}…</button>` : invited ? "" : `<button class="btn primary wide" id="roomBtn">Oda kur${S.choice === SURPRISE ? ": sürpriz kategori" : `: ${esc(S.choice)}`}</button>`) : `<button class="btn primary wide" id="startBtn">${S.mode === "gizli" ? "🃏 " : ""}${S.choice===SURPRISE ? "Sürpriz kategoriyle başla" : `Başla: ${esc(S.choice)}`}</button>`}
+    ${online ? (joining ? "" : onlineBusy ? `<button class="btn primary wide" disabled>${esc(onlineBusy)}…</button>` : `<button class="btn primary wide" id="roomBtn">Oda kur${S.choice === SURPRISE ? ": sürpriz kategori" : `: ${esc(S.choice)}`}</button>`) : `<button class="btn primary wide" id="startBtn">${S.mode === "gizli" ? "🃏 " : ""}${S.choice===SURPRISE ? "Sürpriz kategoriyle başla" : `Başla: ${esc(S.choice)}`}</button>`}
   </div>`;
 }
 function bindSetup(){
   bindOnline();
   if($("#roomBtn")) $("#roomBtn").onclick = createRoom;
-  if(S.where === "online" && invited) return;
+  if(S.where === "online" && S.onlineTab === "katil") return;
   if($("#name1")) $("#name1").oninput = e => { S.names[0] = e.target.value; save(); };
   if($("#name2")) $("#name2").oninput = e => { S.names[1] = e.target.value; save(); };
   $("#budget").oninput = e => { S.settings.budget = Math.floor(+e.target.value); save(); };
@@ -930,13 +967,18 @@ function bindSetup(){
   if($("#startBtn")) $("#startBtn").onclick = startGame;
 }
 
+/* Hazır göstergesi: silik silüet = bekleniyor, parlak ve tikli = hazır */
+function who(pid, label){
+  const ok = readyOf(pid);
+  return `<span class="who ${ok ? "ok" : ""}" role="img" aria-label="${label}: ${ok ? "hazır" : "henüz hazır değil"}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6.5"/><path d="M3.5 30c0-7.5 5.4-11.5 12.5-11.5S28.5 22.5 28.5 30z"/>${ok ? `<circle class="tb" cx="25" cy="8" r="7"/><path class="tk" d="M21.7 8.2l2.3 2.3 4.3-4.600"/>` : ""}</svg><i>${label}</i></span>`;
+}
 function viewHalf(p, top){
   const c = S.cur, me = p.id, opp = player(other(me)), item = S.items[S.lot];
-  const active = !c.result && c.turn === me, full = empty(p) <= 0, broke = !full && p.balance < S.settings.start;
+  const active = !S.intro && !c.result && c.turn === me, full = empty(p) <= 0, broke = !full && p.balance < S.settings.start;
   const hidden = S.gameMode === "gizli" && !c.result;   // gizli kart satılana kadar ipucu gösterilir
   const kit = kitOf(S.category, item);
   const art = hidden ? "" : artOf(S.category, item), artSm = c.result && S.gameMode === "gizli" ? artOf(S.category, item, true) : "";
-  let tag = full ? `<span class="tag done">SLOTLAR DOLU</span>` : active ? `<span class="tag turn">SIRA SENDE</span>` : broke ? `<span class="tag done">PARA BİTTİ</span>` : c.result ? "" : `<span class="tag wait">bekle</span>`;
+  let tag = full ? `<span class="tag done">SLOTLAR DOLU</span>` : active ? `<span class="tag turn">SIRA SENDE</span>` : broke ? `<span class="tag done">PARA BİTTİ</span>` : c.result || S.intro ? "" : `<span class="tag wait">bekle</span>`;
   let status;
   if(c.solo) status = c.solo === me
       ? (canGive(me) ? `Kalan ürünler para ödenmeden dağıtılıyor: <b>al</b> ya da <b>bırak</b>, bırakırsan ${esc(opp.name)} alır.` : `${esc(opp.name)} oyuncusunun slotları dolu: kalan ürünleri <b>sen alıyorsun</b>.`)
@@ -968,7 +1010,10 @@ function viewHalf(p, top){
   }
 
   let result = "";
-  if(c.result){
+  if(S.intro){
+    result = `<div class="result intro ${S.intro[1] || S.intro[2] ? "" : "yeni"}"><div class="icat">${esc(S.category)}</div><div class="iq">${esc(questionOf(S.category))}</div><div class="sub">Takımını bu soruya göre kur, kazananı bu soru belirleyecek.</div>
+      <div class="ready">${who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : "Hazırım, başla"}</button>${who(opp.id, "Rakip")}</div></div>`;
+  }else if(c.result){
     const r = c.result, last = gameOver();
     let stamp, sub = "";
     if(r.given && r.pid === me){ stamp = `<div class="stamp win"><b>BEDAVA</b><span>${esc(item)} · 0 TL</span></div>`; sub = `${esc(opp.name)} ${r.timeout ? "süreyi doldurdu" : "bıraktı"}, slotuna eklendi.`; }
@@ -979,15 +1024,16 @@ function viewHalf(p, top){
     const gavel = r.sold ? `<svg class="gavel ${animResult?"slam":""}" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="14" y="12" width="36" height="16" rx="3" fill="#FFF3EA"/><rect x="18" y="12" width="4" height="16" fill="#FF4F93"/><rect x="42" y="12" width="4" height="16" fill="#FF4F93"/><rect x="29" y="28" width="6" height="30" rx="3" fill="#FFF3EA"/></g></svg>` : "";
     const reveal = S.gameMode === "gizli" ? `<div class="reveal ${animResult?"flipin":""}"><small>${esc(clueOf(S.category, item))}</small>${artSm ? `<div class="kitrow">${artSm}<b>${esc(item)}</b></div>` : `<b>${esc(item)}</b>`}</div>` : "";
     result = `<div class="result ${animResult?"anim":""}">${reveal}<div class="hit">${gavel}${stamp}</div>${sub ? `<div class="sub">${sub}</div>` : ""}
-      <button class="btn primary" data-next>${last ? "Sonuçları gör" : "Sonraki ürün"}</button></div>`;
+      <div class="ready">${last && ON ? "" : who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : last ? "Sonuçları gör" : "Sonraki ürün"}</button>${last && ON ? "" : who(opp.id, "Rakip")}</div></div>`;
   }
 
   return `<section class="half ${top?"top":""} ${active?"active":""}">
     <div class="half-head"><span class="pname">${esc(p.name)}</span>${tag}</div>
+    <div class="q"><i>SORU</i>${esc(questionOf(S.category))}</div>
     <div class="item-row">
       ${hidden
-        ? `<div class="item gcard ${animDeal?"dealin":""}"><div class="q">${esc(questionOf(S.category))}</div><span class="clue-tag">🃏 GİZLİ KART</span><div class="clue">${esc(clueOf(S.category, item))}</div></div>`
-        : `<div class="item ${animDeal?"dealin":""} ${animResult && S.gameMode==="gizli" ? "flipin" : ""}"><div class="q">${esc(questionOf(S.category))}</div>${art ? `<div class="kitrow">${art}<div class="kittxt"><div class="iname">${esc(item)}</div>${kit ? `<span class="kitc">${esc(kit.n)}</span>` : ""}</div></div>` : `<div class="iname">${esc(item)}</div>`}</div>`}
+        ? `<div class="item gcard ${animDeal?"dealin":""}"><span class="clue-tag">🃏 GİZLİ KART</span><div class="clue">${esc(clueOf(S.category, item))}</div></div>`
+        : `<div class="item ${animDeal?"dealin":""} ${animResult && S.gameMode==="gizli" ? "flipin" : ""}">${art ? `<div class="kitrow">${art}<div class="kittxt"><div class="iname">${esc(item)}</div>${kit ? `<span class="kitc">${esc(kit.n)}</span>` : ""}</div></div>` : `<div class="iname">${esc(item)}</div>`}</div>`}
       <div class="price">${c.price}<small>TL</small></div>
     </div>
     <div class="status">${status}</div>
@@ -1020,7 +1066,7 @@ function viewDuel(){
 function bindDuel(){
   document.querySelectorAll("[data-raise]").forEach(b => b.onclick = () => raise(+b.dataset.raise, +b.dataset.step));
   document.querySelectorAll("[data-fold]").forEach(b => b.onclick = () => fold(+b.dataset.fold));
-  document.querySelectorAll("[data-next]").forEach(b => b.onclick = nextLot);
+  document.querySelectorAll("[data-next]").forEach(b => b.onclick = () => setReady(+b.dataset.next));
   $("#undoBtn").onclick = undo;
   $("#menuBtn").onclick = openMenu;
   const bg = $("#sheetBg");
@@ -1182,7 +1228,7 @@ const ONLINE_DB = (() => {
   return t && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(t) ? t : ONLINE_URL;   // sadece bilgisayarda deneme için
 })();
 const ONLINE_KEY = "acik-arttirma-online-v1", CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", DAY = 86400000;
-let revealMs = 2500, ON = null, replaying = false, onlineBusy = "", onlineErr = "", joinCode = "", invited = false, inviteMsg = "";
+let ON = null, replaying = false, onlineBusy = "", onlineErr = "", joinCode = "", invited = false, inviteMsg = "";
 const roomUrl = (code, path = "") => `${ONLINE_DB}/rooms/${code}${path}.json`;
 async function api(method, url, body){   // {ok, denied, data}; internet yoksa hata fırlatır
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 9000);
@@ -1319,12 +1365,11 @@ function syncRoom(){
     replaying = behind > 6 || (behind > 0 && !ON.applied && !ON.live);   // geri dönüşte eski hamleler sessizce uygulanır
     ON.live = true;
     while(r.moves && r.moves[ON.applied]){
-      const m = r.moves[ON.applied], left = (ON.resAt || 0) + revealMs - Date.now();
-      if(m.a === "n" && +m.p !== ON.me && !replaying && !ON.skip && left > 0){ clearTimeout(ON.later); ON.later = setTimeout(() => { if(ON) syncRoom(); }, left); break; }   // rakip hemen geçse de sonucu görecek kadar bekle
-      ON.applied++; ON.skip = false;
+      const m = r.moves[ON.applied];
+      ON.applied++;
       if(+m.p !== ON.me && !replaying){ ON.oppGone = false; ON.oppAt = Date.now(); }   // hamle yapan rakip çevrimiçidir
       if(ON.pending && ON.pending.n < ON.applied) ON.pending = null;
-      applyMove(m); dirty = true; if(S.cur && S.cur.result && m.a !== "n") ON.resAt = Date.now();
+      applyMove(m); dirty = true;
     }
     if(replaying){ replaying = false; dealtLot = S.lot; if(S.cur && S.cur.result) resultLot = S.lot; dirty = true; }
   }
@@ -1340,16 +1385,17 @@ function startOnline(){
   CLUES[m.cat] = {...(CLUES[m.cat] || {}), ...Object.fromEntries(m.items.map(i => [i.n, i.c]))};
   Object.assign(S.settings, {start: 1, slots: SLOTS, timer: m.timer, budget: m.budget});
   S.players = [h, g].map((name, i) => ({id: i + 1, name, balance: m.budget, won: []}));
-  S.items = m.items.map(i => i.n); S.lot = 0; S.log = []; S.phase = "duel"; S.confettiShown = false; dealtLot = -1; resultLot = -1; copyState = shareState = ""; sheet = null;
+  S.items = m.items.map(i => i.n); S.lot = 0; S.log = []; S.phase = "duel"; S.intro = {}; S.confettiShown = false; dealtLot = -1; resultLot = -1; copyState = shareState = ""; sheet = null;
   newLot(); if(!replaying) buzz(60);
 }
 function applyMove(m){
   const p = +m.p === 1 ? 1 : 2, a = String(m.a);
-  if(a[0] === "r") raise(p, +a[1]); else if(a === "f") fold(p); else if(a === "t") fold(p, true); else if(a === "n") nextLot();
+  if(a[0] === "r") raise(p, +a[1]); else if(a === "f") fold(p); else if(a === "t") fold(p, true); else if(a === "n") setReady(p);
 }
 async function sendMove(a){
   const me = ON; if(!me || me.pending || S.phase !== "duel") return;
-  if(((me.room.moves || {})[me.applied])){ me.skip = true; return syncRoom(); }   // rakip zaten geçmiş, beklemeden ilerle
+  const at = () => S.intro ? "soru" : S.lot, here = at(), waiting = () => ON === me && S.phase === "duel" && at() === here && (S.intro || S.cur.result) && !readyOf(me.me);
+  if(a === "n"){ if(!waiting()) return; if(!S.intro && gameOver()) return nextLot(); }   // son üründe beklenecek bir şey yok, herkes sonuca kendisi geçer
   const n = me.applied, mv = {p: me.me, a}; me.pending = {n, a}; render();
   for(let k = 0; ON === me && me.pending && me.pending.n === n; k++){
     try{
@@ -1357,9 +1403,10 @@ async function sendMove(a){
       if(ON !== me) return;
       if(r.ok) setAt(me, "/moves/" + n, mv);
       else { const g = await api("GET", roomUrl(me.code)); if(ON !== me) return; me.room = g.data; if(me.pending && !((g.data || {}).moves || {})[n]) me.pending = null; }   // o numara dolmuş: sunucudaki hâli al
-      return syncRoom();
+      syncRoom(); break;
     }catch(e){ if(ON === me) setNet(false); await wait(Math.min(1000 + k * 700, 4000)); }
   }
+  if(a === "n" && waiting() && !me.pending) return sendMove("n");   // ikisi aynı anda "hazırım" dedi, numarayı rakip aldı: sıradaki numaraya yaz
 }
 function leaveRoom(silent){
   const o = ON; if(!o) return;
@@ -1401,23 +1448,26 @@ function viewWhere(){
     <button class="mode ${o ? "on" : ""}" data-where="online" aria-pressed="${o}"><span class="micon" aria-hidden="true">🌍</span><b>Uzaktan</b><span>İki telefon, davet koduyla</span></button></div></div>`;
 }
 function viewOnlineCard(){
-  const s = session();
+  const s = session(), join = S.onlineTab === "katil";
   return `${s ? `<div class="card"><h2>Yarım kalan oyun</h2><span class="hint">Uzaktan oynadığın bir oyun açık kalmış. Kaldığın yerden devam edebilirsin.</span>
       <button class="btn primary wide" id="resumeBtn">Oyuna dön</button></div>` : ""}
-    <div class="card"><h2>${invited ? "Düelloya çağrıldın" : "Davet kodun mu var?"}</h2>
+    <div class="card" id="onCard"><h2>${invited ? "Düelloya çağrıldın" : "Ne yapmak istiyorsun?"}</h2>
+      <div class="modes">
+        <button class="mode ${join ? "" : "on"}" data-otab="kur" aria-pressed="${!join}"><span class="micon" aria-hidden="true">🏠</span><b>Oda kur</b><span>Kategoriyi sen seç, kodu arkadaşına yolla</span></button>
+        <button class="mode ${join ? "on" : ""}" data-otab="katil" aria-pressed="${join}"><span class="micon" aria-hidden="true">🔑</span><b>Odaya katıl</b><span>Arkadaşın sana kod yolladıysa</span></button></div>
       <div class="field"><label for="oname">Adın</label><input class="input" id="oname" value="${esc(S.onlineName || "")}" placeholder="Rakibin bu adı görecek" maxlength="16" autocomplete="off"></div>
-      <div class="field"><label for="ocode">Davet kodu</label><div class="codebox"><input class="input mono" id="ocode" value="${esc(joinCode)}" placeholder="Örn. K7M4QP" autocapitalize="characters" autocomplete="off" spellcheck="false">
-        <button class="btn primary" id="joinBtn" ${onlineBusy ? "disabled" : ""}>Katıl</button></div></div>
-      ${invited ? `<button class="btn wide" id="ownBtn">Kendi odamı kurmak istiyorum</button>` : `<span class="hint">Kodun yoksa adını yaz, aşağıdan mod ve kategori seç, sonra <b>Oda kur</b>. Çıkan daveti arkadaşına yolla: uygulaması yoksa bağlantıyla tarayıcıdan da oynar.</span>`}
+      ${join ? `<div class="field"><label for="ocode">Davet kodu</label><input class="input mono codein" id="ocode" value="${esc(joinCode)}" placeholder="Örn. K7M4QP" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+      <button class="btn primary wide" id="joinBtn" ${onlineBusy ? "disabled" : ""}>${onlineBusy ? esc(onlineBusy) + "…" : "Odaya katıl"}</button>` : `<span class="hint">Aşağıdan mod ve kategori seç, sonra en alttaki <b>Oda kur</b> düğmesine bas. Arkadaşının uygulaması yoksa bağlantıyla tarayıcıdan da oynar.</span>`}
     </div>`;
 }
+const toOnlineCard = () => { const e = $("#onCard"); if(e) e.scrollIntoView({block: "start", behavior: "smooth"}); };   // seçim küçük ekranda alttaki düğmenin arkasında kalmasın
 function bindOnline(){
-  document.querySelectorAll("[data-where]").forEach(b => b.onclick = () => { S.where = b.dataset.where; onlineErr = setupError = ""; const y = $(".page").scrollTop; render(); $(".page").scrollTop = y; });
+  document.querySelectorAll("[data-where]").forEach(b => b.onclick = () => { S.where = b.dataset.where; onlineErr = setupError = ""; const y = $(".page").scrollTop; render(); $(".page").scrollTop = y; toOnlineCard(); });
   if($("#oname")) $("#oname").oninput = e => { S.onlineName = e.target.value; };
   if($("#ocode")) $("#ocode").oninput = e => { joinCode = e.target.value; const c = cleanCode(joinCode); if(joinCode.length > 6 || /[a-z]/.test(joinCode)){ joinCode = c; e.target.value = c; } };
   if($("#joinBtn")) $("#joinBtn").onclick = joinRoom;
   if($("#resumeBtn")) $("#resumeBtn").onclick = resumeRoom;
-  if($("#ownBtn")) $("#ownBtn").onclick = () => { invited = false; joinCode = ""; onlineErr = ""; render(); };
+  document.querySelectorAll("[data-otab]").forEach(b => b.onclick = () => { S.onlineTab = b.dataset.otab; if(S.onlineTab === "kur") invited = false; onlineErr = setupError = ""; save(); const y = $(".page").scrollTop; render(); $(".page").scrollTop = y; toOnlineCard(); });
 }
 function viewLobby(){
   const m = (ON.room || {}).meta || {};
@@ -1428,13 +1478,13 @@ function viewLobby(){
       ${inviteMsg ? `<div class="copied" role="status">${esc(inviteMsg)}</div>` : ""}
       <span class="hint">Arkadaşın bağlantıya dokununca ya da uygulamada bu kodu yazınca oyun iki telefonda birden başlar.</span></div>
     <div class="card"><div class="waiting"><i></i><span>Rakibin bekleniyor…</span></div>
-      <span class="hint">${m.mode === "gizli" ? "Gizli Kart" : "Klasik"} · ${m.surprise ? "Sürpriz kategori" : esc(m.cat || "")} · ${m.budget || S.settings.budget} TL · ${m.timer ? m.timer + " saniye" : "süre yok"}</span></div>
+      <span class="hint">${m.mode === "gizli" ? "Gizli Kart" : "Klasik"} · ${m.surprise ? "Sürpriz kategori" : esc(m.cat || "")} · ${m.budget || S.settings.budget} TL · ${m.timer ? m.timer + " saniye" : "süre yok"}</span>${m.q && !m.surprise ? `<div class="q-big"><i>SORU</i>${esc(m.q)}</div>` : ""}</div>
       </div>
   <div class="bottom-bar"><button class="btn wide" id="cancelBtn">Odayı kapat</button></div>`;
 }
 function bindLobby(){ $("#inviteBtn").onclick = invite; $("#cancelBtn").onclick = () => { leaveRoom(); render(); }; }
 function viewOnlineDuel(){
-  const c = S.cur, opp = player(other(ON.me)), turn = !c.result && c.turn === opp.id, left = (ON.room.left || {})[opp.id];
+  const c = S.cur, opp = player(other(ON.me)), turn = !S.intro && !c.result && c.turn === opp.id, left = (ON.room.left || {})[opp.id];
   const tag = empty(opp) <= 0 ? `<span class="tag done">SLOTLAR DOLU</span>` : turn ? `<span class="tag turn">DÜŞÜNÜYOR</span>` : opp.balance < S.settings.start ? `<span class="tag done">PARA BİTTİ</span>` : "";
   return `<div class="duel online ${ON.pending ? "sending" : ""}">
     <section class="opp ${turn ? "active" : ""}">
@@ -1447,7 +1497,7 @@ function viewOnlineDuel(){
         ${S.settings.timer > 0 ? `<div class="tbar" id="tbar"><i></i></div>` : ""}</div><button class="btn" id="menuBtn">Menü</button></div>
     ${viewHalf(player(ON.me), false)}
   </div>
-  ${left ? `<div class="sheet-bg"><div class="sheet"><h3>${esc(opp.name)} oyundan ayrıldı</h3><span class="hint">Bu oyun burada bitti. Yeni bir oda kurup tekrar davet edebilirsin.</span>
+  ${left && !(c.result && gameOver()) ? `<div class="sheet-bg"><div class="sheet"><h3>${esc(opp.name)} oyundan ayrıldı</h3><span class="hint">Bu oyun burada bitti. Yeni bir oda kurup tekrar davet edebilirsin.</span>
       <button class="btn primary wide" data-osheet="quit">Ana ekrana dön</button></div></div>`
   : sheet === "menu" ? `<div class="sheet-bg" id="sheetBg"><div class="sheet"><h3>Menü</h3><span class="hint">Uzaktan oyunda oyun durmaz, süre işlemeye devam eder.</span>
       <button class="btn primary wide" data-osheet="resume">Oyuna dön</button><button class="btn danger wide" data-osheet="quit">Oyundan ayrıl</button></div></div>` : ""}`;
@@ -1474,7 +1524,7 @@ function viewEnd(){
   const spend = p => p.won.reduce((s,w) => s + w.price, 0);
   return `<div class="page">
     <div class="res-head"><div class="label">${S.gameMode === "gizli" ? "🃏 Gizli Kart · " : ""}${esc(S.category)} · ${esc(S.players[0].name)} vs ${esc(S.players[1].name)}</div><h2>Açık arttırma bitti</h2></div>
-    <div class="q-big">${esc(questionOf(S.category))}</div>
+    <div class="q-big"><i>SORU</i>${esc(questionOf(S.category))}</div>
     ${S.players.map(p => `<div class="card res">
       <div class="res-top"><h3>${esc(p.name)}</h3><span class="hint mono">${tl(spend(p))} harcadı</span></div>
       <ul>${Array.from({length:SLOTS}, (_,i) => { const w = p.won[i]; return w ? `<li><span>${esc(w.item)}</span><span class="mono">${tl(w.price)}</span></li>` : `<li class="empty"><span>boş slot</span></li>`; }).join("")}</ul>
@@ -1520,9 +1570,9 @@ window.onAndroidBack = function(){
 };
 
 { const inv = cleanCode("ODA=" + (new URLSearchParams(location.search).get("oda") || ""));
-  if(ONLINE_DB && inv.length === 6){ S.where = "online"; joinCode = inv; const s = session(); invited = !(s && s.code === inv); }
+  if(ONLINE_DB && inv.length === 6){ S.where = "online"; joinCode = inv; const s = session(); invited = !(s && s.code === inv); S.onlineTab = "katil"; }
   else if(ONLINE_DB && session()) S.where = "online"; }
-render();
+render(); if(invited) toOnlineCard();
 })();
 </script>
 </body>
