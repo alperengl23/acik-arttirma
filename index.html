@@ -399,6 +399,89 @@ a.link{color:var(--teal)}
 @media (min-width:480px) and (orientation:landscape) and (max-height:560px){.q{font-size:max(9px, calc(var(--k,1)*13px))}.intro .iq{font-size:max(12px, calc(var(--k,1)*20px))}}
 @media (prefers-reduced-motion: no-preference){.intro.yeni .iq{animation:soruGel .45s cubic-bezier(.2,1.4,.4,1) both}}
 @keyframes soruGel{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+/* Takas turu */
+.switch{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2)}
+.switch .micon{font-size:26px;line-height:1}
+.switch div{flex:1;min-width:0}
+.switch b{display:block;font-size:17px;font-weight:800}
+.switch div span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block}
+.switch em{flex:none;width:50px;height:29px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.switch em::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#FFF3EA;transition:transform .2s}
+.switch.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal), 0 0 18px rgba(46,230,200,.22)}
+.switch.on em{background:var(--teal)}
+.switch.on em::after{transform:translateX(21px)}
+.trade{gap:14px;padding-bottom:calc(130px + var(--sab))}
+.trade > *,.t-out{max-width:640px;width:100%;margin-left:auto;margin-right:auto}
+.t-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.t-top h2{font-size:26px;font-style:italic;font-weight:900;text-transform:uppercase;color:var(--teal);min-width:0;overflow-wrap:anywhere}
+.t-top .btn{padding:8px 12px;font-size:13px;border-radius:10px}
+.trade .net{font-size:12.5px;font-weight:700;color:var(--warn)}
+.trade .net:empty{display:none}
+.trade .q-big{font-size:17px}
+.t-hero{display:flex;justify-content:center;gap:16px;font-size:46px;line-height:1.2;padding-top:6px}
+.t-big{font-family:var(--display);font-style:italic;font-weight:900;font-size:32px;line-height:1.05;text-transform:uppercase;text-align:center;background:var(--sun);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.t-sub{text-align:center;font-weight:600}
+.t-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.t-rules li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:14.5px}
+.t-rules li > span{font-size:26px;line-height:1}
+.t-rules b{display:block;font-family:var(--display);font-size:18px;text-transform:uppercase}
+.t-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.t-steps span{padding:7px 4px;border-radius:10px;text-align:center;font-weight:800;font-size:14px;border:1px solid var(--line);color:var(--muted);opacity:.6}
+.t-steps .ok{opacity:1;color:var(--teal);border-color:var(--teal)}
+.t-steps .on{opacity:1;background:var(--sun);color:var(--brass-ink);border-color:transparent}
+.t-ask{font-size:21px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.t-items{display:flex;flex-direction:column;gap:8px}
+.t-item{display:flex;align-items:center;gap:12px;min-height:58px;padding:7px 14px 7px 8px;border-radius:16px;border:2px solid var(--line);background:var(--surface-2);text-align:left;transition:transform .15s,border-color .15s}
+.t-item .kitbox,.t-item .kitbox.photo{width:44px;height:44px}
+.t-item b{flex:1;min-width:0;font-family:var(--display);font-size:19px;font-weight:800;line-height:1.1;overflow-wrap:anywhere;padding-left:4px}
+.t-letter{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--brass-ink);font-family:var(--display);font-weight:900;font-size:22px}
+.t-want .t-letter{width:56px;height:56px;font-size:28px}
+.t-item small{flex:none;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.t-item:disabled:not(.on){opacity:.45}
+.t-item.on{transform:scale(1.02);border-color:var(--brass);background:linear-gradient(135deg, rgba(255,61,139,.34), rgba(255,122,69,.2));box-shadow:0 0 22px rgba(255,61,139,.35)}
+.s2 .t-item.on{border-color:var(--teal);background:rgba(46,230,200,.18);box-shadow:0 0 22px rgba(46,230,200,.35)}
+.s3 .t-item.on{border-color:#FFC24B;background:rgba(255,194,75,.18);box-shadow:0 0 22px rgba(255,194,75,.3)}
+.t-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.t-chips i{font-style:normal;color:var(--muted);font-weight:700;width:100%}
+.t-chips span{padding:4px 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font-weight:600;overflow-wrap:anywhere}
+.wideready{width:100%;max-width:640px;margin:0 auto}
+.wideready .btn{flex:1 1 200px;width:auto}
+.t-pass{height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;text-align:center;padding:calc(20px + var(--sat)) max(24px, var(--sar)) calc(20px + var(--sab)) max(24px, var(--sal));background:radial-gradient(circle at 50% 30%, rgba(255,61,139,.38), transparent 60%), var(--bg)}
+.t-pass.p2{background:radial-gradient(circle at 50% 30%, rgba(46,230,200,.32), transparent 60%), var(--bg)}
+.t-pass.both{background:radial-gradient(circle at 50% 30%, rgba(255,194,75,.34), transparent 60%), var(--bg)}
+.t-pass small{font-family:var(--mono);letter-spacing:.14em;font-size:13px;color:var(--muted);font-weight:700}
+.t-pass p{margin:6px 0 10px;font-size:16px;font-weight:600;max-width:24em;overflow-wrap:anywhere}
+.t-pass .wide{max-width:420px}
+.t-name{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(34px,11vw,58px);line-height:1;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere}
+.t-phone{font-size:58px;line-height:1.1}
+.t-try{border-radius:18px;border:2px solid var(--line);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.t-try.ok{border-color:var(--brass)}
+.t-try.no{border-color:var(--teal)}
+.t-who{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.t-who b{color:var(--fg);font-size:16px}
+.t-want{display:flex;align-items:center;gap:14px}
+.t-want > b{font-family:var(--display);font-style:italic;font-weight:900;font-size:26px;line-height:1.05;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.t-verdict b{display:inline-block;font-family:var(--display);font-style:italic;font-weight:900;font-size:26px;line-height:1;padding:7px 14px;border:4px solid currentColor;border-radius:12px;transform:rotate(-3deg);color:var(--brass)}
+.t-try.no .t-verdict b{color:var(--teal)}
+.t-verdict span{display:block;margin-top:9px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.t-out{display:flex;flex-direction:column;gap:10px}
+.res li .swap{font-size:12px;color:var(--teal);font-weight:800;margin-left:6px;white-space:nowrap}
+@media (prefers-reduced-motion: no-preference){
+  .t-hero span{animation:tHop 1.5s ease-in-out infinite}
+  .t-hero span:nth-child(2){animation-delay:.2s}
+  .t-hero span:nth-child(3){animation-delay:.4s}
+  .t-phone{animation:tSway 1.6s ease-in-out infinite}
+  .anim .t-try,.anim .t-out{animation:tIn .4s calc(var(--d)) both}
+  .anim .t-try .t-want{animation:tShake .5s calc(var(--d) + .55s) 1 both}
+  .anim .t-verdict{animation:tStamp .35s calc(var(--d) + 1.15s) both}
+  .t-reveal.anim ~ .bottom-bar .t-end{animation:tIn .4s calc(var(--d)) both}
+}
+@keyframes tHop{0%,60%,100%{transform:none}30%{transform:translateY(-10px)}}
+@keyframes tSway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes tIn{from{opacity:0;transform:translateY(24px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@keyframes tShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes tStamp{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+@media (min-width:480px) and (orientation:landscape){.t-items{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -615,11 +698,11 @@ const RAISES = [1,2,5];
 const KEY = "acik-arttirma-telefon-v1";
 const DEFAULT = () => ({
   phase:"setup",
-  settings:{budget:20,start:1,slots:SLOTS,timer:0,sound:true},
+  settings:{budget:20,start:1,slots:SLOTS,timer:0,sound:true,trade:false},
   mode:"klasik", gameMode:"klasik",
   names:["",""], where:"yerel", onlineName:"", onlineTab:"kur",
   choice:SURPRISE, category:"", played:[],
-  players:[], items:[], lot:0, cur:null, log:[]
+  players:[], items:[], lot:0, cur:null, log:[], trade:null
 });
 // Her açılış tertemiz başlar: isimler boş (silik "Oyuncu 1 / Oyuncu 2"), seçimler ve "oynandı" işaretleri sıfır.
 // Önceki ziyaretten sadece ses açık/kapalı tercihi hatırlanır.
@@ -719,7 +802,7 @@ function startGame(){
   const items = pickBalanced(PRESETS[cat], st.slots*2);
   setupError = ""; copyState = ""; shareState = "";
   S.players = names.map((name,i) => ({id:i+1, name, balance:st.budget, won:[]}));
-  S.items = items; S.lot = 0; S.log = []; S.phase = "duel"; S.intro = {};
+  S.items = items; S.lot = 0; S.log = []; S.phase = "duel"; S.trade = null; S.intro = {};
   newLot(); save(); render();
 }
 function newLot(){
@@ -788,17 +871,19 @@ function undo(){
   c.turn = last.pid;
   armTimer(); save(); render();
 }
-const readyOf = pid => !!((S.intro || S.cur.ready || {})[pid] || (ON && ON.pending && ON.pending.a === "n" && ON.me === pid));
-function setReady(pid){   // soru tanıtımı ve sonraki ürün: iki oyuncu da hazır olunca geçilir
-  const c = S.cur; if(S.phase !== "duel" || !c || !(S.intro || c.result)) return;
-  const r = S.intro || (c.ready = c.ready || {}); if(r[pid]) return;
+const readyOf = pid => !!((S.phase === "trade" ? S.trade.r : S.intro || S.cur.ready || {})[pid] || (ON && ON.pending && ON.pending.a === "n" && ON.me === pid));
+function setReady(pid){   // soru tanıtımı, sonraki ürün ve takas tanıtımı: iki oyuncu da hazır olunca geçilir
+  const T = S.phase === "trade" ? S.trade : null, c = S.cur;
+  if(T ? T.st !== 0 : S.phase !== "duel" || !c || !(S.intro || c.result)) return;
+  const r = T ? T.r : S.intro || (c.ready = c.ready || {}); if(r[pid]) return;
   r[pid] = true;
-  if(r[1] && r[2]){ if(!S.intro) return nextLot(); S.intro = null; armTimer(); buzz(40); save(); render(); return; }
+  if(r[1] && r[2]){ if(T) T.st = 1; else if(!S.intro) return nextLot(); else { S.intro = null; armTimer(); } buzz(40); save(); render(); return; }
   blip(); buzz(25); save(); render();
 }
+const tradeNext = () => S.settings.trade && S.players.every(p => p.won.length === SLOTS);
 function nextLot(){
   if(!S.cur || !S.cur.result) return;
-  if(gameOver()){ S.phase = "end"; S.cur = null; }
+  if(gameOver()){ if(tradeNext()) startTrade(); else { S.phase = "end"; S.cur = null; } }
   else { S.lot++; newLot(); }
   save(); render();
 }
@@ -863,6 +948,7 @@ function render(){
     if(animDeal){ dealtLot = S.lot; swoosh(); }
     if(animResult){ resultLot = S.lot; if(S.gameMode === "gizli") setTimeout(flipSnd, 120); }
   }
+  else if(S.phase === "trade"){ stopTick(); app.innerHTML = viewTrade(); bindTrade(); }
   else { stopTick(); app.innerHTML = viewEnd(); bindEnd(); if(!S.confettiShown){ S.confettiShown = true; save(); confetti(); fanfare(); } }
 }
 
@@ -897,6 +983,7 @@ function viewSetup(){
           <select class="input" id="sound"><option value="1" ${st.sound!==false?"selected":""}>Açık</option><option value="0" ${st.sound===false?"selected":""}>Kapalı</option></select>
         </div>
       </div>
+      <button class="switch ${st.trade ? "on" : ""}" id="tradeBtn" role="switch" aria-checked="${!!st.trade}"><span class="micon" aria-hidden="true">🔁</span><div><b>Takas turu</b><span>Oyunun sonunda herkes rakibinden gizlice bir ürün ister, bir ürününü de korur.</span></div><em aria-hidden="true"></em></button>
       <details class="rules"><summary>Nasıl oynanır?</summary><ul>
         <li>Her üründe ilk söz hakkı olan ürünü açmak zorunda, bırakamaz: en az 1 TL, istersen daha fazlasıyla açarsın. İlk söz her üründe değişir.</li>
         <li>Sıran gelince +1, +2 ya da +5 ile artırırsın veya bırakırsın. Bırakırsan ürün o anki fiyattan rakibine gider.</li>
@@ -904,6 +991,7 @@ function viewSetup(){
         <li>Biri parasını bitirir ya da slotlarını doldurursa açık arttırma biter, kalan ürünler sırayla parası olan oyuncuya gelir ve para ödenmez: alırsa onda kalır, bırakırsa rakibine gider. Rakibin slotları doluysa almak zorunda. Hiçbir ürün boşa gitmez, oyun sonunda iki oyuncunun da slotları dolar.</li>
         <li>Her kategorinin bir sorusu var. Sonunda kim kazandı, ona göre karar verin ya da Claude'a sorun.</li>
         ${ONLINE_DB ? `<li><b>Uzaktan oyun:</b> Oda kur, daveti yolla. Herkes kendi telefonunda sadece kendi tarafını görür. İnternetin kesilirse geri dönünce oyun kaldığı yerden devam eder. Verdiğin teklif geri alınamaz.</li>` : ""}
+        <li><b>Takas turu</b> (istersen açarsın): Bütün ürünler dağıtılınca herkes gizlice üç seçim yapar: rakibinden istediği ürün, koruduğu ürün ve karşılığında vereceği ürün. İstenen ürün korunmuşsa alınamaz. Yalnız birinin isteği tutarsa ürünü alır, vereceği ürün rakibe gider. İkisi de tutarsa istenen iki ürün yer değiştirir.</li>
         <li>Süre açıksa ve dolarsa sırası gelen bırakmış sayılır.</li>
         <li><b>Gizli Kart modu:</b> Ürünün adı yerine bir ipucu görürsün. Kimin ya da neyin olduğunu tahmin ederek teklif verirsin; ürün satılınca kart döner.</li>
       </ul></details>
@@ -949,6 +1037,7 @@ function bindSetup(){
   if($("#name1")) $("#name1").oninput = e => { S.names[0] = e.target.value; save(); };
   if($("#name2")) $("#name2").oninput = e => { S.names[1] = e.target.value; save(); };
   $("#budget").oninput = e => { S.settings.budget = Math.floor(+e.target.value); save(); };
+  $("#tradeBtn").onclick = () => { S.settings.trade = !S.settings.trade; buzz(20); save(); const y = $(".page").scrollTop; render(); $(".page").scrollTop = y; };
   $("#timer").onchange = e => { S.settings.timer = +e.target.value; save(); };
   $("#sound").onchange = e => { S.settings.sound = e.target.value === "1"; save(); if(S.settings.sound) blip(); };
   document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
@@ -968,8 +1057,7 @@ function bindSetup(){
 }
 
 /* Hazır göstergesi: silik silüet = bekleniyor, parlak ve tikli = hazır */
-function who(pid, label){
-  const ok = readyOf(pid);
+function who(pid, label, ok = readyOf(pid)){
   return `<span class="who ${ok ? "ok" : ""}" role="img" aria-label="${label}: ${ok ? "hazır" : "henüz hazır değil"}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6.5"/><path d="M3.5 30c0-7.5 5.4-11.5 12.5-11.5S28.5 22.5 28.5 30z"/>${ok ? `<circle class="tb" cx="25" cy="8" r="7"/><path class="tk" d="M21.7 8.2l2.3 2.3 4.3-4.600"/>` : ""}</svg><i>${label}</i></span>`;
 }
 function viewHalf(p, top){
@@ -1011,7 +1099,7 @@ function viewHalf(p, top){
 
   let result = "";
   if(S.intro){
-    result = `<div class="result intro ${S.intro[1] || S.intro[2] ? "" : "yeni"}"><div class="icat">${esc(S.category)}</div><div class="iq">${esc(questionOf(S.category))}</div><div class="sub">Takımını bu soruya göre kur, kazananı bu soru belirleyecek.</div>
+    result = `<div class="result intro ${S.intro[1] || S.intro[2] ? "" : "yeni"}"><div class="icat">${esc(S.category)}</div><div class="iq">${esc(questionOf(S.category))}</div><div class="sub">Takımını bu soruya göre kur, kazananı bu soru belirleyecek.${S.settings.trade ? " Sonda takas turu var!" : ""}</div>
       <div class="ready">${who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : "Hazırım, başla"}</button>${who(opp.id, "Rakip")}</div></div>`;
   }else if(c.result){
     const r = c.result, last = gameOver();
@@ -1024,7 +1112,7 @@ function viewHalf(p, top){
     const gavel = r.sold ? `<svg class="gavel ${animResult?"slam":""}" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="14" y="12" width="36" height="16" rx="3" fill="#FFF3EA"/><rect x="18" y="12" width="4" height="16" fill="#FF4F93"/><rect x="42" y="12" width="4" height="16" fill="#FF4F93"/><rect x="29" y="28" width="6" height="30" rx="3" fill="#FFF3EA"/></g></svg>` : "";
     const reveal = S.gameMode === "gizli" ? `<div class="reveal ${animResult?"flipin":""}"><small>${esc(clueOf(S.category, item))}</small>${artSm ? `<div class="kitrow">${artSm}<b>${esc(item)}</b></div>` : `<b>${esc(item)}</b>`}</div>` : "";
     result = `<div class="result ${animResult?"anim":""}">${reveal}<div class="hit">${gavel}${stamp}</div>${sub ? `<div class="sub">${sub}</div>` : ""}
-      <div class="ready">${last && ON ? "" : who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : last ? "Sonuçları gör" : "Sonraki ürün"}</button>${last && ON ? "" : who(opp.id, "Rakip")}</div></div>`;
+      <div class="ready">${last && ON && !tradeNext() ? "" : who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : last ? (tradeNext() ? "Takas turuna geç" : "Sonuçları gör") : "Sonraki ürün"}</button>${last && ON && !tradeNext() ? "" : who(opp.id, "Rakip")}</div></div>`;
   }
 
   return `<section class="half ${top?"top":""} ${active?"active":""}">
@@ -1173,7 +1261,7 @@ function drawCard(){
     c.lineWidth = 3; c.strokeStyle = col; c.stroke();
     c.textAlign = "left"; c.fillStyle = "#FFF3EA";
     c.fillText(fit(p.name.toLocaleUpperCase("tr"), 560, 900, 50, DISP, 14, true), M + 34, cy + 66);
-    const spent = p.won.reduce((t, w) => t + w.price, 0);
+    const spent = spentOf(p);
     c.textAlign = "right"; c.font = font(700, 28, MONO); c.fillStyle = "#B9A3CC";
     c.fillText(tl(spent) + " harcadı", W - M - 34, cy + 64);
     for(let i = 0; i < n; i++){
@@ -1254,7 +1342,7 @@ function buildMeta(){
     cat = pool[Math.floor(Math.random() * pool.length)];
   }
   if(!S.played.includes(cat)) S.played.push(cat);
-  return {v: 1, created: {".sv": "timestamp"}, mode: S.mode, cat, surprise: S.choice === SURPRISE, q: questionOf(cat), budget: S.settings.budget, timer: S.settings.timer,
+  return {v: 2, created: {".sv": "timestamp"}, mode: S.mode, cat, surprise: S.choice === SURPRISE, q: questionOf(cat), budget: S.settings.budget, timer: S.settings.timer, trade: !!S.settings.trade,
     host: (S.onlineName || "").trim() || "Oyuncu 1",
     items: pickBalanced(PRESETS[cat], SLOTS * 2).map(n => ({n, c: clueOf(cat, n) || "-"}))};
 }
@@ -1290,7 +1378,7 @@ async function enterRoom(code){   // hata metni döner, başarılıysa boş
   const r = await api("GET", roomUrl(code));
   if(r.denied) return "Bu odanın süresi dolmuş. Yeni bir davet iste.";
   if(!r.data || !r.data.meta) return "Bu kodla açık bir oda yok. Kodu kontrol et.";
-  if(r.data.meta.v !== 1) return "Oyunun sürümü eski. Uygulamayı güncelleyip tekrar dene.";
+  if(r.data.meta.v !== 2) return "Bu oda oyunun başka bir sürümüyle kurulmuş. İkiniz de oyunu güncelleyin, sonra yeni oda kurun.";
   if(s && s.code === code){ openRoom(code, s.me, r.data); return ""; }
   if((r.data.left || {})[1]) return "Odayı kuran kişi ayrılmış. Yeni bir davet iste.";
   const name = (S.onlineName || "").trim() || "Oyuncu 2";
@@ -1310,7 +1398,7 @@ function resumeRoom(){
 function openRoom(code, me, room){
   closeRoom();
   ON = {code, me, t: Date.now(), room: room || {}, applied: 0, started: false, pending: null, oppAt: Date.now(), oppSeen: null, net: true, lastEvt: Date.now(), es: null, beat: null,
-        saved: ON && ON.saved || {timer: S.settings.timer, budget: S.settings.budget}};
+        saved: ON && ON.saved || {timer: S.settings.timer, budget: S.settings.budget, trade: S.settings.trade}};
   keepSession(); inviteMsg = ""; invited = false; sheet = null; S.phase = "lobby"; S.cur = null;
   listen(); beat(); ON.beat = setInterval(watch, 5000); ON.beatAt = Date.now();
   if(room) syncRoom();
@@ -1383,19 +1471,21 @@ function startOnline(){
   ON.started = true; ON.applied = 0;
   S.category = m.cat; S.gameMode = m.mode; QUESTIONS[m.cat] = m.q;
   CLUES[m.cat] = {...(CLUES[m.cat] || {}), ...Object.fromEntries(m.items.map(i => [i.n, i.c]))};
-  Object.assign(S.settings, {start: 1, slots: SLOTS, timer: m.timer, budget: m.budget});
+  Object.assign(S.settings, {start: 1, slots: SLOTS, timer: m.timer, budget: m.budget, trade: !!m.trade});
   S.players = [h, g].map((name, i) => ({id: i + 1, name, balance: m.budget, won: []}));
-  S.items = m.items.map(i => i.n); S.lot = 0; S.log = []; S.phase = "duel"; S.intro = {}; S.confettiShown = false; dealtLot = -1; resultLot = -1; copyState = shareState = ""; sheet = null;
+  S.items = m.items.map(i => i.n); S.lot = 0; S.log = []; S.phase = "duel"; S.trade = null; S.intro = {}; S.confettiShown = false; dealtLot = -1; resultLot = -1; copyState = shareState = ""; sheet = null;
   newLot(); if(!replaying) buzz(60);
 }
 function applyMove(m){
   const p = +m.p === 1 ? 1 : 2, a = String(m.a);
-  if(a[0] === "r") raise(p, +a[1]); else if(a === "f") fold(p); else if(a === "t") fold(p, true); else if(a === "n") setReady(p);
+  if(a[0] === "r") raise(p, +a[1]); else if(a === "f") fold(p); else if(a === "t") fold(p, true); else if(a === "n") setReady(p); else if(a[0] === "s") tradePick(p, +a[1], +a[2]);
 }
 async function sendMove(a){
-  const me = ON; if(!me || me.pending || S.phase !== "duel") return;
-  const at = () => S.intro ? "soru" : S.lot, here = at(), waiting = () => ON === me && S.phase === "duel" && at() === here && (S.intro || S.cur.result) && !readyOf(me.me);
-  if(a === "n"){ if(!waiting()) return; if(!S.intro && gameOver()) return nextLot(); }   // son üründe beklenecek bir şey yok, herkes sonuca kendisi geçer
+  const me = ON; if(!me || me.pending || !(S.phase === "duel" || S.phase === "trade")) return;
+  const at = () => S.phase === "trade" ? "takas" + S.trade.st : S.intro ? "soru" : S.lot, here = at();
+  const open = () => ON === me && at() === here && (S.phase === "trade" ? (S.trade.st === 0 ? a === "n" && !readyOf(me.me) : a[0] === "s" && +a[1] === S.trade.st && !pickedOf(me.me))
+    : S.phase === "duel" && a === "n" && (S.intro || S.cur.result) && !readyOf(me.me));   // bu "hazırım" ya da takas seçimi hâlâ bekleniyor mu
+  if(S.phase === "trade" || a === "n"){ if(!open()) return; if(S.phase === "duel" && !S.intro && gameOver() && !tradeNext()) return nextLot(); }   // son üründe beklenecek bir şey yok, herkes sonuca kendisi geçer
   const n = me.applied, mv = {p: me.me, a}; me.pending = {n, a}; render();
   for(let k = 0; ON === me && me.pending && me.pending.n === n; k++){
     try{
@@ -1406,7 +1496,7 @@ async function sendMove(a){
       syncRoom(); break;
     }catch(e){ if(ON === me) setNet(false); await wait(Math.min(1000 + k * 700, 4000)); }
   }
-  if(a === "n" && waiting() && !me.pending) return sendMove("n");   // ikisi aynı anda "hazırım" dedi, numarayı rakip aldı: sıradaki numaraya yaz
+  if(!me.pending && open()) return sendMove(a);   // ikisi aynı anda "hazırım" dedi, numarayı rakip aldı: sıradaki numaraya yaz
 }
 function leaveRoom(silent){
   const o = ON; if(!o) return;
@@ -1478,7 +1568,7 @@ function viewLobby(){
       ${inviteMsg ? `<div class="copied" role="status">${esc(inviteMsg)}</div>` : ""}
       <span class="hint">Arkadaşın bağlantıya dokununca ya da uygulamada bu kodu yazınca oyun iki telefonda birden başlar.</span></div>
     <div class="card"><div class="waiting"><i></i><span>Rakibin bekleniyor…</span></div>
-      <span class="hint">${m.mode === "gizli" ? "Gizli Kart" : "Klasik"} · ${m.surprise ? "Sürpriz kategori" : esc(m.cat || "")} · ${m.budget || S.settings.budget} TL · ${m.timer ? m.timer + " saniye" : "süre yok"}</span>${m.q && !m.surprise ? `<div class="q-big"><i>SORU</i>${esc(m.q)}</div>` : ""}</div>
+      <span class="hint">${m.mode === "gizli" ? "Gizli Kart" : "Klasik"} · ${m.surprise ? "Sürpriz kategori" : esc(m.cat || "")} · ${m.budget || S.settings.budget} TL · ${m.timer ? m.timer + " saniye" : "süre yok"}${m.trade ? " · takas turu" : ""}</span>${m.q && !m.surprise ? `<div class="q-big"><i>SORU</i>${esc(m.q)}</div>` : ""}</div>
       </div>
   <div class="bottom-bar"><button class="btn wide" id="cancelBtn">Odayı kapat</button></div>`;
 }
@@ -1497,7 +1587,7 @@ function viewOnlineDuel(){
         ${S.settings.timer > 0 ? `<div class="tbar" id="tbar"><i></i></div>` : ""}</div><button class="btn" id="menuBtn">Menü</button></div>
     ${viewHalf(player(ON.me), false)}
   </div>
-  ${left && !(c.result && gameOver()) ? `<div class="sheet-bg"><div class="sheet"><h3>${esc(opp.name)} oyundan ayrıldı</h3><span class="hint">Bu oyun burada bitti. Yeni bir oda kurup tekrar davet edebilirsin.</span>
+  ${left && !(c.result && gameOver() && !tradeNext()) ? `<div class="sheet-bg"><div class="sheet"><h3>${esc(opp.name)} oyundan ayrıldı</h3><span class="hint">Bu oyun burada bitti. Yeni bir oda kurup tekrar davet edebilirsin.</span>
       <button class="btn primary wide" data-osheet="quit">Ana ekrana dön</button></div></div>`
   : sheet === "menu" ? `<div class="sheet-bg" id="sheetBg"><div class="sheet"><h3>Menü</h3><span class="hint">Uzaktan oyunda oyun durmaz, süre işlemeye devam eder.</span>
       <button class="btn primary wide" data-osheet="resume">Oyuna dön</button><button class="btn danger wide" data-osheet="quit">Oyundan ayrıl</button></div></div>` : ""}`;
@@ -1518,18 +1608,129 @@ function viewRematch(){
     ${onlineErr ? `<div class="error" role="alert">${esc(onlineErr)}</div>` : ""}</div>`;
 }
 
+/* ---------- Takas turu (isteğe bağlı ayar, iki modda da) ----------
+   Bütün ürünler dağıtılınca herkes gizlice üç seçim yapar: AL (rakipten istediği), KORU (kendi ürünü), VER (karşılığında gidecek ürün).
+   İstenen ürün korunmuşsa alınamaz. Tek taraf başarırsa istediğini alır, VER ürünü rakibe gider; iki taraf da başarırsa istenen iki ürün yer değiştirir.
+   p[oyuncu] = [al, koru, ver] sıra numaraları. st: 0 tanıtım, 1-3 seçimler (uzaktan oyunda her aşamada iki taraf beklenir), 4 açılış. */
+const TSTEP = [null,
+  {i:"🎯", n:"Al",   t:"Rakibinden hangisini istiyorsun?",  h:"Rakibin bu ürünü koruduysa alamazsın. En iyisini mi istersin, korumayacağını düşündüğünü mü?"},
+  {i:"🛡️", n:"Koru", t:"Hangi ürününü koruyorsun?",          h:"Rakibin bu ürünü istediyse eli boş kalır."},
+  {i:"🎁", n:"Ver",  t:"Karşılığında hangisini veriyorsun?", h:"İstediğin ürünü alabilirsen rakibine bu gider. Koruduğun ürünü veremezsin."}];
+const gapMs = 1900;   // açılışta iki sonucun arasındaki heyecan payı
+let tradeTimers = [];
+function startTrade(){ S.phase = "trade"; S.cur = null; S.trade = {st:0, r:{}, p:{1:[], 2:[]}, turn:1, open:false, sel:null, res:null, shown:false}; }
+const tradeStep = pid => ON ? S.trade.st : S.trade.p[pid].length + 1;
+const pickedOf = pid => S.trade.p[pid].length >= S.trade.st || !!(ON && ON.pending && ON.pending.a[0] === "s" && ON.me === pid);
+function tradePick(pid, st, idx){
+  const T = S.trade; if(S.phase !== "trade" || !T || T.st < 1 || T.st > 3 || st !== T.p[pid].length + 1 || (ON && st !== T.st)) return;
+  if(!(idx >= 0 && idx < SLOTS) || (st === 3 && idx === T.p[pid][1])) return;
+  T.p[pid].push(idx); buzz(25); blip();
+  if(ON){ if(T.p[1].length >= T.st && T.p[2].length >= T.st){ T.st++; T.sel = null; if(T.st === 4) resolveTrade(); } }
+  else if(st === 3){ T.open = false; if(pid === 1) T.turn = 2; else { T.st = 4; resolveTrade(); } }
+  save(); render();
+}
+function resolveTrade(){
+  const T = S.trade, [A, B] = S.players, a = T.p[1], b = T.p[2], ok1 = a[0] !== b[1], ok2 = b[0] !== a[1];
+  T.res = {want:{1:B.won[a[0]].item, 2:A.won[b[0]].item}, keep:{1:A.won[a[1]].item, 2:B.won[b[1]].item}, give:{1:A.won[a[2]].item, 2:B.won[b[2]].item}, ok:{1:ok1, 2:ok2}};
+  S.players.forEach(p => { p.spent = spentOf(p); });
+  if(ok1 || ok2){   // A'dan giden ile B'den giden yer değiştirir
+    const i = ok2 ? b[0] : a[2], j = ok1 ? a[0] : b[2], x = A.won[i];
+    A.won[i] = {...B.won[j], tr:true}; B.won[j] = {...x, tr:true};
+  }
+}
+const spentOf = p => p.spent != null ? p.spent : p.won.reduce((s, w) => s + w.price, 0);
+function tradeText(){
+  const r = S.trade.res, [a, b] = S.players.map(p => esc(p.name)), i = t => `<b>${esc(t)}</b>`;
+  if(r.ok[1] && r.ok[2]) return `İki istek de tuttu: ${i(r.want[1])} ile ${i(r.want[2])} yer değiştirdi.`;
+  if(r.ok[1]) return `${a} kaptı: ${i(r.want[1])}. Karşılığında ${b} aldı: ${i(r.give[1])}.`;
+  if(r.ok[2]) return `${b} kaptı: ${i(r.want[2])}. Karşılığında ${a} aldı: ${i(r.give[2])}.`;
+  return "İki kalkan da tuttu: takas olmadı, takımlar aynı kaldı.";
+}
+function endTrade(){ S.phase = "end"; save(); render(); }
+
+function tradeSheet(){
+  const gone = ON && S.trade.st < 4 && (ON.room.left || {})[other(ON.me)];
+  if(gone) return `<div class="sheet-bg"><div class="sheet"><h3>${esc(oppName())} oyundan ayrıldı</h3><span class="hint">Takas yapılamadı, takımlar olduğu gibi kaldı.</span><button class="btn primary wide" data-tsheet="finish">Sonuçları gör</button></div></div>`;
+  return sheet !== "menu" ? "" : `<div class="sheet-bg" id="sheetBg"><div class="sheet"><h3>Menü</h3><button class="btn primary wide" data-tsheet="resume">Takasa dön</button>
+    ${ON ? "" : `<button class="btn wide" data-tsheet="finish">Takası atla, sonuçları gör</button>`}<button class="btn danger wide" data-tsheet="quit">${ON ? "Oyundan ayrıl" : "Oyunu sil, ana ekrana dön"}</button></div></div>`;
+}
+function tradeShell(cls, body, foot){
+  return `<div class="page trade ${cls}"><div class="t-top"><h2>🔁 Takas turu</h2><button class="btn" id="menuBtn">Menü</button></div>
+    ${ON ? `<div class="net" id="netNote" role="status">${esc(netText())}</div>` : ""}${body}</div><div class="bottom-bar">${foot}</div>${tradeSheet()}`;
+}
+const tradeReady = (done, btn) => ON ? `<div class="ready wideready">${who(ON.me, "Sen", done(ON.me))}${btn}${who(other(ON.me), "Rakip", done(other(ON.me)))}</div>` : btn;
+const tradeArt = item => artOf(S.category, item, true) || `<span class="t-letter" aria-hidden="true">${esc([...item][0].toLocaleUpperCase("tr"))}</span>`;
+const tradeQ = () => `<div class="q-big"><i>SORU</i>${esc(questionOf(S.category))}</div>`;
+function viewTrade(){
+  const T = S.trade;
+  if(T.st === 0){
+    const wait = ON && readyOf(ON.me);
+    return tradeShell("t-intro", `<div class="t-hero" aria-hidden="true"><span>🎯</span><span>🛡️</span><span>🎁</span></div>
+      <div class="t-big">Oyun daha bitmedi!</div><div class="t-sub">Herkes gizlice üç seçim yapacak, sonra hepsi aynı anda açılacak.</div>
+      <ol class="t-rules">${TSTEP.slice(1).map((s, k) => `<li><span aria-hidden="true">${s.i}</span><div><b>${s.n}</b>${["Rakibinden bir ürün iste.", "Kendi ürünlerinden birini kalkanla koru.", "İsteğin tutarsa karşılığında gidecek ürünü seç."][k]}</div></li>`).join("")}</ol>
+      <div class="hint">İstenen ürün korunmuşsa alınamaz. İki tarafın isteği de tutarsa o iki ürün yer değiştirir.</div>`,
+      tradeReady(readyOf, `<button class="btn primary" id="tGo" ${wait ? "disabled" : ""}>${wait ? "Rakip bekleniyor" : "Hazırım"}</button>`));
+  }
+  if(T.st === 4) return viewTradeReveal();
+  const pid = ON ? ON.me : T.turn, me = player(pid), opp = player(other(pid));
+  if(!ON && !T.open) return `<div class="t-pass ${pid === 1 ? "p1" : "p2"}"><div class="t-phone" aria-hidden="true">📱</div><small>TELEFON ŞİMDİ</small><b class="t-name">${esc(me.name)}</b><small>OYUNCUSUNDA</small>
+      <p>${esc(opp.name)}, sen bakma! ${esc(me.name)} gizli seçimlerini yapacak.</p>
+      <button class="btn primary wide" id="tOpen">Telefon bende, göster</button><button class="btn" id="menuBtn">Menü</button></div>${tradeSheet()}`;
+  const mine = T.p[pid], done = ON ? pickedOf(pid) : false, st = ON ? T.st : mine.length + 1, s = TSTEP[st], from = st === 1 ? opp : me;
+  const sel = done ? (mine[st - 1] ?? (ON.pending ? +ON.pending.a[2] : null)) : T.sel;
+  const chips = [mine[0] != null && st > 1 ? `🎯 ${esc(opp.won[mine[0]].item)}` : "", mine[1] != null && st > 2 ? `🛡️ ${esc(me.won[mine[1]].item)}` : ""].filter(Boolean);
+  return tradeShell("t-pick s" + st, `
+      <div class="t-steps" aria-label="Adım ${st} / 3">${[1, 2, 3].map(k => `<span class="${k === st ? "on" : k < st ? "ok" : ""}">${TSTEP[k].i} ${TSTEP[k].n}</span>`).join("")}</div>
+      ${tradeQ()}
+      <div class="t-ask">${s.t}</div>
+      <div class="t-items">${from.won.map((w, i) => { const lock = st === 3 && i === mine[1];
+        return `<button class="t-item ${sel === i ? "on" : ""}" data-ti="${i}" aria-pressed="${sel === i}" ${lock || done ? "disabled" : ""}>${tradeArt(w.item)}<b>${esc(w.item)}</b><small>${lock ? "🛡️ korunuyor" : tl(w.price)}</small></button>`; }).join("")}</div>
+      <div class="hint">${s.h}</div>
+      ${st === 1 ? `<div class="t-chips"><i>Senin takımın</i>${me.won.map(w => `<span>${esc(w.item)}</span>`).join("")}</div>` : `<div class="t-chips"><i>Seçtiklerin</i>${chips.map(c => `<span>${c}</span>`).join("")}</div>`}`,
+    tradeReady(pickedOf, `<button class="btn primary ${ON ? "" : "wide"}" id="tOk" ${sel == null || done ? "disabled" : ""}>${done ? "Rakip seçiyor" : sel == null ? "Bir ürün seç" : `${s.i} ${st === 3 && !ON ? "Kilitle" : "Onayla"}`}</button>`));
+}
+function viewTradeReveal(){
+  const T = S.trade, r = T.res;
+  if(!ON && !T.open) return `<div class="t-pass both"><div class="t-phone" aria-hidden="true">🔒</div><small>SEÇİMLER KİLİTLENDİ</small><b class="t-name">İkiniz de bakın</b>
+      <p>Telefonu ortanıza koyun. Kim ne istedi, kim neyi korudu?</p><button class="btn primary wide" id="tOpen">Takası aç</button></div>${tradeSheet()}`;
+  const box = (pid, k) => { const p = player(pid), o = player(other(pid)), ok = r.ok[pid];
+    return `<div class="t-try ${ok ? "ok" : "no"}" style="--d:${(k * gapMs / 1000).toFixed(2)}s"><div class="t-who"><b>${esc(p.name)}</b> şunu istedi</div>
+      <div class="t-want">${tradeArt(r.want[pid])}<b>${esc(r.want[pid])}</b></div>
+      <div class="t-verdict"><b>${ok ? "KAPTI!" : "🛡️ KORUNDU!"}</b><span>${ok ? `${esc(o.name)} başka ürünü korumuştu: ${esc(r.keep[other(pid)])}` : `${esc(o.name)} bunu bekliyordu`}</span></div></div>`; };
+  return tradeShell("t-reveal " + (T.shown ? "" : "anim"), `${box(1, 0)}${box(2, 1)}
+      <div class="t-out" style="--d:${(2 * gapMs / 1000).toFixed(2)}s"><div class="t-ask">${tradeText()}</div>
+        ${S.players.map(p => `<div class="t-chips"><i>${esc(p.name)}</i><span>🎯 ${esc(r.want[p.id])}</span><span>🛡️ ${esc(r.keep[p.id])}</span><span>🎁 ${esc(r.give[p.id])}</span></div>`).join("")}</div>`,
+    `<button class="btn primary wide t-end" id="tEnd" style="--d:${(2 * gapMs / 1000 + .5).toFixed(2)}s">Sonuçları gör</button>`);
+}
+function bindTrade(){
+  const T = S.trade, on = (s, f) => { const e = $(s); if(e) e.onclick = f; };
+  on("#menuBtn", openMenu); on("#tGo", () => ON ? sendMove("n") : (setReady(1), setReady(2)));
+  on("#tOpen", () => { T.open = true; buzz(30); render(); });
+  on("#tOk", () => { const i = T.sel, pid = ON ? ON.me : T.turn, st = tradeStep(pid); if(i == null) return; if(ON) sendMove("s" + st + i); else { T.sel = null; tradePick(pid, st, i); } });
+  on("#tEnd", endTrade);
+  document.querySelectorAll("[data-ti]").forEach(b => b.onclick = () => { T.sel = +b.dataset.ti; buzz(15); const y = $(".page").scrollTop; render(); $(".page").scrollTop = y; });
+  if($("#sheetBg")) $("#sheetBg").onclick = e => { if(e.target.id === "sheetBg") closeMenu(); };
+  document.querySelectorAll("[data-tsheet]").forEach(b => b.onclick = () => { const a = b.dataset.tsheet; if(a === "resume") closeMenu(); else if(a === "finish"){ sheet = null; endTrade(); } else toSetup(); });
+  if(T.st === 4 && (ON || T.open) && !T.shown){   // sesler animasyonla aynı anda
+    T.shown = true; tradeTimers.forEach(clearTimeout);
+    const at = (ms, f) => setTimeout(() => { if(S.phase === "trade" && S.trade === T) f(); }, ms), hit = pid => () => { if(T.res.ok[pid]){ flipSnd(); buzz(60); } else { knock(2); buzz(40); } };
+    swoosh(); tradeTimers = [at(gapMs * .62, hit(1)), at(gapMs, swoosh), at(gapMs * 1.62, hit(2)), at(gapMs * 2, () => T.res.ok[1] || T.res.ok[2] ? fanfare() : knock(3))];
+  }
+}
+
 function viewEnd(){
   const sold = S.log.filter(l => l.pid);
   const top = sold.slice().sort((a,b) => b.price - a.price)[0];
-  const spend = p => p.won.reduce((s,w) => s + w.price, 0);
+  const spend = spentOf;
   return `<div class="page">
     <div class="res-head"><div class="label">${S.gameMode === "gizli" ? "🃏 Gizli Kart · " : ""}${esc(S.category)} · ${esc(S.players[0].name)} vs ${esc(S.players[1].name)}</div><h2>Açık arttırma bitti</h2></div>
     <div class="q-big"><i>SORU</i>${esc(questionOf(S.category))}</div>
     ${S.players.map(p => `<div class="card res">
       <div class="res-top"><h3>${esc(p.name)}</h3><span class="hint mono">${tl(spend(p))} harcadı</span></div>
-      <ul>${Array.from({length:SLOTS}, (_,i) => { const w = p.won[i]; return w ? `<li><span>${esc(w.item)}</span><span class="mono">${tl(w.price)}</span></li>` : `<li class="empty"><span>boş slot</span></li>`; }).join("")}</ul>
+      <ul>${Array.from({length:SLOTS}, (_,i) => { const w = p.won[i]; return w ? `<li><span>${esc(w.item)}${w.tr ? `<span class="swap">🔁 takasla geldi</span>` : ""}</span><span class="mono">${tl(w.price)}</span></li>` : `<li class="empty"><span>boş slot</span></li>`; }).join("")}</ul>
     </div>`).join("")}
     ${top ? `<div class="hl">En pahalı ürün: <b>${esc(top.item)}</b> · ${esc(player(top.pid).name)} · <span class="mono">${tl(top.price)}</span></div>` : ""}
+    ${S.trade && S.trade.res ? `<div class="hl">🔁 ${tradeText()}</div>` : ""}
     ${ON ? viewRematch() : ""}
     <div class="card judge share">
       <h2>Sonucu paylaş</h2>
@@ -1564,7 +1765,7 @@ function bindEnd(){
 
 /* Android geri tuşu: düelloda menüyü açar/kapatır, sonuçta ana ekrana döner. Uygulamadan çıkılacaksa false döner. */
 window.onAndroidBack = function(){
-  if(S.phase === "duel"){ sheet ? closeMenu() : openMenu(); return true; }
+  if(S.phase === "duel" || S.phase === "trade"){ sheet ? closeMenu() : openMenu(); return true; }
   if(S.phase === "end" || S.phase === "lobby"){ toSetup(); return true; }
   return false;
 };

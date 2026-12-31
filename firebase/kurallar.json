@@ -10,7 +10,7 @@
         "meta": {
           ".validate": "newData.hasChildren(['v','created','mode','cat','surprise','q','budget','timer','host','items'])",
           "v": {
-            ".validate": "newData.val() === 1"
+            ".validate": "newData.val() === 1 || newData.val() === 2"
           },
           "created": {
             ".validate": "newData.val() === now || newData.val() === data.val()"
@@ -32,6 +32,9 @@
           },
           "timer": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60"
+          },
+          "trade": {
+            ".validate": "newData.isBoolean()"
           },
           "host": {
             ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
@@ -73,7 +76,7 @@
               ".validate": "newData.val() === 1 || newData.val() === 2"
             },
             "a": {
-              ".validate": "newData.isString() && newData.val().matches(/^(r[125]|f|t|n)$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^(r[125]|f|t|n|s[123][0-4])$/)"
             },
             "$o": {
               ".validate": false

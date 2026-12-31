@@ -98,6 +98,7 @@ The game collects no personal data: no accounts, ads, analytics or network reque
 - Oyun sonunda iki takımı tek görselde paylaşma (WhatsApp, Instagram...)
 - Kart açılma ve dönme animasyonları, tokmak, "bir, iki, üç" geri sayımı ve konfeti
 - Telefon dikken karşılıklı, yan çevrilince ya da bilgisayarda yan yana düzen
+- **Takas turu** (isteğe bağlı): oyunun sonunda herkes gizlice rakibinden bir ürün ister, bir ürününü korur ve karşılığında vereceğini seçer; seçimler aynı anda açılır
 - Davet koduyla iki telefondan uzaktan oyun; internet kopunca kaldığı yerden devam eder
 - Reklam yok, hesap yok; tek telefonda internetsiz çalışır
 - İnternetsiz çalışan Android uygulaması (`android/` klasörü)
