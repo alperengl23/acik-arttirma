@@ -872,11 +872,15 @@ function undo(){
   armTimer(); save(); render();
 }
 const readyOf = pid => !!((S.phase === "trade" ? S.trade.r : S.intro || S.cur.ready || {})[pid] || (ON && ON.pending && ON.pending.a === "n" && ON.me === pid));
-function setReady(pid){   // soru tanıtımı, sonraki ürün ve takas tanıtımı: iki oyuncu da hazır olunca geçilir
+// Yan yana: iki oyuncu aynı anda "geç"e basarsa ikinci dokunuş yeni ekrandaki teklif düğmesine denk gelmesin
+let lastGo = -1e9, tapGuard = 450;
+document.addEventListener("click", e => { if(!ON && performance.now() - lastGo < tapGuard && e.target.closest(".half")){ e.stopPropagation(); e.preventDefault(); } }, true);
+function setReady(pid){   // soru tanıtımı, sonraki ürün ve takas tanıtımı: uzaktan oyunda iki oyuncu da hazır olunca, yan yana (tek ekran) tek dokunuşla geçilir
   const T = S.phase === "trade" ? S.trade : null, c = S.cur;
   if(T ? T.st !== 0 : S.phase !== "duel" || !c || !(S.intro || c.result)) return;
   const r = T ? T.r : S.intro || (c.ready = c.ready || {}); if(r[pid]) return;
   r[pid] = true;
+  if(!ON){ r[1] = r[2] = true; lastGo = performance.now(); }
   if(r[1] && r[2]){ if(T) T.st = 1; else if(!S.intro) return nextLot(); else { S.intro = null; armTimer(); } buzz(40); save(); render(); return; }
   blip(); buzz(25); save(); render();
 }
@@ -1100,7 +1104,7 @@ function viewHalf(p, top){
   let result = "";
   if(S.intro){
     result = `<div class="result intro ${S.intro[1] || S.intro[2] ? "" : "yeni"}"><div class="icat">${esc(S.category)}</div><div class="iq">${esc(questionOf(S.category))}</div><div class="sub">Takımını bu soruya göre kur, kazananı bu soru belirleyecek.${S.settings.trade ? " Sonda takas turu var!" : ""}</div>
-      <div class="ready">${who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : "Hazırım, başla"}</button>${who(opp.id, "Rakip")}</div></div>`;
+      <div class="ready">${ON ? who(me, "Sen") : ""}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : ON ? "Hazırım, başla" : "Başla"}</button>${ON ? who(opp.id, "Rakip") : ""}</div></div>`;
   }else if(c.result){
     const r = c.result, last = gameOver();
     let stamp, sub = "";
@@ -1112,7 +1116,7 @@ function viewHalf(p, top){
     const gavel = r.sold ? `<svg class="gavel ${animResult?"slam":""}" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="14" y="12" width="36" height="16" rx="3" fill="#FFF3EA"/><rect x="18" y="12" width="4" height="16" fill="#FF4F93"/><rect x="42" y="12" width="4" height="16" fill="#FF4F93"/><rect x="29" y="28" width="6" height="30" rx="3" fill="#FFF3EA"/></g></svg>` : "";
     const reveal = S.gameMode === "gizli" ? `<div class="reveal ${animResult?"flipin":""}"><small>${esc(clueOf(S.category, item))}</small>${artSm ? `<div class="kitrow">${artSm}<b>${esc(item)}</b></div>` : `<b>${esc(item)}</b>`}</div>` : "";
     result = `<div class="result ${animResult?"anim":""}">${reveal}<div class="hit">${gavel}${stamp}</div>${sub ? `<div class="sub">${sub}</div>` : ""}
-      <div class="ready">${last && ON && !tradeNext() ? "" : who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : last ? (tradeNext() ? "Takas turuna geç" : "Sonuçları gör") : "Sonraki ürün"}</button>${last && ON && !tradeNext() ? "" : who(opp.id, "Rakip")}</div></div>`;
+      <div class="ready">${!ON || (last && !tradeNext()) ? "" : who(me, "Sen")}<button class="btn primary" data-next="${me}" ${readyOf(me) ? "disabled" : ""}>${readyOf(me) ? "Rakip bekleniyor" : last ? (tradeNext() ? "Takas turuna geç" : "Sonuçları gör") : "Sonraki ürün"}</button>${!ON || (last && !tradeNext()) ? "" : who(opp.id, "Rakip")}</div></div>`;
   }
 
   return `<section class="half ${top?"top":""} ${active?"active":""}">
@@ -1669,7 +1673,7 @@ function viewTrade(){
       <div class="t-big">Oyun daha bitmedi!</div><div class="t-sub">Herkes gizlice üç seçim yapacak, sonra hepsi aynı anda açılacak.</div>
       <ol class="t-rules">${TSTEP.slice(1).map((s, k) => `<li><span aria-hidden="true">${s.i}</span><div><b>${s.n}</b>${["Rakibinden bir ürün iste.", "Kendi ürünlerinden birini kalkanla koru.", "İsteğin tutarsa karşılığında gidecek ürünü seç."][k]}</div></li>`).join("")}</ol>
       <div class="hint">İstenen ürün korunmuşsa alınamaz. İki tarafın isteği de tutarsa o iki ürün yer değiştirir.</div>`,
-      tradeReady(readyOf, `<button class="btn primary" id="tGo" ${wait ? "disabled" : ""}>${wait ? "Rakip bekleniyor" : "Hazırım"}</button>`));
+      tradeReady(readyOf, `<button class="btn primary" id="tGo" ${wait ? "disabled" : ""}>${wait ? "Rakip bekleniyor" : ON ? "Hazırım" : "Başla"}</button>`));
   }
   if(T.st === 4) return viewTradeReveal();
   const pid = ON ? ON.me : T.turn, me = player(pid), opp = player(other(pid));
@@ -1704,7 +1708,7 @@ function viewTradeReveal(){
 }
 function bindTrade(){
   const T = S.trade, on = (s, f) => { const e = $(s); if(e) e.onclick = f; };
-  on("#menuBtn", openMenu); on("#tGo", () => ON ? sendMove("n") : (setReady(1), setReady(2)));
+  on("#menuBtn", openMenu); on("#tGo", () => ON ? sendMove("n") : setReady(1));
   on("#tOpen", () => { T.open = true; buzz(30); render(); });
   on("#tOk", () => { const i = T.sel, pid = ON ? ON.me : T.turn, st = tradeStep(pid); if(i == null) return; if(ON) sendMove("s" + st + i); else { T.sel = null; tradePick(pid, st, i); } });
   on("#tEnd", endTrade);
